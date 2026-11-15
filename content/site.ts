@@ -1,0 +1,482 @@
+// All site copy, PT-BR and EN-US. Text mirrors the original site word for word.
+export type Lang = "pt" | "en";
+
+export type CertStatus = "available" | "soon";
+export type Certifier = "CompTIA" | "Cisco" | "Microsoft" | "Veeam";
+export type CertGroup = "security" | "network" | "cloud";
+
+export interface Cert {
+  code: string;
+  name: string;
+  certifier: Certifier;
+  status: CertStatus;
+  group: CertGroup;
+  href?: string;
+}
+
+export const CERTS: Cert[] = [
+  {
+    code: "SY0-701",
+    name: "CompTIA Security+ SY0-701",
+    certifier: "CompTIA",
+    status: "available",
+    group: "security",
+    href: "https://claude.ai/code/artifact/387ab88f-6bf7-4830-a4ce-39b0bbe9acae",
+  },
+  { code: "CS0-004", name: "CompTIA CySA+ (CS0-004)", certifier: "CompTIA", status: "soon", group: "security" },
+  { code: "PT0-003", name: "CompTIA PenTest+ (PT0-003)", certifier: "CompTIA", status: "soon", group: "security" },
+  { code: "N10-009", name: "CompTIA Network+ (N10-009)", certifier: "CompTIA", status: "soon", group: "network" },
+  {
+    code: "200-301",
+    name: "Cisco CCNA (200-301)",
+    certifier: "Cisco",
+    status: "available",
+    group: "network",
+    href: "https://claude.ai/code/artifact/75274761-0337-485a-82ef-7fd770e16004",
+  },
+  { code: "AZ-900", name: "Microsoft Azure Fundamentals (AZ-900)", certifier: "Microsoft", status: "soon", group: "cloud" },
+  { code: "VMCE", name: "Veeam Certified Engineer (VMCE)", certifier: "Veeam", status: "soon", group: "cloud" },
+];
+
+export const EXAM_CODES = CERTS.map((c) => c.code);
+
+const pt = {
+  skip: "Pular para o conteúdo",
+  nav: {
+    home: "Home",
+    how: "Como funciona",
+    packages: "Pacotes",
+    certs: "Certificações",
+    faq: "Perguntas",
+    map: "Mapa da prova",
+  },
+  langToggle: "PT ⇄ EN",
+  clientArea: "Área do Cliente",
+  cta: "Ver certificações",
+  availableTag: "Disponível",
+  bf: { label: "Black Friday", date: "27.11", sr: "Black Friday em 27 de novembro." },
+  hero: {
+    eyebrow: "Certificações internacionais de segurança e TI",
+    titleLead: "Domine sua certificação",
+    titleEmphasis: "antes que a prova te domine.",
+    sub: "Resumos, simulados e PBQs para as principais provas de segurança e TI, em PT-BR e EN-US.",
+    ctaPrimary: "Ver certificações",
+    ctaSecondary: "Ver como funciona",
+  },
+  quiz: {
+    header: "Simulado · Security+ SY0-701",
+    time: "Tempo",
+    progress: "Questão 12 de 78",
+    domain: "Domínio 2.0 · Ameaças",
+    question: "Um funcionário recebe um e-mail que imita o banco e pede a senha por um link. Que ataque é esse?",
+    options: ["Vishing", "Phishing", "Smishing", "Pharming"],
+    correct: 1,
+    idle: "Escolha uma alternativa. A explicação aparece aqui.",
+    right: "Correta.",
+    wrong: "Ainda não.",
+    explanation:
+      "Phishing é o e-mail que se passa por alguém confiável para roubar dados. Por SMS seria smishing; por ligação, vishing.",
+    mode: "Modo treino: troque a resposta quando quiser",
+    link: "Ver como funciona",
+    badges: ["Explicação em cada alternativa", "Tempo da prova real", "PT-BR e EN-US"],
+  },
+  stats: [
+    { n: "7", label: "certificações no catálogo" },
+    { n: "3", label: "módulos: resumos, simulados e PBQs" },
+    { n: "2", label: "idiomas: PT-BR e EN-US" },
+    { n: "3", label: "pacotes por certificação" },
+  ],
+  pause: "Pausar animações",
+  resume: "Retomar animações",
+  tags: ["PT-BR", "EN-US", "PBQ", "BLUEPRINT", "TREINO", "SIMULADO"],
+  quality: {
+    tag: "qualidade",
+    title: "O que você leva em cada certificação",
+    question: "Uma empresa quer negar o acesso mesmo que uma senha vaze. Qual controle adiciona essa proteção?",
+    options: [
+      "Política de senhas mais longas",
+      "Autenticação multifator (MFA)",
+      "Troca de senha a cada 30 dias",
+      "CAPTCHA no login",
+    ],
+    correct: 1,
+    wrongPick: 2,
+    note: "Se a senha vazar hoje, ela ainda vale até a troca.",
+    cardTitle: "Por que cada alternativa erra",
+    items: [
+      { big: "90 min", text: "Security+ no tempo e na composição da prova oficial" },
+      { big: "PT ⇄ EN", text: "Estude em português, faça a prova em inglês" },
+      { big: "", text: "PBQs no navegador, sem máquina virtual" },
+      { big: "", text: "Desempenho por domínio" },
+    ],
+  },
+  catalog: {
+    tag: "certificacoes",
+    kicker: "Catálogo de certificações",
+    title: "Certificações disponíveis e no roadmap",
+    searchLabel: "Buscar certificação",
+    searchPlaceholder: "SY0-701, CCNA, AZ-900...",
+    certifierLabel: "Certificadora",
+    statusLabel: "Status",
+    all: "Todas",
+    available: "Disponíveis",
+    soon: "Em breve",
+    count: (n: number, total: number) => `${n} de ${total} certificações`,
+    legendAvailable: "Disponível agora",
+    legendSoon: "Em breve (roadmap)",
+    statusAvailable: "Disponível agora",
+    statusSoon: "Em breve",
+    groups: { security: "Segurança", network: "Redes", cloud: "Nuvem e infraestrutura" },
+    action: "Ver pacotes e simulados",
+    empty: "Nenhuma certificação encontrada com esses filtros. Tente outro código ou limpe a busca.",
+    clear: "Limpar filtros",
+  },
+  how: {
+    tag: "como-funciona",
+    title: "Veja como você vai estudar",
+    tabs: {
+      summaries: {
+        label: "Resumos",
+        lead: "Um capítulo por domínio oficial. Marque o progresso e troque de idioma sem perder a página.",
+        header: "Resumos · Security+ SY0-701",
+      },
+      exams: {
+        label: "Simulados",
+        lead: "Mesmo tempo e mesma composição da prova. No fim, seu desempenho por domínio.",
+        header: "Simulados · Security+ SY0-701",
+      },
+      pbqs: {
+        label: "PBQs",
+        lead: "A questão prática da prova: você age sobre uma cena, direto no navegador.",
+        header: "PBQs · Security+ SY0-701",
+      },
+    },
+    chapters: ["1.0 Conceitos", "2.0 Ameaças", "3.0 Arquitetura", "4.0 Operações", "5.0 Gestão"],
+    chapterTitle: "2.4 Ataques de acesso",
+    chapterBody:
+      "Brute force, password spraying e credential stuffing diferem pelo padrão de tentativas: mesma conta vs. mesma senha em contas diferentes vs. credenciais vazadas reaproveitadas...",
+    progress: "Seu progresso: 38%",
+    examProgress: "Questão 51 de 78",
+    examTime: "Tempo",
+    terminal: "Terminal",
+    topology: "Topologia",
+    dragDrop: "Arrastar e soltar",
+    config: "Configuração",
+  },
+  map: {
+    tag: "mapa",
+    title: "Estude pelo peso de cada domínio",
+    label: "Mapa da prova · Security+ SY0-701",
+    source: "Peso de cada domínio segundo os objetivos de exame publicados pela CompTIA.",
+    domains: [
+      { id: "1.0", pct: 12, name: "Conceitos gerais de segurança" },
+      { id: "2.0", pct: 22, name: "Ameaças, vulnerabilidades e mitigações" },
+      { id: "3.0", pct: 18, name: "Arquitetura de segurança" },
+      { id: "4.0", pct: 28, name: "Operações de segurança" },
+      { id: "5.0", pct: 20, name: "Gestão e supervisão do programa de segurança" },
+    ],
+    focus: "Onde focar primeiro: Operações de segurança vale 28% da prova.",
+  },
+  packages: {
+    tag: "pacotes",
+    kicker: "Pacotes",
+    title: "Três pacotes por certificação",
+    sub: "Você compra por certificação. Os valores ficam na página de cada uma.",
+    included: "Incluído",
+    notIncluded: "Não incluído",
+    plans: [
+      { name: "Simulado", desc: "Para medir o seu nível com a prova cronometrada.", includes: 2 },
+      { name: "Estudo Completo", desc: "Para estudar de ponta a ponta, do treino ao simulado.", includes: 5 },
+      { name: "Full + Mentoria", desc: "Para quem quer acompanhamento direto do criador.", includes: 7 },
+    ],
+    features: [
+      "Simulados cronometrados com a composição e o tempo da prova oficial",
+      "Gabarito comentado e desempenho por domínio de cada simulado",
+      "Banco de questões em modo treino, com explicação por alternativa",
+      "PBQs interativas fora do simulado",
+      "Progresso por domínio ao longo do tempo",
+      "Comunidade no Discord ou Telegram",
+      "Chat individual com o criador, até 10 perguntas por mês",
+    ],
+    oldWay: "Do jeito antigo:",
+    ourWay: "Com The Lords Academy:",
+    compare: [
+      {
+        title: "Explicação de erro",
+        old: "Só o gabarito, sem contexto",
+        ours: "Por que cada alternativa erra e quando ela seria a certa",
+      },
+      { title: "PBQ", old: "Vídeo gravado, sem prática", ours: "Simulação interativa de terminal e topologia" },
+      {
+        title: "Simulado",
+        old: "Tempo e formato genéricos",
+        ours: "Composição e tempo oficiais de cada certificação, igual à prova real",
+      },
+    ],
+  },
+  faq: {
+    tag: "faq",
+    title: "Perguntas frequentes",
+    sub: "PBQs, simulados, idiomas, compra por certificação e vínculo com as certificadoras.",
+    items: [
+      {
+        q: "Os PBQs simulam um ambiente real, com terminal ou máquina virtual de verdade?",
+        a: "Não. São simulações fechadas com comandos e telas pré-definidos para cada questão, sem precisar de infraestrutura pesada, focando no raciocínio, igual ao que acontece na prova oficial.",
+      },
+      {
+        q: "O simulado é igual à prova oficial de cada certificação?",
+        a: "Reproduzimos a composição e o tempo oficiais de cada prova (ex.: 78 questões de múltipla escolha + 2 a 4 PBQs em 90 minutos na Security+ SY0-701), seguindo o blueprint publicado pela certificadora.",
+      },
+      {
+        q: "Todas as certificações terão PT-BR e EN-US?",
+        a: "Sim. Toda certificação do catálogo terá simulados e conteúdo nos dois idiomas: resumos, questões, explicações e PBQs, com alternância direta na tela.",
+      },
+      {
+        q: "Como sei quais certificações já estão disponíveis e quais vêm a seguir?",
+        a: "O catálogo mostra o status de cada uma: Disponível agora ou Em breve (roadmap). As disponíveis levam direto aos pacotes e simulados.",
+      },
+      {
+        q: "Preciso comprar todas as certificações de uma vez?",
+        a: "Não. Cada certificação é vendida separadamente, em três pacotes: Simulado, Estudo Completo e Full + Mentoria.",
+      },
+      {
+        q: "A The Lords Academy é afiliada às certificadoras (CompTIA, Cisco, Microsoft, Veeam)?",
+        a: "Não. Usamos os objetivos de exame publicados publicamente por cada certificadora como referência de estrutura e peso por domínio, sem vínculo oficial com nenhuma delas.",
+      },
+    ],
+  },
+  footer: {
+    disclaimer:
+      "The Lords Academy não é afiliada, patrocinada ou endossada pela CompTIA, Cisco, Microsoft ou Veeam. CompTIA Security+, CompTIA CySA+ e CompTIA PenTest+ são marcas da CompTIA; Cisco CCNA é marca da Cisco; Microsoft Azure Fundamentals (AZ-900) é marca da Microsoft; Veeam Certified Engineer (VMCE) é marca da Veeam. Os nomes e objetivos de exame citados nesta página são informações publicadas publicamente pelas respectivas certificadoras, usadas aqui apenas como referência de estrutura de estudo. © 2026 The Lords Academy.",
+  },
+};
+
+export type SiteCopy = typeof pt;
+
+const en: SiteCopy = {
+  skip: "Skip to content",
+  nav: {
+    home: "Home",
+    how: "How it works",
+    packages: "Packages",
+    certs: "Certifications",
+    faq: "Questions",
+    map: "Exam map",
+  },
+  langToggle: "EN ⇄ PT",
+  clientArea: "Client Area",
+  cta: "See certifications",
+  availableTag: "Available",
+  bf: { label: "Black Friday", date: "27.11", sr: "Black Friday on November 27." },
+  hero: {
+    eyebrow: "International security and IT certifications",
+    titleLead: "Master your certification",
+    titleEmphasis: "before the exam masters you.",
+    sub: "Summaries, exams and PBQs for the leading security and IT exams, in PT-BR and EN-US.",
+    ctaPrimary: "See certifications",
+    ctaSecondary: "See how it works",
+  },
+  quiz: {
+    header: "Exam · Security+ SY0-701",
+    time: "Time",
+    progress: "Question 12 of 78",
+    domain: "Domain 2.0 · Threats",
+    question:
+      "An employee gets an email that imitates the bank and asks for the password through a link. Which attack is this?",
+    options: ["Vishing", "Phishing", "Smishing", "Pharming"],
+    correct: 1,
+    idle: "Pick an option. The explanation shows up here.",
+    right: "Correct.",
+    wrong: "Not quite.",
+    explanation:
+      "Phishing is the email that poses as someone trusted to steal data. By text message it would be smishing; by phone call, vishing.",
+    mode: "Practice mode: change your answer anytime",
+    link: "See how it works",
+    badges: ["Explanation on every option", "Real exam timing", "PT-BR and EN-US"],
+  },
+  stats: [
+    { n: "7", label: "certifications in the catalog" },
+    { n: "3", label: "modules: summaries, exams and PBQs" },
+    { n: "2", label: "languages: PT-BR and EN-US" },
+    { n: "3", label: "packages per certification" },
+  ],
+  pause: "Pause animations",
+  resume: "Resume animations",
+  tags: ["PT-BR", "EN-US", "PBQ", "BLUEPRINT", "PRACTICE", "EXAM"],
+  quality: {
+    tag: "qualidade",
+    title: "What you get in every certification",
+    question: "A company wants access denied even if a password leaks. Which control adds that protection?",
+    options: [
+      "Longer password policy",
+      "Multifactor authentication (MFA)",
+      "Password rotation every 30 days",
+      "CAPTCHA on login",
+    ],
+    correct: 1,
+    wrongPick: 2,
+    note: "If the password leaks today, it still works until the change.",
+    cardTitle: "Why each option is wrong",
+    items: [
+      { big: "90 min", text: "Security+ in official exam time and mix" },
+      { big: "PT ⇄ EN", text: "Study in Portuguese, take the exam in English" },
+      { big: "", text: "PBQs in the browser, no virtual machine" },
+      { big: "", text: "Score by domain" },
+    ],
+  },
+  catalog: {
+    tag: "certificacoes",
+    kicker: "Certification catalog",
+    title: "Certifications available now and on the roadmap",
+    searchLabel: "Search certification",
+    searchPlaceholder: "SY0-701, CCNA, AZ-900...",
+    certifierLabel: "Certifier",
+    statusLabel: "Status",
+    all: "All",
+    available: "Available",
+    soon: "Coming soon",
+    count: (n: number, total: number) => `${n} of ${total} certifications`,
+    legendAvailable: "Available now",
+    legendSoon: "Coming soon (roadmap)",
+    statusAvailable: "Available now",
+    statusSoon: "Coming soon",
+    groups: { security: "Security", network: "Networking", cloud: "Cloud and infrastructure" },
+    action: "See packages and exams",
+    empty: "No certification found with these filters. Try another code or clear the search.",
+    clear: "Clear filters",
+  },
+  how: {
+    tag: "como-funciona",
+    title: "See how you will study",
+    tabs: {
+      summaries: {
+        label: "Summaries",
+        lead: "One chapter per official domain. Track your progress and switch languages without losing your page.",
+        header: "Summaries · Security+ SY0-701",
+      },
+      exams: {
+        label: "Exams",
+        lead: "Same time and same mix as the real exam. At the end, your score by domain.",
+        header: "Exams · Security+ SY0-701",
+      },
+      pbqs: {
+        label: "PBQs",
+        lead: "The exam's hands-on question: you act on a scene, right in the browser.",
+        header: "PBQs · Security+ SY0-701",
+      },
+    },
+    chapters: ["1.0 Concepts", "2.0 Threats", "3.0 Architecture", "4.0 Operations", "5.0 Management"],
+    chapterTitle: "2.4 Access attacks",
+    chapterBody:
+      "Brute force, password spraying and credential stuffing differ by attempt pattern: same account vs. same password across accounts vs. reused leaked credentials...",
+    progress: "Your progress: 38%",
+    examProgress: "Question 51 of 78",
+    examTime: "Time",
+    terminal: "Terminal",
+    topology: "Topology",
+    dragDrop: "Drag and drop",
+    config: "Configuration",
+  },
+  map: {
+    tag: "mapa",
+    title: "Study by the weight of each domain",
+    label: "Exam map · Security+ SY0-701",
+    source: "Weight of each domain according to the exam objectives published by CompTIA.",
+    domains: [
+      { id: "1.0", pct: 12, name: "General security concepts" },
+      { id: "2.0", pct: 22, name: "Threats, vulnerabilities and mitigations" },
+      { id: "3.0", pct: 18, name: "Security architecture" },
+      { id: "4.0", pct: 28, name: "Security operations" },
+      { id: "5.0", pct: 20, name: "Security program management and oversight" },
+    ],
+    focus: "Where to focus first: Security Operations is 28% of the exam.",
+  },
+  packages: {
+    tag: "pacotes",
+    kicker: "Packages",
+    title: "Three packages per certification",
+    sub: "You buy per certification. Prices are on each one's page.",
+    included: "Included",
+    notIncluded: "Not included",
+    plans: [
+      { name: "Exam", desc: "To measure your level with the timed exam.", includes: 2 },
+      { name: "Full Study", desc: "To study end to end, from practice to the exam.", includes: 5 },
+      { name: "Full + Mentoring", desc: "For those who want direct guidance from the creator.", includes: 7 },
+    ],
+    features: [
+      "Timed exams with the official exam's composition and time",
+      "Commented answer key and per-domain performance for each exam",
+      "Practice-mode question bank, with an explanation for each option",
+      "Interactive PBQs outside the exam",
+      "Progress by domain over time",
+      "Discord or Telegram community",
+      "One-on-one chat with the creator, up to 10 questions per month",
+    ],
+    oldWay: "The old way:",
+    ourWay: "With The Lords Academy:",
+    compare: [
+      {
+        title: "Error explanation",
+        old: "Just the answer key, no context",
+        ours: "Why each option is wrong and when it would be right",
+      },
+      { title: "PBQ", old: "Recorded video, no practice", ours: "Interactive terminal and topology simulation" },
+      {
+        title: "Exam",
+        old: "Generic time and format",
+        ours: "Each certification's official composition and time, like the real exam",
+      },
+    ],
+  },
+  faq: {
+    tag: "faq",
+    title: "Frequently asked questions",
+    sub: "PBQs, exams, languages, buying per certification and ties to the certifiers.",
+    items: [
+      {
+        q: "Do PBQs simulate a real environment, with a real terminal or virtual machine?",
+        a: "No. They are closed simulations with commands and screens predefined for each question, with no heavy infrastructure, focused on reasoning, just like the official exam.",
+      },
+      {
+        q: "Is the exam the same as each certification's official exam?",
+        a: "We reproduce each exam's official composition and time (e.g. 78 multiple-choice questions + 2 to 4 PBQs in 90 minutes on Security+ SY0-701), following the blueprint published by the certifier.",
+      },
+      {
+        q: "Will every certification have PT-BR and EN-US?",
+        a: "Yes. Every certification in the catalog will have exams and content in both languages: summaries, questions, explanations and PBQs, with direct switching on screen.",
+      },
+      {
+        q: "How do I know which certifications are available and which come next?",
+        a: "The catalog shows each one's status: Available now or Coming soon (roadmap). Available ones take you straight to the packages and exams.",
+      },
+      {
+        q: "Do I need to buy all certifications at once?",
+        a: "No. Each certification is sold separately, in three packages: Exam, Full Study and Full + Mentoring.",
+      },
+      {
+        q: "Is The Lords Academy affiliated with the certifiers (CompTIA, Cisco, Microsoft, Veeam)?",
+        a: "No. We use the exam objectives publicly published by each certifier as a reference for structure and weight by domain, with no official affiliation with any of them.",
+      },
+    ],
+  },
+  footer: {
+    disclaimer:
+      "The Lords Academy is not affiliated with, sponsored by or endorsed by CompTIA, Cisco, Microsoft or Veeam. CompTIA Security+, CompTIA CySA+ and CompTIA PenTest+ are trademarks of CompTIA; Cisco CCNA is a trademark of Cisco; Microsoft Azure Fundamentals (AZ-900) is a trademark of Microsoft; Veeam Certified Engineer (VMCE) is a trademark of Veeam. The exam names and objectives cited on this page are information publicly published by the respective certifiers, used here only as a reference for study structure. © 2026 The Lords Academy.",
+  },
+};
+
+export const COPY: Record<Lang, SiteCopy> = { pt, en };
+
+/** Filters the catalog by free-text query, certifier and status. */
+export function filterCerts(
+  certs: Cert[],
+  { query, certifier, status }: { query: string; certifier: Certifier | "all"; status: CertStatus | "all" },
+): Cert[] {
+  const q = query.trim().toLowerCase();
+  return certs.filter((c) => {
+    if (certifier !== "all" && c.certifier !== certifier) return false;
+    if (status !== "all" && c.status !== status) return false;
+    if (!q) return true;
+    return c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.certifier.toLowerCase().includes(q);
+  });
+}
