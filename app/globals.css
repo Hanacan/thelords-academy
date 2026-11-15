@@ -90,37 +90,37 @@
 :root,
 .dark {
   color-scheme: dark;
-  --background: #070b12;
-  --foreground: #e6eef7;
-  --card: #0f1724;
-  --card-foreground: #e6eef7;
-  --popover: #0e1520;
-  --popover-foreground: #e6eef7;
+  --background: #0d0e11;
+  --foreground: #f0ece5;
+  --card: #18191d;
+  --card-foreground: #f0ece5;
+  --popover: #18191d;
+  --popover-foreground: #f0ece5;
   --primary: #2fd4ff;
   --primary-foreground: #1a1200;
-  --secondary: #152033;
-  --secondary-foreground: #e6eef7;
-  --muted: #152033;
-  --muted-foreground: #bcc9d8;
-  --accent: #152033;
-  --accent-foreground: #e6eef7;
+  --secondary: #23252a;
+  --secondary-foreground: #f0ece5;
+  --muted: #23252a;
+  --muted-foreground: #cec8bf;
+  --accent: #23252a;
+  --accent-foreground: #f0ece5;
   --destructive: #ff7a7a;
-  --border: rgba(160, 200, 255, 0.11);
-  --input: rgba(160, 200, 255, 0.16);
+  --border: rgba(240, 236, 229, 0.09);
+  --input: rgba(240, 236, 229, 0.14);
   --ring: #2fd4ff;
   --chart-1: #2fd4ff;
   --chart-2: #7ee787;
-  --chart-3: #bcc9d8;
+  --chart-3: #cec8bf;
   --chart-4: #5ee6a0;
   --chart-5: #ff7a7a;
   --radius: 0.75rem;
-  --sidebar: #0e1520;
-  --sidebar-foreground: #e6eef7;
+  --sidebar: #18191d;
+  --sidebar-foreground: #f0ece5;
   --sidebar-primary: #2fd4ff;
   --sidebar-primary-foreground: #1a1200;
-  --sidebar-accent: #152033;
-  --sidebar-accent-foreground: #e6eef7;
-  --sidebar-border: rgba(143, 190, 255, 0.17);
+  --sidebar-accent: #23252a;
+  --sidebar-accent-foreground: #f0ece5;
+  --sidebar-border: rgba(240, 236, 229, 0.09);
   --sidebar-ring: #2fd4ff;
 
   /* Extras da marca */
