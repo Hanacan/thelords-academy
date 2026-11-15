@@ -23,8 +23,8 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <a href="#top" aria-label="The Lords Academy" className="mt-14 flex items-baseline gap-[0.15em] leading-[0.8] select-none">
-          <span className="font-serif-italic text-[clamp(3rem,11vw,10rem)] text-faint">The</span>
+        <a href="#top" aria-label="The Lords Academy" className="group mt-14 flex items-baseline gap-[0.15em] leading-[0.8] select-none">
+          <span className="font-serif-italic text-[clamp(3rem,11vw,10rem)] text-faint transition-colors duration-200 group-hover:text-promo">The</span>
           <span className="font-display text-[clamp(3rem,11vw,10rem)] font-bold text-surface-2">Lords Academy</span>
         </a>
       </div>

@@ -29,7 +29,7 @@ export function Wordmark({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="font-serif-italic text-[1.35rem] text-muted-foreground transition-colors group-hover:text-primary max-[380px]:text-[1.15rem]">
+      <span className="font-serif-italic text-[1.35rem] text-muted-foreground transition-colors group-hover:text-promo max-[380px]:text-[1.15rem]">
         The
       </span>
       <span className="font-display text-[1.15rem] font-bold tracking-[-0.02em] max-[380px]:text-[1rem]">
