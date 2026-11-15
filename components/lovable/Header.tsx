@@ -185,7 +185,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 transition-[background-color] duration-300",
+        "sticky top-0 z-40 py-1.5 transition-[background-color] duration-300",
         open && "bg-background/95 backdrop-blur-xl"
       )}
     >
@@ -199,13 +199,13 @@ export function Header() {
       />
       <div className="container-fluid">
         <div className="relative isolate flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
-          {/* Cápsula flutuante: só fundo, borda e sombra entram (opacidade e escala); o conteúdo não se mexe. */}
+          {/* Cápsula sempre visível (pedido do usuário: cabeçalho separado das seções, com margem e moldura). Some só com o menu do celular aberto. */}
           <span
             aria-hidden
             className={cn(
               "pointer-events-none absolute -inset-x-2 inset-y-2 -z-10 sm:-inset-x-4 overflow-hidden rounded-full border border-border-strong/70 bg-background/70 shadow-[0_18px_40px_-22px_oklch(0_0_0/0.75)] backdrop-blur-xl transition-[opacity,scale] duration-300",
               EASE_OUT,
-              scrolled && !open
+              !open
                 ? "scale-100 opacity-100"
                 : "scale-[0.98] opacity-0"
             )}
