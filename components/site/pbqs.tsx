@@ -86,7 +86,7 @@ export function Pbqs() {
           {pbqs.cards.map((c) => (
             <article
               key={c.kind}
-              className="hover-bar cut-14 flex flex-col gap-[1.1rem] border bg-card p-[1.6rem] transition-[transform,border-color] duration-200 hover:-translate-y-[3px] hover:border-primary"
+              className="hover-bar cut-14 flex flex-col gap-[1.1rem] border bg-card p-[1.6rem] transition-[translate,border-color] duration-200 hover:-translate-y-[3px] hover:border-primary"
             >
               <Vis kind={c.kind} />
               <h3 className="text-[1.15rem]">{t(c.h3)}</h3>

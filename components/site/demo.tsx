@@ -69,7 +69,7 @@ export function Demo() {
                     onClick={() => choose(i)}
                     aria-pressed={isPicked}
                     className={cn(
-                      "flex w-full items-start gap-3 rounded-[3px] border px-4 py-[0.85rem] text-left transition-colors duration-150 hover:border-accent-2",
+                      "flex w-full items-start gap-3 rounded-[3px] border px-4 py-[0.85rem] text-left transition-[border-color,background-color,scale] duration-150 hover:border-accent-2 active:scale-[0.99]",
                       mode === "simulado" && isPicked && "border-primary bg-primary/10",
                       revealed && o.correct && "border-success bg-success/[0.12]",
                       revealed && !o.correct && "border-destructive bg-destructive/10"
@@ -79,7 +79,7 @@ export function Demo() {
                     <span>{t(o.text)}</span>
                   </button>
                   {revealed ? (
-                    <div className="mt-[0.55rem] ml-8 border-l-2 pl-[0.9rem] text-[0.9rem] text-muted-foreground" role="status">
+                    <div className="enter-feedback mt-[0.55rem] ml-8 border-l-2 pl-[0.9rem] text-[0.9rem] text-muted-foreground" role="status">
                       {o.correct ? (
                         <span className="inline-flex items-center gap-1 text-success">
                           <Check className="size-3.5" aria-hidden="true" /> {t(demo.right)}
@@ -106,13 +106,13 @@ export function Demo() {
                 type="button"
                 aria-expanded={resumoOpen}
                 onClick={() => setResumoOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-colors hover:border-accent-2 hover:text-accent-2"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-[color,border-color,scale] hover:border-accent-2 hover:text-accent-2 active:scale-[0.97]"
               >
                 <ArrowRight className="size-3.5" aria-hidden="true" />
                 {t(demo.resumoBtn)}
               </button>
               {resumoOpen ? (
-                <div className="absolute top-[calc(100%+6px)] left-0 z-[5] w-[min(320px,90vw)] rounded-[3px] border bg-muted px-4 py-[0.9rem] text-[0.85rem] shadow-[0_12px_30px_-15px_var(--shadow)]">
+                <div className="absolute top-[calc(100%+6px)] left-0 z-[5] w-[min(320px,90vw)] origin-top-left rounded-[3px] border bg-muted px-4 py-[0.9rem] transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0 text-[0.85rem] shadow-[0_12px_30px_-15px_var(--shadow)]">
                   <span className="mb-[0.4rem] block font-mono text-[0.7rem] text-accent-2">{t(demo.resumoLoc)}</span>
                   {t(demo.resumoText)}
                   <br />
@@ -127,7 +127,7 @@ export function Demo() {
                 type="button"
                 aria-expanded={notesOpen}
                 onClick={() => setNotesOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-colors hover:border-accent-2 hover:text-accent-2"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-[color,border-color,scale] hover:border-accent-2 hover:text-accent-2 active:scale-[0.97]"
               >
                 <PencilLine className="size-3.5" aria-hidden="true" />
                 {t(demo.notesBtn)}

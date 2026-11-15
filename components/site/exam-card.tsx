@@ -82,7 +82,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
                 onClick={() => setPicked(i)}
                 className={cn(
                   "flex min-h-11 items-center gap-3 rounded-[3px] border px-4 py-[0.65rem] text-left text-[0.95rem]",
-                  "transition-[border-color,background-color,transform] duration-150 ease-[ease] hover:border-accent-2 active:scale-[0.99]",
+                  "transition-[border-color,background-color,scale] duration-150 hover:border-accent-2 active:scale-[0.99]",
                   showRight && "border-success bg-success/[0.12]",
                   showWrong && "border-destructive bg-destructive/10"
                 )}
@@ -111,7 +111,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
           <span className="text-muted-foreground">{t(exam.mode)}</span>
           <a href="#demo" className="group/more inline-flex min-h-11 items-center gap-1.5 text-accent-2 no-underline hover:text-foreground">
             {t(exam.more)}
-            <ArrowDown className="size-3.5 transition-transform duration-200 ease-out group-hover/more:translate-y-0.5" aria-hidden="true" />
+            <ArrowDown className="size-3.5 transition-[translate] duration-200 group-hover/more:translate-y-0.5" aria-hidden="true" />
           </a>
         </div>
       </div>

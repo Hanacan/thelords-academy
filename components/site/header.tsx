@@ -23,6 +23,18 @@ function SoonTag({ available }: { available: boolean }) {
   )
 }
 
+/** Nome da prova com o código (última palavra) inteiro: "SY0-701" nunca quebra no hífen. */
+function CertName({ name }: { name: string }) {
+  const i = name.lastIndexOf(" ")
+  if (i < 0) return <span className="whitespace-nowrap">{name}</span>
+  return (
+    <span>
+      {name.slice(0, i + 1)}
+      <span className="whitespace-nowrap">{name.slice(i + 1)}</span>
+    </span>
+  )
+}
+
 function CertList({ onPick }: { onPick?: () => void }) {
   return (
     <ul className="flex flex-col">
@@ -33,13 +45,13 @@ function CertList({ onPick }: { onPick?: () => void }) {
         return (
           <li key={c.code}>
             {available ? (
-              <a href={c.href} onClick={onPick} className={cn(row, "text-foreground no-underline hover:bg-card")}>
-                <span>{c.name}</span>
+              <a href={c.href} onClick={onPick} className={cn(row, "text-foreground no-underline transition-colors hover:bg-card")}>
+                <CertName name={c.name} />
                 <SoonTag available />
               </a>
             ) : (
               <div className={cn(row, "text-muted-foreground")}>
-                <span>{c.name}</span>
+                <CertName name={c.name} />
                 <SoonTag available={false} />
               </div>
             )}
@@ -110,12 +122,12 @@ export function SiteHeader() {
               )}
             >
               {t(nav.certsMenu)}
-              <ChevronDown className={cn("size-3.5 transition-transform duration-150", certOpen && "rotate-180")} aria-hidden="true" />
+              <ChevronDown className={cn("size-3.5 transition-[rotate] duration-200", certOpen && "rotate-180")} aria-hidden="true" />
             </button>
             {certOpen ? (
               <div
                 id="cert-menu"
-                className="absolute top-[calc(100%+0.9rem)] left-1/2 z-50 w-[19rem] -translate-x-1/2 rounded-[3px] border bg-background p-2 shadow-[0_24px_50px_-20px_var(--shadow)]"
+                className="absolute top-[calc(100%+0.9rem)] left-1/2 z-50 w-[19rem] origin-top -translate-x-1/2 rounded-[3px] border bg-background p-2 shadow-[0_24px_50px_-20px_var(--shadow)] transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0"
               >
                 <CertList onPick={() => setCertOpen(false)} />
               </div>
@@ -161,7 +173,7 @@ export function SiteHeader() {
         {mobileOpen ? (
           <div
             id="mobile-menu"
-            className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-6 py-4 min-[861px]:hidden"
+            className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-6 py-4 transition-[opacity,translate] duration-200 starting:-translate-y-1.5 starting:opacity-0 min-[861px]:hidden"
           >
             {nav.links.map((l) => (
               <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="flex min-h-11 items-center text-muted-foreground no-underline hover:text-foreground">

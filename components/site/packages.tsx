@@ -49,9 +49,13 @@ export function Packages() {
               aria-live="polite"
               className="text-outline-primary font-display text-[clamp(2.6rem,6.2vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance wrap-anywhere"
             >
-              {t(tier.name)}
+              <span key={tierId} className="enter-swap block">
+                {t(tier.name)}
+              </span>
             </div>
-            <p className="mt-5 max-w-[34ch] text-muted-foreground">{t(tier.sub)}</p>
+            <p key={tierId} className="enter-panel mt-5 max-w-[34ch] text-muted-foreground">
+              {t(tier.sub)}
+            </p>
           </div>
           <ul className="flex flex-col gap-4">
             {packages.features.map((f, i) => {
@@ -67,7 +71,7 @@ export function Packages() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "mt-[0.1rem] grid size-[1.4rem] shrink-0 place-items-center border",
+                      "mt-[0.1rem] grid size-[1.4rem] shrink-0 place-items-center border transition-[background-color,border-color] duration-200",
                       on && "border-success bg-success text-[#06210F]"
                     )}
                   >

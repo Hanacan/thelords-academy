@@ -19,7 +19,7 @@ function CertCard({ c }: { c: Cert }) {
   return (
     <article
       className={cn(
-        "flex flex-col items-start rounded-[3px] border p-[1.6rem] transition-[transform,border-color] duration-200 hover:-translate-y-[3px]",
+        "enter-swap flex flex-col items-start rounded-[3px] border p-[1.6rem] transition-[translate,border-color] duration-200 hover:-translate-y-[3px]",
         available ? "border-primary bg-card" : "border-dashed opacity-90 hover:border-accent-2"
       )}
     >
