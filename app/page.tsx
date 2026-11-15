@@ -5,12 +5,13 @@ import { Catalog } from "@/components/site/catalog"
 import { Showcase } from "@/components/site/showcase"
 import { ExamMap } from "@/components/site/exam-map"
 import { Packages } from "@/components/site/packages"
-import { CtaBanner, Faq, SiteFooter } from "@/components/site/rest"
+import { Faq, SiteFooter } from "@/components/site/rest"
 
 /*
- * Home enxuta (15/11/2026): 8 seções, o produto fala mais que o texto.
+ * Home enxuta (15/11/2026): 7 seções, o produto fala mais que o texto.
  * Fora da página por enquanto, mas com o código guardado: Modules, Pbqs, Languages, Demo,
- * Compare e Testimonials (depoimentos ilustrativos voltam quando houver reais).
+ * Compare, Testimonials (depoimentos ilustrativos voltam quando houver reais) e CtaBanner
+ * (fecho com os códigos do catálogo, retirado a pedido do usuário em 15/11/2026).
  */
 export default function Home() {
   return (
@@ -24,7 +25,6 @@ export default function Home() {
         <ExamMap />
         <Packages />
         <Faq />
-        <CtaBanner />
       </main>
       <SiteFooter />
     </>

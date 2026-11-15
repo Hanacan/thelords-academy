@@ -125,7 +125,7 @@ Atualização de 15/11/2026 (passo anti-IA, mesma ordem de seções):
 - FAQ em duas colunas com título fixo. Fecho com os sete códigos do catálogo em tipografia (disponível em ciano com link, em breve em contorno).
 - Títulos nomeiam a coisa (ex.: "Certificações disponíveis e no roadmap"), não slogan. Nada de "Pronto para...?".
 
-Home enxuta de 15/11/2026 (base anterior guardada na etiqueta git `variante-2`): Hero com selos flutuantes em volta da questão → Grade de qualidade (quadrados, quase sem texto) → Catálogo (cartões só com código, nome e status) → Como funciona (abas com a tela do produto grande e idioma trocando ao vivo) → Mapa da prova → Pacotes com três linhas do comparativo → FAQ → Fecho. Regra: uma frase por bloco, o produto fala. Depoimentos fora até haver reais.
+Home enxuta de 15/11/2026 (base anterior guardada na etiqueta git `variante-2`): Hero com selos flutuantes em volta da questão → Grade de qualidade (quadrados, quase sem texto) → Catálogo (cartões só com código, nome e status) → Como funciona (abas com a tela do produto grande e idioma trocando ao vivo) → Mapa da prova → Pacotes com três linhas do comparativo → FAQ. O fecho com os códigos do catálogo saiu a pedido do usuário (15/11/2026). Regra: uma frase por bloco, o produto fala. Depoimentos fora até haver reais.
 - Acento quente `--progress: #FFB547` (âmbar), só em progresso e conquista dentro das telas do produto. Contraste 11,2 no fundo e 10,4 no cartão; matiz a mais de 50° de todas as outras cores. Nunca em botão nem em título.
 
 A Home é **geral**: fala da plataforma e do catálogo. O que é de uma certificação só (ticket com código, números da prova, demo) pertence à **página de cada certificação**, cujo molde é `the-lords-academy-v3.html`.
