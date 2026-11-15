@@ -1,7 +1,6 @@
 "use client";
 
 import { Catalog } from "@/components/lovable/Catalog";
-import { ExamMap } from "@/components/lovable/ExamMap";
 import { Faq } from "@/components/lovable/Faq";
 import { Footer } from "@/components/lovable/Footer";
 import { Header, PromoBar } from "@/components/lovable/Header";
@@ -31,7 +30,6 @@ function Page() {
         <Quality />
         <Catalog />
         <HowItWorks />
-        <ExamMap />
         <Packages />
         <Faq />
       </main>

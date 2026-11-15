@@ -7,7 +7,6 @@ export function Footer() {
   const links = [
     { href: "#certificacoes", label: t.nav.certs },
     { href: "#como-funciona", label: t.nav.how },
-    { href: "#mapa", label: t.nav.map },
     { href: "#pacotes", label: t.nav.packages },
     { href: "#faq", label: t.nav.faq },
   ];

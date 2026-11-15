@@ -18,7 +18,7 @@ export function Faq() {
     <section id="faq" className="py-[clamp(3.5rem,6.5vw,6rem)]">
       <div className="container-fluid grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
-          <Kicker index="06" label={t.nav.faq} />
+          <Kicker index="05" label={t.nav.faq} />
           <h2 className="font-display headline mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[0.95]">
             <Emphasize text={f.title} />
           </h2>

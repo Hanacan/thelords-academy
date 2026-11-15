@@ -17,7 +17,7 @@ export function Packages() {
   return (
     <section id="pacotes" className="relative bg-surface py-[clamp(3.5rem,6.5vw,6rem)]">
       <div className="container-fluid">
-        <SectionHead index="05" kicker={p.kicker} title={p.title} sub={p.sub} />
+        <SectionHead index="04" kicker={p.kicker} title={p.title} sub={p.sub} />
 
         {/* Mobile: pick a plan */}
         <div role="tablist" className="frame mt-10 inline-flex rounded-full bg-background p-1 md:hidden">
