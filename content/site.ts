@@ -40,6 +40,9 @@ export const CERTS: Cert[] = [
 
 export const EXAM_CODES = CERTS.map((c) => c.code);
 
+/** Fabricantes na faixa rolante (pedido do usuário, 15/11/2026). Só nomes em texto, sem logotipo. */
+export const VENDORS = ["CompTIA", "ISC²", "Cisco", "Microsoft", "Amazon", "Veeam"];
+
 const pt = {
   skip: "Pular para o conteúdo",
   nav: {
@@ -247,7 +250,7 @@ const pt = {
   },
   footer: {
     disclaimer:
-      "The Lords Academy não é afiliada, patrocinada ou endossada pela CompTIA, Cisco, Microsoft ou Veeam. CompTIA Security+, CompTIA CySA+ e CompTIA PenTest+ são marcas da CompTIA; Cisco CCNA é marca da Cisco; Microsoft Azure Fundamentals (AZ-900) é marca da Microsoft; Veeam Certified Engineer (VMCE) é marca da Veeam. Os nomes e objetivos de exame citados nesta página são informações publicadas publicamente pelas respectivas certificadoras, usadas aqui apenas como referência de estrutura de estudo. © 2026 The Lords Academy.",
+      "The Lords Academy não é afiliada, patrocinada ou endossada pela CompTIA, ISC², Cisco, Microsoft, Amazon ou Veeam. ISC² é marca da ISC2, Inc.; Amazon e AWS são marcas da Amazon.com, Inc. ou de suas afiliadas. CompTIA Security+, CompTIA CySA+ e CompTIA PenTest+ são marcas da CompTIA; Cisco CCNA é marca da Cisco; Microsoft Azure Fundamentals (AZ-900) é marca da Microsoft; Veeam Certified Engineer (VMCE) é marca da Veeam. Os nomes e objetivos de exame citados nesta página são informações publicadas publicamente pelas respectivas certificadoras, usadas aqui apenas como referência de estrutura de estudo. © 2026 The Lords Academy.",
   },
 };
 
@@ -461,7 +464,7 @@ const en: SiteCopy = {
   },
   footer: {
     disclaimer:
-      "The Lords Academy is not affiliated with, sponsored by or endorsed by CompTIA, Cisco, Microsoft or Veeam. CompTIA Security+, CompTIA CySA+ and CompTIA PenTest+ are trademarks of CompTIA; Cisco CCNA is a trademark of Cisco; Microsoft Azure Fundamentals (AZ-900) is a trademark of Microsoft; Veeam Certified Engineer (VMCE) is a trademark of Veeam. The exam names and objectives cited on this page are information publicly published by the respective certifiers, used here only as a reference for study structure. © 2026 The Lords Academy.",
+      "The Lords Academy is not affiliated with, sponsored by or endorsed by CompTIA, ISC², Cisco, Microsoft, Amazon or Veeam. ISC² is a trademark of ISC2, Inc.; Amazon and AWS are trademarks of Amazon.com, Inc. or its affiliates. CompTIA Security+, CompTIA CySA+ and CompTIA PenTest+ are trademarks of CompTIA; Cisco CCNA is a trademark of Cisco; Microsoft Azure Fundamentals (AZ-900) is a trademark of Microsoft; Veeam Certified Engineer (VMCE) is a trademark of Veeam. The exam names and objectives cited on this page are information publicly published by the respective certifiers, used here only as a reference for study structure. © 2026 The Lords Academy.",
   },
 };
 

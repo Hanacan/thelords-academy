@@ -11,6 +11,7 @@ import { Packages } from "@/components/lovable/Packages";
 import { Quality } from "@/components/lovable/Quality";
 import { SiteProvider, useSite } from "@/lib/site-context";
 import { BorderTester } from "@/components/lovable/border-tester";
+import { CodeRain } from "@/components/lovable/code-rain";
 
 /* Home portada da cópia feita no Lovable (lords-academy-site.json, versão 2.0, 15/11/2026). */
 function Page() {
@@ -23,6 +24,7 @@ function Page() {
       >
         {t.skip}
       </a>
+      <CodeRain />
       <PromoBar />
       <Header />
       <main id="conteudo">

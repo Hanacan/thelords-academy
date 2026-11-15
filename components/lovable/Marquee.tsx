@@ -2,7 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 
-import { EXAM_CODES } from "@/content/site";
+import { VENDORS } from "@/content/site";
 import { useSite } from "@/lib/site-context";
 
 function Track({ items, reverse, render }: { items: string[]; reverse?: boolean; render: (s: string, i: number) => React.ReactNode }) {
@@ -19,7 +19,7 @@ function Track({ items, reverse, render }: { items: string[]; reverse?: boolean;
 export function Marquee() {
   const { t, paused, togglePaused } = useSite();
   return (
-    <section aria-label="SY0-701, CS0-004, PT0-003, N10-009, 200-301, AZ-900, VMCE" className="relative border-y border-border py-8">
+    <section aria-label={VENDORS.join(", ")} className="relative border-y border-border py-8">
       <div className="container-fluid mb-4 flex justify-end">
         <button
           type="button"
@@ -34,7 +34,7 @@ export function Marquee() {
       <div aria-hidden className="space-y-5">
         <Track
           reverse
-          items={EXAM_CODES}
+          items={VENDORS}
           render={(code, i) => (
             <span key={i} className="flex items-center">
               <span
