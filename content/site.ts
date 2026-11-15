@@ -106,9 +106,30 @@ const pt = {
     correct: 1,
     idle: "Escolha uma alternativa. A explicação aparece aqui.",
     right: "Correta.",
-    wrong: "Ainda não.",
-    explanation:
-      "Phishing é o e-mail que se passa por alguém confiável para roubar dados. Por SMS seria smishing; por ligação, vishing.",
+    wrong: "Incorreta.",
+    // Nosso método (pedido do usuário, 15/11/2026): cada alternativa errada diz por que está errada
+    // e como a questão seria se ela fosse a correta. A correta diz por que está certa.
+    whyRight: "Por que está correta",
+    whyWrong: "Por que está errada",
+    wouldBe: "Seria a correta se",
+    explanations: [
+      {
+        why: "Vishing é o golpe por ligação ou mensagem de voz. Aqui o contato chegou por e-mail.",
+        wouldBe: "alguém ligasse para o funcionário fingindo ser do banco e pedisse a senha por telefone.",
+      },
+      {
+        why: "Phishing é o e-mail que se passa por alguém confiável, como o banco, para roubar dados. O e-mail falso e o link pedindo a senha são exatamente isso.",
+        wouldBe: "",
+      },
+      {
+        why: "Smishing é o mesmo golpe feito por SMS. Aqui a mensagem chegou por e-mail.",
+        wouldBe: "o funcionário recebesse um SMS imitando o banco com um link pedindo a senha.",
+      },
+      {
+        why: "Pharming leva a pessoa a um site falso mesmo quando ela digita o endereço certo, por DNS adulterado ou arquivo hosts alterado. Aqui ninguém mexeu no endereço: o golpe veio num e-mail.",
+        wouldBe: "o funcionário digitasse o endereço do banco no navegador e caísse num site falso que pede a senha.",
+      },
+    ],
     mode: "Modo treino: troque a resposta quando quiser",
     link: "Ver como funciona",
     badges: ["Explicação em cada alternativa", "Tempo da prova real", "PT-BR e EN-US"],
@@ -325,9 +346,28 @@ const en: SiteCopy = {
     correct: 1,
     idle: "Pick an option. The explanation shows up here.",
     right: "Correct.",
-    wrong: "Not quite.",
-    explanation:
-      "Phishing is the email that poses as someone trusted to steal data. By text message it would be smishing; by phone call, vishing.",
+    wrong: "Incorrect.",
+    whyRight: "Why it is correct",
+    whyWrong: "Why it is wrong",
+    wouldBe: "It would be correct if",
+    explanations: [
+      {
+        why: "Vishing is the scam done by phone call or voice message. Here the contact came by email.",
+        wouldBe: "someone called the employee pretending to be the bank and asked for the password over the phone.",
+      },
+      {
+        why: "Phishing is the email that poses as someone trusted, like the bank, to steal data. The fake email and the link asking for the password are exactly that.",
+        wouldBe: "",
+      },
+      {
+        why: "Smishing is the same scam done by text message. Here the message came by email.",
+        wouldBe: "the employee got a text message imitating the bank with a link asking for the password.",
+      },
+      {
+        why: "Pharming sends people to a fake site even when they type the right address, through tampered DNS or an altered hosts file. Here nobody touched the address: the scam came in an email.",
+        wouldBe: "the employee typed the bank's address in the browser and landed on a fake site asking for the password.",
+      },
+    ],
     mode: "Practice mode: change your answer anytime",
     link: "See how it works",
     badges: ["Explanation on every option", "Real exam timing", "PT-BR and EN-US"],

@@ -84,7 +84,7 @@ function QuizCard() {
             })}
           </ul>
 
-          <p
+          <div
             aria-live="polite"
             className={cn(
               "mt-5 min-h-[3.25rem] border-l-2 pl-4 text-[0.9rem] leading-relaxed transition-colors",
@@ -92,16 +92,25 @@ function QuizCard() {
             )}
           >
             {picked === null ? (
-              q.idle
+              <p>{q.idle}</p>
             ) : (
-              <>
-                <strong className={cn("font-semibold", isRight ? "text-success" : "text-destructive")}>
-                  {isRight ? q.right : q.wrong}
-                </strong>{" "}
-                <span className="text-muted-foreground">{q.explanation}</span>
-              </>
+              <div key={picked} className="animate-in fade-in duration-200">
+                <p>
+                  <strong className={cn("font-semibold", isRight ? "text-success" : "text-destructive")}>
+                    {isRight ? q.right : q.wrong}
+                  </strong>{" "}
+                  <span className="text-foreground">{isRight ? q.whyRight : q.whyWrong}:</span>{" "}
+                  <span className="text-muted-foreground">{q.explanations[picked].why}</span>
+                </p>
+                {!isRight && q.explanations[picked].wouldBe ? (
+                  <p className="mt-2">
+                    <span className="text-foreground">{q.wouldBe}</span>{" "}
+                    <span className="text-muted-foreground">{q.explanations[picked].wouldBe}</span>
+                  </p>
+                ) : null}
+              </div>
             )}
-          </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-strong bg-background/40 px-6 py-4">
