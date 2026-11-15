@@ -5,9 +5,9 @@ description: Identidade visual, tom de voz e regras de design da marca "The Lord
 
 # The Lords Academy: guia de marca
 
-Fonte da verdade visual: `the-lords-academy-home-v2.html` (arquivo de trabalho, raiz do projeto). Cópia congelada do estado aprovado: `variantes-salvas/variante-1/`. Se este guia e o arquivo de trabalho divergirem, o arquivo vence e este guia deve ser corrigido na mesma tarefa.
+Fonte da verdade visual: o projeto Next.js em `C:\dev\lords-academy` (desde 15/11/2026; textos em `lib/content.ts`, tokens em `app/globals.css`). O HTML `the-lords-academy-home-v2.html` virou referência. Cópia congelada do estado aprovado antes da troca de stack: `variantes-salvas/variante-1/`. Se este guia e o arquivo de trabalho divergirem, o arquivo vence e este guia deve ser corrigido na mesma tarefa.
 
-Atualizado em 14/11/2026. Mudanças grandes desde a versão anterior: paleta escura em ciano (a paleta "latão e petróleo sobre papel claro" foi descartada), fundo do hero com o código da prova, bordas com rótulo, faixas inclinadas e a seção de roteamento no fim.
+Atualizado em 15/11/2026. Mudanças grandes desde a versão anterior: paleta escura em ciano (a paleta "latão e petróleo sobre papel claro" foi descartada), fundo do hero com o código da prova, bordas com rótulo, faixas inclinadas e a seção de roteamento no fim.
 
 ## Roteamento: qual skill cuida de quê
 
@@ -109,11 +109,21 @@ Regras:
 - Faixas inclinadas (`.tape-run`): rolagem contínua lenta (40 a 80s por ciclo), uma em cada sentido.
 - Troca do código da prova: entra de baixo com fade em 0.5s (`cert-swap`).
 - Durações entre 0.15 e 0.3s para feedback. Movimento sempre com função. `prefers-reduced-motion` desliga faixas, ciclo do código, cursor piscando e contadores.
+- Tokens de movimento (15/11/2026): `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` é o padrão de toda transição (160ms); `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` para algo que se move na tela (sublinhado das abas). Nunca `transition-all`: nomear as propriedades. No Tailwind 4, `translate` e `scale` são propriedades próprias: listar `translate`/`scale`, não `transform`.
+- Pressão: botões e alternadores em `scale(0.97)`, superfícies grandes (alternativas) em `0.99`. Menus abrem do gatilho com opacidade e escala 0.97 em 200ms; fechar é instantâneo.
+- Entrada do hero uma vez no carregamento, com tempos por importância. Pausa global (WCAG 2.2.2) só para o movimento contínuo: faixas, cursor, ciclo do código e cronômetro.
 - Cuidado com containers que rolam (`overflow-x: auto`): eles cortam o hover vertical. Dar folga com padding e margem negativa (correção feita no carrossel de depoimentos).
 
 ## Estrutura da Home (validada em 11/11/2026, Variante 1)
 
 Hero geral (promessa + cartão do catálogo + números da plataforma + faixas) → Catálogo com busca e filtros, agrupado por área, com roadmap ("Disponível agora" / "Em breve") → Três módulos em abas → Como funcionam as PBQs (4 formatos) → PT-BR e EN-US lado a lado → Experimente uma questão → Pacotes (seletor com nome gigante) → Comparativo → Depoimentos (ilustrativos até haver reais) → FAQ → CTA final.
+
+Atualização de 15/11/2026 (passo anti-IA, mesma ordem de seções):
+- O cartão de admissão do hero mostra uma questão de verdade (modo treino, cronômetro, explicação).
+- Módulos abre com o **mapa da prova**: peso oficial dos domínios da Security+ SY0-701 (12, 22, 18, 28, 20%) numa barra proporcional. É o momento único da página; não criar outro igual.
+- PBQs com hierarquia: terminal em destaque, três formatos menores. Nunca quatro cartões iguais.
+- FAQ em duas colunas com título fixo. Fecho com os sete códigos do catálogo em tipografia (disponível em ciano com link, em breve em contorno).
+- Títulos nomeiam a coisa (ex.: "Certificações disponíveis e no roadmap"), não slogan. Nada de "Pronto para...?".
 
 A Home é **geral**: fala da plataforma e do catálogo. O que é de uma certificação só (ticket com código, números da prova, demo) pertence à **página de cada certificação**, cujo molde é `the-lords-academy-v3.html`.
 
@@ -158,4 +168,5 @@ Pacotes por certificação, nunca assinatura única: **Simulado**, **Estudo Comp
 - Faixa Black Friday em vermelho e preto, com mais contraste (11/11/2026). Vermelho só na campanha.
 - Troquei uma faixa existente quando o usuário pediu uma nova (11/11/2026). No lugar: acrescentar sem substituir.
 - Skills subutilizadas (14/11/2026): em 15 ajustes, só 2 skills invocadas. No lugar: a tabela de roteamento acima, repetida em `CLAUDE.md`, mais um gancho em `.claude/settings.json` que lembra ao editar páginas.
+- "Sem parecer design genérico de IA" (15/11/2026). No lugar: hero mostra o produto real, base de movimento com curvas próprias, seções com composições diferentes e um único momento memorável ligado à prova (mapa da prova). Referência de execução: Lovable (mesma stack).
 - _(próximas correções entram aqui)_
