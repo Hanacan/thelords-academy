@@ -6,14 +6,14 @@ import { useSite } from "@/lib/site-context";
 
 /*
  * Fundo de código em movimento (pedido do usuário, 15/11/2026): colunas de caracteres caindo devagar,
- * em vermelho quase transparente (até 15%), atrás de todo o conteúdo. Decoração pura: aria-hidden, sem clique.
+ * em vermelho translúcido (cabeça a 32%, rastro mais fraco), atrás de todo o conteúdo. Decoração pura: aria-hidden, sem clique.
  * Para com o botão "Pausar animações" (WCAG 2.2.2) e fica estático com "reduzir movimento".
  */
 const GLYPHS = "0123456789ABCDEF{}[]<>/$#=;:".split("");
 const FONT = 14; // px
 const COL = 22; // distância entre colunas
-const TRAIL = 16; // caracteres no rastro de cada coluna
-const HEAD_ALPHA = 0.15; // brilho máximo da cabeça: 15%, pedido do usuário
+const TRAIL = 22; // caracteres no rastro de cada coluna
+const HEAD_ALPHA = 0.32; // cabeça a 32%; com 15% o usuário não percebia o efeito
 const RGB = "244, 79, 98"; // vermelho da barra da Black Friday (--promo), pedido do usuário
 const FPS = 24;
 
@@ -54,7 +54,7 @@ export function CodeRain() {
       const cols = Math.ceil(w / COL);
       const rows = h / FONT;
       // Cerca de metade das colunas fica em espera (começa bem acima da tela), para a chuva ser esparsa.
-      heads = Array.from({ length: cols }, () => Math.random() * rows * 2 - rows);
+      heads = Array.from({ length: cols }, () => Math.random() * rows * 1.4 - rows * 0.4);
       speeds = Array.from({ length: cols }, () => 0.06 + Math.random() * 0.14);
       seeds = Array.from({ length: cols }, () => Math.floor(Math.random() * 1000));
     };
@@ -69,7 +69,7 @@ export function CodeRain() {
         for (let k = 0; k < TRAIL; k++) {
           const row = head - k;
           if (row < 0 || row > rows) continue;
-          const a = HEAD_ALPHA * (1 - k / TRAIL) * (k === 0 ? 1 : 0.75);
+          const a = HEAD_ALPHA * (k === 0 ? 1 : 0.8 * (1 - k / TRAIL) ** 0.7);
           ctx.fillStyle = `rgba(${RGB}, ${a.toFixed(3)})`;
           ctx.fillText(glyph(c, row, seeds[c]), c * COL + 4, row * FONT);
         }
@@ -84,7 +84,7 @@ export function CodeRain() {
       for (let c = 0; c < heads.length; c++) {
         heads[c] += speeds[c];
         if (heads[c] - TRAIL > rows) {
-          heads[c] = -Math.random() * rows; // volta ao topo depois de uma pausa aleatória
+          heads[c] = -Math.random() * rows * 0.4; // volta ao topo depois de uma pausa curta
           seeds[c] = Math.floor(Math.random() * 1000);
         }
         // troca um caractere de vez em quando, como código sendo reescrito
