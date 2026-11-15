@@ -1,0 +1,181 @@
+"use client"
+
+import * as React from "react"
+import { ChevronDown, Menu, X } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { useLang } from "@/lib/i18n"
+import { CERTS, nav } from "@/lib/content"
+import { cn } from "@/lib/utils"
+
+function SoonTag({ available }: { available: boolean }) {
+  const { t } = useLang()
+  return (
+    <span
+      className={cn(
+        "shrink-0 rounded-[3px] border px-[0.4rem] py-[0.15rem] font-mono text-[0.66rem] tracking-[0.04em] uppercase",
+        available ? "border-success text-success" : "border-border text-muted-foreground"
+      )}
+    >
+      {t(available ? nav.available : nav.soon)}
+    </span>
+  )
+}
+
+function CertList({ onPick }: { onPick?: () => void }) {
+  return (
+    <ul className="flex flex-col">
+      {CERTS.map((c) => {
+        const available = c.status === "available" && c.href
+        const row =
+          "flex items-center justify-between gap-3 rounded-[3px] px-[0.8rem] py-[0.7rem] text-[0.86rem]"
+        return (
+          <li key={c.code}>
+            {available ? (
+              <a href={c.href} onClick={onPick} className={cn(row, "text-foreground no-underline hover:bg-card")}>
+                <span>{c.name}</span>
+                <SoonTag available />
+              </a>
+            ) : (
+              <div className={cn(row, "text-muted-foreground")}>
+                <span>{c.name}</span>
+                <SoonTag available={false} />
+              </div>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+export function SiteHeader() {
+  const { t, toggle, lang } = useLang()
+  const [certOpen, setCertOpen] = React.useState(false)
+  const [mobileOpen, setMobileOpen] = React.useState(false)
+  const dropRef = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => {
+    function onDoc(e: MouseEvent) {
+      if (dropRef.current && !dropRef.current.contains(e.target as Node)) setCertOpen(false)
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setCertOpen(false)
+        setMobileOpen(false)
+      }
+    }
+    document.addEventListener("click", onDoc)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("click", onDoc)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [])
+
+  const langLabel = lang === "pt" ? "Mudar para inglês" : "Switch to Portuguese"
+
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/88 backdrop-blur-[8px]">
+      <div className="container-site relative flex items-center justify-between py-4">
+        <a href="#top" className="font-mono text-[0.86rem] font-bold tracking-[0.05em] no-underline">
+          {nav.brand}
+        </a>
+
+        <nav className="flex items-center gap-7 text-[0.92rem] max-[860px]:hidden" aria-label="Principal">
+          {nav.links.slice(0, 3).map((l) => (
+            <a key={l.href} href={l.href} className="text-muted-foreground no-underline transition-colors hover:text-foreground">
+              {t(l.label)}
+            </a>
+          ))}
+          <div className="relative" ref={dropRef}>
+            <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={certOpen}
+              aria-controls="cert-menu"
+              onClick={() => setCertOpen((o) => !o)}
+              className={cn(
+                "inline-flex items-center gap-[0.35rem] text-muted-foreground transition-colors hover:text-foreground",
+                certOpen && "text-foreground"
+              )}
+            >
+              {t(nav.certsMenu)}
+              <ChevronDown className={cn("size-3.5 transition-transform duration-150", certOpen && "rotate-180")} aria-hidden="true" />
+            </button>
+            {certOpen ? (
+              <div
+                id="cert-menu"
+                className="absolute top-[calc(100%+0.9rem)] left-1/2 z-50 w-[19rem] -translate-x-1/2 rounded-[3px] border bg-background p-2 shadow-[0_24px_50px_-20px_var(--shadow)]"
+              >
+                <CertList onPick={() => setCertOpen(false)} />
+              </div>
+            ) : null}
+          </div>
+          <a href={nav.links[3].href} className="text-muted-foreground no-underline transition-colors hover:text-foreground">
+            {t(nav.links[3].label)}
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-[0.9rem]">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={langLabel}
+            className="rounded-[3px] border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em] transition-colors hover:border-accent-2 hover:text-accent-2 max-[560px]:hidden"
+          >
+            {lang === "pt" ? "PT ⇄ EN" : "EN ⇄ PT"}
+          </button>
+          <Button
+            variant="brandGhost"
+            size="brandSm"
+            nativeButton={false} render={<a href="#" title={t(nav.clientAreaTitle)} />}
+            className="max-[860px]:hidden"
+          >
+            {t(nav.clientArea)}
+          </Button>
+          <Button variant="brand" size="brandSm" nativeButton={false} render={<a href="#certificacoes" />}>
+            {t(nav.cta)}
+          </Button>
+          <button
+            type="button"
+            className="hidden max-[860px]:inline-flex"
+            aria-label={t(nav.openMenu)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen((o) => !o)}
+          >
+            {mobileOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+          </button>
+        </div>
+
+        {mobileOpen ? (
+          <div
+            id="mobile-menu"
+            className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-6 py-4 min-[861px]:hidden"
+          >
+            {nav.links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-muted-foreground no-underline hover:text-foreground">
+                {t(l.label)}
+              </a>
+            ))}
+            <div>
+              <span className="font-mono text-[0.7rem] tracking-[0.1em] text-muted-foreground uppercase">{t(nav.certsMenu)}</span>
+              <div className="mt-2 -mx-[0.8rem]">
+                <CertList onPick={() => setMobileOpen(false)} />
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={langLabel}
+              className="w-fit rounded-[3px] border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em]"
+            >
+              {lang === "pt" ? "PT ⇄ EN" : "EN ⇄ PT"}
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </header>
+  )
+}

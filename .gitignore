@@ -37,3 +37,13 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Skills de terceiros: restaurar com `npx skills experimental_install -a claude-code` (lista em skills-lock.json)
+/.agents/
+/.claude/skills/*
+!/.claude/skills/lords-brand/
+!/.claude/skills/frontend-design/
+
+# Claude Code: configuracao pessoal e saidas do Playwright MCP
+/.claude/settings.local.json
+/.playwright-mcp/

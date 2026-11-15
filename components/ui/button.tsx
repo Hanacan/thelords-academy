@@ -17,8 +17,16 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        /* Marca: botao primario com canto cortado (acao/prova) */
+        brand:
+          "cut-10 rounded-none bg-primary font-mono text-[0.86rem] font-bold tracking-[0.04em] text-primary-foreground uppercase transition-[transform,filter] duration-150 hover:-translate-y-0.5 hover:brightness-110",
+        /* Marca: botao fantasma com sublinhado que cresce */
+        brandGhost:
+          "relative overflow-hidden rounded-[3px] border-border bg-transparent font-mono text-[0.86rem] tracking-[0.04em] text-foreground uppercase after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent-2 after:transition-transform after:duration-200 hover:border-accent-2 hover:text-accent-2 hover:after:scale-x-100",
       },
       size: {
+        brand: "h-auto gap-2 px-[1.4rem] py-[0.85rem]",
+        brandSm: "h-auto gap-2 px-4 py-[0.55rem] text-[0.78rem]",
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
