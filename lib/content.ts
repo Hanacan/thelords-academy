@@ -144,38 +144,6 @@ export const hero = {
     pt: "Conteúdo alinhado aos objetivos de exame publicados oficialmente por cada certificadora.",
     en: "Content aligned with the exam objectives officially published by each certifier.",
   },
-  ticket: {
-    stub: { pt: "Cartão de admissão · Catálogo", en: "Admission ticket · Catalog" },
-    serial: "Nº LA-0731",
-    big: "07",
-    bigLabel: { pt: "7 certificações no catálogo", en: "7 certifications in the catalog" },
-    meta1: { pt: "Certificações no catálogo", en: "Certifications in the catalog" },
-    meta2: { pt: "2 disponíveis · 5 em breve", en: "2 available · 5 coming soon" },
-    steps: [
-      {
-        n: "01",
-        href: "#modulos",
-        title: { pt: "Resumo", en: "Summary" },
-        desc: { pt: "Leitura organizada pelo blueprint oficial de cada certificação.", en: "Reading organized by each certification's official blueprint." },
-      },
-      {
-        n: "02",
-        href: "#demo",
-        title: { pt: "Treino ou simulado", en: "Practice or exam" },
-        desc: {
-          pt: "Explicação por alternativa no treino, ou simulado cronometrado igual à prova real.",
-          en: "Per-option explanations in practice, or a timed exam just like the real one.",
-        },
-      },
-      {
-        n: "03",
-        href: "#pbqs",
-        title: { pt: "PBQ", en: "PBQ" },
-        desc: { pt: "Simulação interativa de terminal e topologia, sem decoreba.", en: "Interactive terminal and topology simulation, no memorizing." },
-      },
-    ],
-    term: "listar --certificacoes --idiomas pt-br,en-us",
-  },
   stats: [
     { n: 7, label: { pt: "certificações no catálogo", en: "certifications in the catalog" } },
     { n: 3, label: { pt: "módulos em cada uma: resumos, simulados e PBQs", en: "modules in each: summaries, exams and PBQs" } },
@@ -187,6 +155,38 @@ export const hero = {
   playMotion: { pt: "Retomar animações", en: "Resume animations" },
   tapeA: CERT_CODES.map((c) => c + " ◆ ").join(""),
   tapeB: { pt: "PT-BR ◆ EN-US ◆ PBQ ◆ BLUEPRINT ◆ TREINO ◆ SIMULADO ◆ ", en: "PT-BR ◆ EN-US ◆ PBQ ◆ BLUEPRINT ◆ PRACTICE ◆ EXAM ◆ " },
+}
+
+/** Tela de simulado do hero (exemplo real de questão, modo treino). Valores de tela, não estatísticas. */
+export const exam = {
+  stub: { pt: "Simulado · Security+ SY0-701", en: "Exam · Security+ SY0-701" },
+  timerLabel: { pt: "Tempo", en: "Time" },
+  timerStart: 74 * 60 + 12,
+  current: 12,
+  total: 78,
+  counter: { pt: "Questão 12 de 78", en: "Question 12 of 78" },
+  progressLabel: { pt: "Progresso do simulado", en: "Exam progress" },
+  domain: { pt: "Domínio 2.0 · Ameaças", en: "Domain 2.0 · Threats" },
+  stem: {
+    pt: "Um funcionário recebe um e-mail que imita o banco e pede a senha por um link. Que ataque é esse?",
+    en: "An employee gets an email that imitates the bank and asks for the password through a link. Which attack is this?",
+  },
+  optionsLabel: { pt: "Alternativas", en: "Options" },
+  options: [
+    { letter: "A", text: { pt: "Vishing", en: "Vishing" }, correct: false },
+    { letter: "B", text: { pt: "Phishing", en: "Phishing" }, correct: true },
+    { letter: "C", text: { pt: "Smishing", en: "Smishing" }, correct: false },
+    { letter: "D", text: { pt: "Pharming", en: "Pharming" }, correct: false },
+  ],
+  hint: { pt: "Escolha uma alternativa. A explicação aparece aqui.", en: "Pick an option. The explanation shows up here." },
+  right: { pt: "Correta.", en: "Correct." },
+  wrong: { pt: "Ainda não.", en: "Not quite." },
+  why: {
+    pt: "Phishing é o e-mail que se passa por alguém confiável para roubar dados. Por SMS seria smishing; por ligação, vishing.",
+    en: "Phishing is the email that poses as someone trusted to steal data. By text message it would be smishing; by phone call, vishing.",
+  },
+  mode: { pt: "Modo treino: troque a resposta quando quiser", en: "Practice mode: change your answer anytime" },
+  more: { pt: "Ver uma questão completa", en: "See a full question" },
 }
 
 /** Campanha. Só nome e data: nenhuma oferta inventada. Remover ou trocar a data depois da campanha. */

@@ -4,9 +4,18 @@ import * as React from "react"
 import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { ExamCard } from "@/components/site/exam-card"
 import { useLang } from "@/lib/i18n"
 import { setMotionPaused, useMotionPaused, usePrefersReducedMotion } from "@/lib/motion"
 import { CERT_CODES, campaign, hero } from "@/lib/content"
+
+/**
+ * Entrada do hero (choreograph): o título é o protagonista; o resto sobe menos e chega depois,
+ * com intervalos que diminuem (0, 120, 160, 220ms). Decoração só aparece, sem mover.
+ */
+function enter(delayMs: number, y = 12, durMs = 600): React.CSSProperties {
+  return { "--d": `${delayMs}ms`, "--enter-y": `${y}px`, "--enter-dur": `${durMs}ms` } as React.CSSProperties
+}
 
 /** Número que conta de 0 até o alvo ao carregar (desligado com reduzir movimento). */
 function CountUp({ to, reduced }: { to: number; reduced: boolean }) {
@@ -40,7 +49,7 @@ function CampaignRibbon() {
   )
   return (
     <>
-      <div className="bf-ribbon" aria-hidden="true">
+      <div className="bf-ribbon" aria-hidden="true" data-enter="fade" style={enter(350, 0, 600)}>
         <div className="tape-run">
           {Array.from({ length: 10 }, (_, i) => (
             <React.Fragment key={i}>{seg}</React.Fragment>
@@ -55,7 +64,7 @@ function CampaignRibbon() {
 function Tape() {
   const { t } = useLang()
   return (
-    <div className="relative mt-[clamp(2.5rem,5vw,4rem)] h-[160px] overflow-hidden" aria-hidden="true">
+    <div className="relative mt-[clamp(2.5rem,5vw,4rem)] h-[160px] overflow-hidden" aria-hidden="true" data-enter="fade" style={enter(420, 0, 700)}>
       <div className="tape-band tape-band-a">
         <div className="tape-run">
           {Array.from({ length: 6 }, (_, i) => (
@@ -111,16 +120,16 @@ export function Hero() {
     <section id="top" ref={ref} className="hero-bg relative overflow-hidden">
       <CampaignRibbon />
 
-      <div className="container-site grid grid-cols-[1.15fr_0.85fr] items-center gap-14 pt-[clamp(3.5rem,8vw,6.5rem)] pb-[clamp(2.5rem,5vw,4rem)] max-[900px]:grid-cols-1">
+      <div className="container-site grid grid-cols-[1.15fr_0.85fr] items-center gap-14 pt-[clamp(3.5rem,8vw,6.5rem)] pb-[clamp(2.5rem,5vw,4rem)] max-[900px]:grid-cols-1 max-[900px]:pt-[4.5rem]">
         <div>
-          <p className="eyebrow-cursor inline-flex items-center gap-2.5 font-mono text-[0.82rem] tracking-[0.1em] text-accent-2 uppercase">
+          <p data-enter="fade" style={enter(0, 0, 500)} className="eyebrow-cursor inline-flex items-center gap-2.5 font-mono text-[0.82rem] tracking-[0.1em] text-accent-2 uppercase">
             {t(hero.eyebrow)}
           </p>
-          <h1 className="mt-[1.1rem] text-[clamp(2.1rem,4.3vw,3.45rem)] leading-[1.05] tracking-[-0.035em]">
+          <h1 data-enter style={enter(0, 16, 600)} className="mt-[1.1rem] text-[clamp(2.1rem,4.3vw,3.45rem)] leading-[1.05] tracking-[-0.035em]">
             {t(hero.h1a)} <span className="hl">{t(hero.h1b)}</span>
           </h1>
-          <p className="mt-6 max-w-[44ch] text-[1.15rem] text-muted-foreground">{t(hero.lede)}</p>
-          <div className="mt-9 flex flex-wrap gap-4">
+          <p data-enter style={enter(120, 10, 550)} className="mt-6 max-w-[44ch] text-[1.15rem] text-muted-foreground">{t(hero.lede)}</p>
+          <div data-enter style={enter(220, 8, 500)} className="mt-9 flex flex-wrap gap-4">
             <Button variant="brand" size="brand" nativeButton={false} render={<a href="#certificacoes" />} className="group/cta">
               {t(hero.ctaPrimary)}
               <ArrowRight data-icon="inline-end" className="transition-transform duration-200 group-hover/cta:translate-x-1" aria-hidden="true" />
@@ -130,52 +139,12 @@ export function Hero() {
               <ArrowDown data-icon="inline-end" className="transition-transform duration-200 group-hover/cta:translate-y-0.5" aria-hidden="true" />
             </Button>
           </div>
-          <p className="mt-7 max-w-[52ch] font-mono text-[0.78rem] text-muted-foreground">{t(hero.trust)}</p>
+          <p data-enter="fade" style={enter(300, 0, 450)} className="mt-7 max-w-[52ch] font-mono text-[0.78rem] text-muted-foreground">{t(hero.trust)}</p>
         </div>
 
-        {/* Cartão de admissão de exame (elemento-assinatura) */}
-        <div className="ticket-corner cut-16 relative border bg-card shadow-[0_20px_50px_-25px_var(--shadow)]">
-          <div className="flex items-center justify-between gap-4 bg-background px-6 py-[0.85rem] font-mono text-[0.68rem] tracking-[0.08em] text-muted-foreground uppercase">
-            <span>{t(hero.ticket.stub)}</span>
-            <span className="font-bold text-primary">{hero.ticket.serial}</span>
-          </div>
-          <div className="ticket-perf" aria-hidden="true" />
-          <div className="p-6">
-            <div className="flex items-end justify-between gap-4 border-b border-dashed pb-[1.1rem]">
-              <span
-                className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-[0.95] font-extrabold tracking-[-0.03em] text-primary"
-                aria-label={t(hero.ticket.bigLabel)}
-              >
-                {hero.ticket.big}
-              </span>
-              <span className="text-right font-mono text-[0.7rem] leading-[1.7] tracking-[0.08em] text-muted-foreground uppercase">
-                {t(hero.ticket.meta1)}
-                <br />
-                {t(hero.ticket.meta2)}
-              </span>
-            </div>
-            <div className="flex flex-col gap-[0.4rem] pt-[0.6rem]">
-              {hero.ticket.steps.map((s) => (
-                <a
-                  key={s.n}
-                  href={s.href}
-                  className="hover-bar grid grid-cols-[2.2rem_1fr] items-start gap-[0.9rem] py-3 pr-[0.8rem] pl-4 no-underline transition-[transform,background-color] duration-200 hover:translate-x-[5px] hover:bg-muted focus-visible:translate-x-[5px] focus-visible:bg-muted"
-                >
-                  <span className="font-mono text-base font-bold text-primary">{s.n}</span>
-                  <div>
-                    <p className="font-display text-[1.05rem] leading-[1.1] font-extrabold tracking-[-0.03em]">{t(s.title)}</p>
-                    <p className="mt-[0.3rem] text-[0.86rem] text-muted-foreground">{t(s.desc)}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-            <div
-              className="mt-[1.1rem] border bg-[color-mix(in_srgb,var(--background)_70%,black)] px-[0.9rem] py-[0.7rem] font-mono text-[0.78rem] text-success"
-              aria-hidden="true"
-            >
-              <span className="text-primary">$</span> {hero.ticket.term} <span className="cursor-blink bg-success" />
-            </div>
-          </div>
+        {/* Cartão de admissão = tela de simulado de verdade (support, entra aos 160ms) */}
+        <div data-enter style={enter(160, 14, 650)}>
+          <ExamCard />
         </div>
       </div>
 

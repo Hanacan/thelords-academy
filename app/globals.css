@@ -75,6 +75,13 @@
   --container-site: 72rem;
 }
 
+/* Curvas de movimento do projeto (Emil Kowalski). Bloco @theme normal: vira variavel CSS de verdade
+   e tambem redefine as classes ease-out / ease-in-out do Tailwind, que sao fracas demais. */
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 :root,
 .dark {
   color-scheme: dark;
@@ -241,7 +248,7 @@
     mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
   }
   .hero-bg.cert-swap::after {
-    animation: cert-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: cert-in 0.5s var(--ease-out);
   }
   .hero-bg > * {
     position: relative;
@@ -268,7 +275,7 @@
     padding-bottom: 0.06em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    animation: hl-draw 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: hl-draw 0.8s 0.5s var(--ease-out) both;
   }
 
   /* Cartao de admissao: perfuracao e canto marcado */
@@ -406,10 +413,35 @@
 }
 
 /* Pausa global do movimento continuo (botao no hero, WCAG 2.2.2) */
-html[data-motion="paused"] *,
-html[data-motion="paused"] *::before,
-html[data-motion="paused"] *::after {
+html[data-motion="paused"] .tape-run,
+html[data-motion="paused"] .cursor-blink,
+html[data-motion="paused"] .eyebrow-cursor::after {
   animation-play-state: paused !important;
+}
+
+/* Entrada do hero: uma vez, no carregamento. Sem movimento com reduzir movimento (regra global) */
+[data-enter] {
+  animation: enter-rise var(--enter-dur, 600ms) var(--ease-out) var(--d, 0ms) both;
+}
+[data-enter="fade"] {
+  animation-name: enter-fade;
+}
+/* Explicacao da resposta: chega sem pular (preventing a jarring change) */
+.enter-feedback {
+  animation: enter-rise 220ms var(--ease-out) both;
+  --enter-y: 4px;
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 12px));
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes blink {
