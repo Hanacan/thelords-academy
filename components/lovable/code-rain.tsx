@@ -7,7 +7,8 @@ import { useSite } from "@/lib/site-context";
 /*
  * Fundo de código em movimento (pedido do usuário, 15/11/2026): colunas de caracteres caindo devagar,
  * em vermelho translúcido (cabeça a 32%, rastro mais fraco), atrás de todo o conteúdo. Decoração pura: aria-hidden, sem clique.
- * Para com o botão "Pausar animações" (WCAG 2.2.2) e fica estático com "reduzir movimento".
+ * Cai sem parar. Para com o botão "Pausar animações" (WCAG 2.2.2); com "reduzir movimento" a página
+ * começa pausada e o visitante pode ligar pelo botão "Retomar animações".
  */
 const GLYPHS = "0123456789ABCDEF{}[]<>/$#=;:".split("");
 const FONT = 14; // px
@@ -31,7 +32,6 @@ export function CodeRain() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // O canvas não lê variáveis CSS: pega o nome real da fonte mono carregada pelo next/font.
     const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-geist-mono").trim() || "monospace";
     let w = 0;
@@ -95,7 +95,9 @@ export function CodeRain() {
 
     resize();
     draw();
-    if (!reduce) raf = requestAnimationFrame(step);
+    // Sempre roda; quem para é o botão "Pausar animações". Com "reduzir movimento" no sistema a página já
+    // começa pausada (site-context), e o botão "Retomar animações" liga a chuva.
+    raf = requestAnimationFrame(step);
     const onResize = () => {
       resize();
       draw();
