@@ -19,13 +19,13 @@ function CertCard({ c }: { c: Cert }) {
   return (
     <article
       className={cn(
-        "enter-swap flex flex-col items-start rounded-[3px] border p-[1.6rem] transition-[translate,border-color] duration-200 hover:-translate-y-[3px]",
+        "enter-swap flex flex-col items-start rounded-xl border p-[1.6rem] transition-[translate,border-color] duration-200 hover:-translate-y-[3px]",
         available ? "border-primary bg-card" : "border-dashed opacity-90 hover:border-accent-2"
       )}
     >
       <span
         className={cn(
-          "rounded-[3px] border px-2 py-[0.2rem] font-mono text-[0.7rem] tracking-[0.06em] uppercase",
+          "rounded-full border px-2.5 py-[0.2rem] text-[0.78rem] font-medium",
           available ? "border-success text-success" : "text-muted-foreground"
         )}
       >
@@ -95,7 +95,7 @@ export function Catalog() {
             </label>
 
             <div className="grid gap-[0.6rem]">
-              <span className="font-mono text-[0.7rem] tracking-[0.1em] text-muted-foreground uppercase">{t(catalog.providerLabel)}</span>
+              <span className="text-[0.88rem] font-medium text-muted-foreground">{t(catalog.providerLabel)}</span>
               <ToggleGroup
                 aria-label={t(catalog.providerLabel)}
                 variant="chip"
@@ -114,7 +114,7 @@ export function Catalog() {
             </div>
 
             <div className="grid gap-[0.6rem]">
-              <span className="font-mono text-[0.7rem] tracking-[0.1em] text-muted-foreground uppercase">{t(catalog.statusLabel)}</span>
+              <span className="text-[0.88rem] font-medium text-muted-foreground">{t(catalog.statusLabel)}</span>
               <ToggleGroup
                 aria-label={t(catalog.statusLabel)}
                 variant="chip"
@@ -134,7 +134,7 @@ export function Catalog() {
             <p className="font-mono text-[0.8rem] tracking-[0.04em] text-muted-foreground" aria-live="polite">
               <b className="font-bold text-primary">{visible.length}</b> {t(catalog.countOf)} {CERTS.length} {t(catalog.countNoun)}
             </p>
-            <div className="flex flex-wrap gap-7 font-mono text-[0.74rem] tracking-[0.06em] text-muted-foreground uppercase">
+            <div className="flex flex-wrap gap-7 text-[0.88rem] text-muted-foreground">
               <span className="inline-flex items-center gap-[0.55rem]">
                 <i className="inline-block size-[11px] border border-primary bg-primary" aria-hidden="true" />
                 {t(catalog.legendAvailable)}
@@ -152,7 +152,7 @@ export function Catalog() {
           if (!items.length) return null
           return (
             <div key={g.id}>
-              <div className="mt-[clamp(3rem,5vw,4rem)] flex items-center gap-4 font-mono text-[0.78rem] tracking-[0.1em] text-accent-2 uppercase after:h-px after:flex-1 after:bg-border">
+              <div className="mt-[clamp(3rem,5vw,4rem)] flex items-center gap-4 text-[1rem] font-semibold text-accent-2 after:h-px after:flex-1 after:bg-border">
                 {t(g.label)}
               </div>
               <div className="mt-5 grid grid-cols-3 gap-card-gap max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">

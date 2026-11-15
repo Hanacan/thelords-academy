@@ -53,3 +53,30 @@ function subscribeReduced(cb: () => void) {
 export function usePrefersReducedMotion(): boolean {
   return React.useSyncExternalStore(subscribeReduced, () => window.matchMedia(RM_QUERY).matches, () => false)
 }
+
+/**
+ * Entrada suave das seções: cada bloco [data-reveal] surge uma vez ao entrar na tela.
+ * Só arma com JS e sem "reduzir movimento"; sem isso tudo já aparece.
+ */
+export function RevealObserver() {
+  React.useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const root = document.documentElement
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            ;(e.target as HTMLElement).dataset.shown = ""
+            io.unobserve(e.target)
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+    )
+    els.forEach((el) => io.observe(el))
+    root.dataset.revealReady = ""
+    return () => io.disconnect()
+  }, [])
+  return null
+}

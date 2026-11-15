@@ -6,6 +6,7 @@ import { Showcase } from "@/components/site/showcase"
 import { ExamMap } from "@/components/site/exam-map"
 import { Packages } from "@/components/site/packages"
 import { Faq, SiteFooter } from "@/components/site/rest"
+import { RevealObserver } from "@/lib/motion"
 
 /*
  * Home enxuta (15/11/2026): 7 seções, o produto fala mais que o texto.
@@ -27,6 +28,7 @@ export default function Home() {
         <Faq />
       </main>
       <SiteFooter />
+      <RevealObserver />
     </>
   )
 }

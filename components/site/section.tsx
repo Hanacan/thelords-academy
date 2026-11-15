@@ -16,20 +16,21 @@ export function Section({
   tag?: boolean
 }) {
   return (
-    <section id={id} className={cn("relative border-t py-sec-pad", className)}>
+    <section id={id} className={cn("relative py-sec-pad", className)}>
       {tag && id ? (
         <span aria-hidden="true" className="section-tag">
           #{id}
         </span>
       ) : null}
-      {children}
+      <div data-reveal>{children}</div>
     </section>
   )
 }
 
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn("block font-mono text-[1.2rem] tracking-[0.08em] text-accent-2 uppercase", className)}>
+    <span className={cn("inline-flex items-center gap-2 text-[0.95rem] font-semibold text-accent-2", className)}>
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-accent-2 shadow-[0_0_10px_var(--accent-2)]" />
       {children}
     </span>
   )
@@ -50,7 +51,7 @@ export function SectionHead({
   const { t } = useLang()
   return (
     <>
-      {eyebrow ? <Eyebrow>{t(eyebrow)}</Eyebrow> : null}
+      {eyebrow ? <Eyebrow className="mb-1">{t(eyebrow)}</Eyebrow> : null}
       <h2 className={cn("mt-gap-in max-w-[24ch] text-[2.2rem]", titleClass)}>{t(title)}</h2>
       {lede ? <p className="mt-4 max-w-[62ch] text-muted-foreground">{t(lede)}</p> : null}
     </>

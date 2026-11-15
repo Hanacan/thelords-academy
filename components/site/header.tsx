@@ -14,7 +14,7 @@ function SoonTag({ available }: { available: boolean }) {
   return (
     <span
       className={cn(
-        "shrink-0 rounded-[3px] border px-[0.4rem] py-[0.15rem] font-mono text-[0.66rem] tracking-[0.04em] uppercase",
+        "shrink-0 rounded-xl border px-[0.4rem] py-[0.15rem] font-mono text-[0.66rem] tracking-[0.04em] uppercase",
         available ? "border-success text-success" : "border-border text-muted-foreground"
       )}
     >
@@ -41,7 +41,7 @@ function CertList({ onPick }: { onPick?: () => void }) {
       {CERTS.map((c) => {
         const available = c.status === "available" && c.href
         const row =
-          "flex min-h-11 items-center justify-between gap-3 rounded-[3px] px-[0.8rem] py-[0.7rem] text-[0.86rem]"
+          "flex min-h-11 items-center justify-between gap-3 rounded-xl px-[0.8rem] py-[0.7rem] text-[0.86rem]"
         return (
           <li key={c.code}>
             {available ? (
@@ -127,7 +127,7 @@ export function SiteHeader() {
             {certOpen ? (
               <div
                 id="cert-menu"
-                className="absolute top-[calc(100%+0.9rem)] left-1/2 z-50 w-[19rem] origin-top -translate-x-1/2 rounded-[3px] border bg-background p-2 shadow-[0_24px_50px_-20px_var(--shadow)] transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0"
+                className="absolute top-[calc(100%+0.9rem)] left-1/2 z-50 w-[19rem] origin-top -translate-x-1/2 rounded-xl border bg-background p-2 shadow-[0_24px_50px_-20px_var(--shadow)] transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0"
               >
                 <CertList onPick={() => setCertOpen(false)} />
               </div>
@@ -143,7 +143,7 @@ export function SiteHeader() {
             type="button"
             onClick={toggle}
             aria-label={langLabel}
-            className="rounded-[3px] border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em] transition-colors hover:border-accent-2 hover:text-accent-2 max-[560px]:hidden"
+            className="rounded-xl border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em] transition-colors hover:border-accent-2 hover:text-accent-2 max-[560px]:hidden"
           >
             {lang === "pt" ? "PT ⇄ EN" : "EN ⇄ PT"}
           </button>
@@ -190,7 +190,7 @@ export function SiteHeader() {
               type="button"
               onClick={toggle}
               aria-label={langLabel}
-              className="min-h-11 w-fit rounded-[3px] border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em]"
+              className="min-h-11 w-fit rounded-xl border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em]"
             >
               {lang === "pt" ? "PT ⇄ EN" : "EN ⇄ PT"}
             </button>

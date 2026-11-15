@@ -31,7 +31,7 @@ function Screen({
     e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
   }
   return (
-    <div onPointerMove={onMove} className="spotlight ticket-corner cut-16 relative border bg-card shadow-[0_30px_60px_-30px_var(--shadow)]">
+    <div onPointerMove={onMove} className="spotlight ticket-corner cut-16 relative overflow-hidden border bg-card shadow-[0_30px_60px_-30px_var(--shadow)]">
       <div className="flex items-center justify-between gap-4 border-b bg-background px-5 py-3 font-mono text-[0.68rem] tracking-[0.08em] text-muted-foreground uppercase">
         <span className="truncate">{title}</span>
         <div role="group" aria-label={t(showcase.langLabel)} className="flex shrink-0 border">
@@ -115,7 +115,7 @@ function SimuladoScreen({ lang }: { lang: Lang }) {
             aria-pressed={picked === i}
             onClick={() => setPicked(i)}
             className={cn(
-              "flex min-h-11 items-center gap-3 rounded-[3px] border px-4 py-2.5 text-left text-[0.93rem] transition-[border-color,background-color,scale] hover:border-accent-2 active:scale-[0.99]",
+              "flex min-h-11 items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-[0.93rem] transition-[border-color,background-color,scale] hover:border-accent-2 active:scale-[0.99]",
               picked === i && "border-primary bg-primary/10"
             )}
           >
@@ -161,7 +161,7 @@ export function Showcase() {
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="h-auto flex-none rounded-none px-[1.1rem] py-[0.9rem] font-mono text-[0.85rem] tracking-[0.03em] uppercase after:hidden max-[420px]:px-3 max-[420px]:text-[0.78rem]"
+                className="h-auto flex-none rounded-none px-[1.1rem] py-[0.9rem] text-[1rem] font-medium after:hidden max-[420px]:px-3 max-[420px]:text-[0.92rem]"
               >
                 {t(tab.label)}
               </TabsTrigger>

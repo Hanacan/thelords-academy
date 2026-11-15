@@ -40,7 +40,7 @@ export function Quality() {
                   <div
                     key={o}
                     className={cn(
-                      "flex items-center gap-3 rounded-[3px] border px-4 py-2.5 text-[0.92rem]",
+                      "flex items-center gap-3 rounded-xl border px-4 py-2.5 text-[0.92rem]",
                       wrong && "border-destructive bg-destructive/10",
                       right && "border-success bg-success/10"
                     )}

@@ -23,17 +23,17 @@ export function Packages() {
           aria-label={t(packages.ariaTabs)}
           variant="segment"
           size="segment"
-          spacing={0}
+          spacing={1}
           value={[tierId]}
           onValueChange={(v: unknown[]) => v.length && setTierId(String(v[v.length - 1]) as TierId)}
-          className="mt-gap-block flex-wrap rounded-none border"
+          className="mt-gap-block w-fit flex-wrap rounded-xl border bg-white/[0.02] p-1"
         >
           {packages.tiers.map((x) => (
             <ToggleGroupItem
               key={x.id}
               value={x.id}
               aria-controls="pack-panel"
-              className="not-first:border-l group-data-[spacing=0]/toggle-group:px-6"
+              className="px-6"
             >
               {t(x.name)}
             </ToggleGroupItem>
@@ -89,7 +89,7 @@ export function Packages() {
         <dl className="mt-card-gap grid grid-cols-3 gap-card-gap max-[860px]:grid-cols-1">
           {compare.rows.slice(0, 3).map((r) => (
             <div key={r.k.pt} className="border-t pt-4">
-              <dt className="font-mono text-[0.7rem] tracking-[0.08em] text-accent-2 uppercase">{t(r.k)}</dt>
+              <dt className="text-[0.95rem] font-semibold text-accent-2">{t(r.k)}</dt>
               <dd className="mt-2 text-[0.9rem] text-muted-foreground line-through decoration-muted-foreground/50">
                 <span className="sr-only">{t(compare.thOld)}: </span>
                 {t(r.old)}

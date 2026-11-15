@@ -43,7 +43,7 @@ export function Demo() {
             spacing={0}
             value={[mode]}
             onValueChange={changeMode}
-            className="rounded-[3px] border"
+            className="rounded-xl border"
           >
             <ToggleGroupItem value="treino" className="px-[1.1rem] py-[0.6rem] group-data-[spacing=0]/toggle-group:px-[1.1rem]">
               {t(demo.modeTreino)}
@@ -54,7 +54,7 @@ export function Demo() {
           </ToggleGroup>
         </div>
 
-        <div className="rounded-[3px] border bg-background p-[clamp(1.25rem,3vw,2.25rem)]">
+        <div className="rounded-xl border bg-background p-[clamp(1.25rem,3vw,2.25rem)]">
           <span className="font-mono text-[0.72rem] tracking-[0.06em] text-accent-2 uppercase">{t(demo.domain)}</span>
           <p className="mt-[0.6rem] max-w-[60ch] text-[1.15rem]">{t(demo.stem)}</p>
 
@@ -69,7 +69,7 @@ export function Demo() {
                     onClick={() => choose(i)}
                     aria-pressed={isPicked}
                     className={cn(
-                      "flex w-full items-start gap-3 rounded-[3px] border px-4 py-[0.85rem] text-left transition-[border-color,background-color,scale] duration-150 hover:border-accent-2 active:scale-[0.99]",
+                      "flex w-full items-start gap-3 rounded-xl border px-4 py-[0.85rem] text-left transition-[border-color,background-color,scale] duration-150 hover:border-accent-2 active:scale-[0.99]",
                       mode === "simulado" && isPicked && "border-primary bg-primary/10",
                       revealed && o.correct && "border-success bg-success/[0.12]",
                       revealed && !o.correct && "border-destructive bg-destructive/10"
@@ -106,13 +106,13 @@ export function Demo() {
                 type="button"
                 aria-expanded={resumoOpen}
                 onClick={() => setResumoOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-[color,border-color,scale] hover:border-accent-2 hover:text-accent-2 active:scale-[0.97]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-[color,border-color,scale] hover:border-accent-2 hover:text-accent-2 active:scale-[0.97]"
               >
                 <ArrowRight className="size-3.5" aria-hidden="true" />
                 {t(demo.resumoBtn)}
               </button>
               {resumoOpen ? (
-                <div className="absolute top-[calc(100%+6px)] left-0 z-[5] w-[min(320px,90vw)] origin-top-left rounded-[3px] border bg-muted px-4 py-[0.9rem] transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0 text-[0.85rem] shadow-[0_12px_30px_-15px_var(--shadow)]">
+                <div className="absolute top-[calc(100%+6px)] left-0 z-[5] w-[min(320px,90vw)] origin-top-left rounded-xl border bg-muted px-4 py-[0.9rem] transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0 text-[0.85rem] shadow-[0_12px_30px_-15px_var(--shadow)]">
                   <span className="mb-[0.4rem] block font-mono text-[0.7rem] text-accent-2">{t(demo.resumoLoc)}</span>
                   {t(demo.resumoText)}
                   <br />
@@ -127,7 +127,7 @@ export function Demo() {
                 type="button"
                 aria-expanded={notesOpen}
                 onClick={() => setNotesOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-[color,border-color,scale] hover:border-accent-2 hover:text-accent-2 active:scale-[0.97]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-[color,border-color,scale] hover:border-accent-2 hover:text-accent-2 active:scale-[0.97]"
               >
                 <PencilLine className="size-3.5" aria-hidden="true" />
                 {t(demo.notesBtn)}
@@ -136,7 +136,7 @@ export function Demo() {
                 <textarea
                   aria-label={t(demo.notesBtn)}
                   placeholder={t(demo.notesPlaceholder)}
-                  className="mt-3 min-h-[4.5rem] w-full resize-y rounded-[3px] border bg-background px-3 py-[0.6rem] text-[0.9rem]"
+                  className="mt-3 min-h-[4.5rem] w-full resize-y rounded-xl border bg-background px-3 py-[0.6rem] text-[0.9rem]"
                 />
               ) : null}
             </div>

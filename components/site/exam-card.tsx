@@ -40,7 +40,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
   return (
     <div
       style={style}
-      className={cn("ticket-corner cut-16 relative border bg-card shadow-[0_20px_50px_-25px_var(--shadow)]", className)}
+      className={cn("ticket-corner cut-16 relative overflow-hidden border bg-card shadow-[0_20px_50px_-25px_var(--shadow)]", className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-background px-6 py-[0.85rem] font-mono text-[0.68rem] tracking-[0.08em] whitespace-nowrap text-muted-foreground uppercase max-[420px]:px-4">
         <span>{t(exam.stub)}</span>
@@ -81,7 +81,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
                 aria-pressed={isPicked}
                 onClick={() => setPicked(i)}
                 className={cn(
-                  "flex min-h-11 items-center gap-3 rounded-[3px] border px-4 py-[0.65rem] text-left text-[0.95rem]",
+                  "flex min-h-11 items-center gap-3 rounded-xl border px-4 py-[0.65rem] text-left text-[0.95rem]",
                   "transition-[border-color,background-color,scale] duration-150 hover:border-accent-2 active:scale-[0.99]",
                   showRight && "border-success bg-success/[0.12]",
                   showWrong && "border-destructive bg-destructive/10"
@@ -109,7 +109,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-dashed pt-3 font-mono text-[0.7rem] tracking-[0.06em] uppercase">
           <span className="text-muted-foreground">{t(exam.mode)}</span>
-          <a href="#como-funciona" className="group/more inline-flex min-h-11 items-center gap-1.5 text-accent-2 no-underline hover:text-foreground">
+          <a href="#como-funciona" className="group/more inline-flex min-h-11 items-center gap-1.5 font-sans text-[0.9rem] font-medium tracking-normal text-accent-2 normal-case no-underline transition-colors hover:text-foreground">
             {t(exam.more)}
             <ArrowDown className="size-3.5 transition-[translate] duration-200 group-hover/more:translate-y-0.5" aria-hidden="true" />
           </a>

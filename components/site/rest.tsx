@@ -119,7 +119,7 @@ export function Testimonials() {
             {testimonials.items.map((it, i) => (
               <article
                 key={i}
-                className="flex-[0_0_min(420px,82vw)] snap-start rounded-[3px] border bg-card p-[1.6rem] transition-[translate,border-color,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-primary hover:shadow-[0_16px_34px_-20px_var(--shadow)]"
+                className="flex-[0_0_min(420px,82vw)] snap-start rounded-xl border bg-card p-[1.6rem] transition-[translate,border-color,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-primary hover:shadow-[0_16px_34px_-20px_var(--shadow)]"
               >
                 <p className="text-[1.05rem] leading-relaxed">
                   <span className="font-display text-[1.5rem] leading-none text-primary" aria-hidden="true">

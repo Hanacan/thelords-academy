@@ -87,7 +87,7 @@ function Chips() {
             key={c.icon}
             style={{ "--float-dur": dur, "--float-d": d } as React.CSSProperties}
             className={cn(
-              "float-chip z-10 inline-flex items-center gap-2 border bg-background/90 px-3 py-2 font-mono text-[0.7rem] tracking-[0.05em] whitespace-nowrap uppercase shadow-[0_12px_30px_-12px_var(--shadow)] backdrop-blur-sm",
+              "float-chip z-10 inline-flex items-center gap-2 rounded-full border bg-card/85 px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap shadow-[0_14px_34px_-14px_rgba(0,0,0,0.9)] backdrop-blur-md",
               CHIP_POS[i]
             )}
           >
@@ -197,7 +197,7 @@ export function Hero() {
               <div className="tabular font-display text-[clamp(2.3rem,4.6vw,3.7rem)] leading-none font-extrabold tracking-[-0.04em] transition-colors group-hover/stat:text-primary">
                 <CountUp to={s.n} reduced={reduced} />
               </div>
-              <div className="mt-[0.6rem] font-mono text-[0.72rem] leading-normal tracking-[0.08em] text-muted-foreground uppercase">
+              <div className="mt-[0.6rem] text-[0.95rem] leading-snug text-muted-foreground">
                 {t(s.label)}
               </div>
             </div>

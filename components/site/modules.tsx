@@ -44,7 +44,7 @@ function Mock({ id }: { id: string }) {
   }
   const term = modules.terminal
   return (
-    <div className="overflow-x-auto rounded-[3px] bg-background p-4 font-mono text-[0.82rem] leading-[1.7]">
+    <div className="overflow-x-auto rounded-xl bg-background p-4 font-mono text-[0.82rem] leading-[1.7]">
       <div>
         <span className="text-accent-2">{term.prompt}</span> {term.cmd}
       </div>
@@ -90,7 +90,7 @@ export function Modules() {
                 <h3 className="text-[1.44rem]">{t(tab.h3)}</h3>
                 <p className="mt-[0.9rem] max-w-[46ch] text-muted-foreground">{t(tab.p)}</p>
               </div>
-              <div className="rounded-[3px] border bg-card p-5">
+              <div className="rounded-xl border bg-card p-5">
                 <Mock id={tab.id} />
               </div>
             </TabsContent>
