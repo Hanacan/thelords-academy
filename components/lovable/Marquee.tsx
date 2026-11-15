@@ -33,6 +33,7 @@ export function Marquee() {
       </div>
       <div aria-hidden className="space-y-5">
         <Track
+          reverse
           items={EXAM_CODES}
           render={(code, i) => (
             <span key={i} className="flex items-center">
@@ -50,7 +51,6 @@ export function Marquee() {
           )}
         />
         <Track
-          reverse
           items={t.tags}
           render={(tag, i) => (
             <span key={i} className="label-caps flex items-center gap-6 px-3 text-muted-foreground">

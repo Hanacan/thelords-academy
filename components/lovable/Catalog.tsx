@@ -49,8 +49,8 @@ export function Catalog() {
       <div className="container-fluid">
         <SectionHead index="02" kicker={c.kicker} title={c.title} />
 
-        <Reveal className="mt-10 flex flex-col gap-5 rounded-[1.75rem] bg-background/60 p-3 lg:flex-row lg:items-center lg:justify-between">
-          <label className="flex flex-1 items-center gap-3 rounded-full bg-surface-2/70 px-5 py-3 lg:max-w-sm">
+        <Reveal className="frame mt-10 flex flex-col gap-5 rounded-[1.75rem] bg-background p-3 lg:flex-row lg:items-center lg:justify-between">
+          <label className="flex flex-1 items-center gap-3 rounded-full border border-border bg-surface px-5 py-3 lg:max-w-sm">
             <Search className="h-4 w-4 text-faint" />
             <span className="sr-only">{c.searchLabel}</span>
             <input
@@ -113,24 +113,27 @@ export function Catalog() {
             </button>
           </div>
         ) : (
-          <div className="mt-8 space-y-10">
+          <div className="mt-6 space-y-6">
             {GROUPS.map((g) => {
               const rows = results.filter((r) => r.group === g);
               if (!rows.length) return null;
               return (
-                <div key={g}>
-                  <h3 className="font-serif-italic text-[1.7rem] text-muted-foreground">{c.groups[g]}</h3>
-                  <ul className="mt-4 border-t border-border">
+                <div key={g} className="frame overflow-hidden rounded-[1.75rem] bg-background">
+                  <div className="flex items-center justify-between gap-4 border-b border-border-strong bg-surface/50 px-6 py-3.5">
+                    <h3 className="font-serif-italic text-[1.6rem] leading-none">{c.groups[g]}</h3>
+                    <span className="label-caps text-faint">{String(rows.length).padStart(2, "0")}</span>
+                  </div>
+                  <ul>
                     {rows.map((cert, i) => {
                       const available = cert.status === "available";
                       const Row = available ? "a" : "div";
                       return (
-                        <Reveal as="li" key={cert.code} delay={i * 60} className="border-b border-border">
+                        <Reveal as="li" key={cert.code} delay={i * 60} className="border-b border-border last:border-b-0">
                           <Row
                             {...(available ? { href: cert.href } : {})}
                             className={cn(
-                              "group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-6 transition-[padding] duration-500 md:grid-cols-[14rem_1fr_auto]",
-                              available && "hover:pl-3",
+                              "group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 px-6 py-5 transition-[padding,background-color] duration-500 md:grid-cols-[14rem_1fr_auto]",
+                              available && "hover:bg-surface/60 hover:pl-9",
                             )}
                           >
                             <span

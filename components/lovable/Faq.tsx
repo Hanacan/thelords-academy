@@ -7,7 +7,7 @@ import { useSite } from "@/lib/site-context";
 import { cn } from "@/lib/cn-merge";
 
 import { Reveal } from "./Reveal";
-import { Emphasize } from "./SectionHead";
+import { Emphasize, Kicker } from "./SectionHead";
 
 export function Faq() {
   const { t } = useSite();
@@ -18,22 +18,18 @@ export function Faq() {
     <section id="faq" className="py-[clamp(3.5rem,6.5vw,6rem)]">
       <div className="container-fluid grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
-          <p className="label-caps flex items-center gap-3 text-muted-foreground">
-            <span className="text-primary">06</span>
-            <span className="h-px w-8 bg-border-strong" />
-            {t.nav.faq}
-          </p>
+          <Kicker index="06" label={t.nav.faq} />
           <h2 className="font-display headline mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[0.95]">
             <Emphasize text={f.title} />
           </h2>
           <p className="mt-5 max-w-sm text-[1.08rem] leading-relaxed text-muted-foreground">{f.sub}</p>
         </Reveal>
 
-        <ul className="lg:col-span-8">
+        <ul className="frame self-start overflow-hidden rounded-[2rem] bg-surface lg:col-span-8">
           {f.items.map((item, i) => {
             const isOpen = open === i;
             return (
-              <Reveal as="li" key={item.q} delay={i * 50} className="border-b border-border first:border-t">
+              <Reveal as="li" key={item.q} delay={i * 50} className="border-b border-border px-6 last:border-b-0 sm:px-8">
                 <h3>
                   <button
                     type="button"
@@ -69,7 +65,7 @@ export function Faq() {
                   )}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <p className="max-w-2xl pb-7 pr-14 leading-relaxed text-muted-foreground">{item.a}</p>
+                    <p className="max-w-2xl pb-7 leading-relaxed text-muted-foreground sm:pr-14">{item.a}</p>
                   </div>
                 </div>
               </Reveal>

@@ -21,7 +21,7 @@ export function Quality() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
-            <article className="relative h-full overflow-hidden rounded-[2rem] bg-surface p-7 sm:p-10">
+            <article className="frame corner-marks h-full rounded-[2rem] bg-surface p-7 sm:p-10">
               <p className="max-w-lg text-[1.05rem] leading-relaxed">{q.question}</p>
               <ul className="mt-6 grid gap-2">
                 {q.options.map((opt, i) => {
@@ -59,14 +59,14 @@ export function Quality() {
             </article>
           </Reveal>
 
-          <div className="flex flex-col lg:col-span-5">
+          <div className="frame flex flex-col overflow-hidden rounded-[2rem] bg-surface lg:col-span-5">
             {q.items.map((item, i) => (
               <Reveal
                 key={item.text}
                 delay={i * 90}
-                className="group flex flex-1 items-center gap-6 border-t border-border py-7 last:border-b"
+                className="group flex flex-1 items-center gap-6 border-b border-border px-6 py-6 last:border-b-0 sm:px-8"
               >
-                <div className="w-[8.5rem] shrink-0">
+                <div className="w-[8.5rem] shrink-0 border-r border-border pr-6">
                   {i === 0 || i === 1 ? (
                     <span className="font-display text-[2.4rem] font-bold leading-none text-primary">{item.big}</span>
                   ) : i === 2 ? (

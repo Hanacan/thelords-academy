@@ -24,7 +24,7 @@ export function ExamMap() {
           aside={<p className="text-[0.95rem] leading-relaxed text-muted-foreground lg:text-right">{m.source}</p>}
         />
 
-        <Reveal className="mt-14">
+        <Reveal className="frame mt-10 rounded-[2rem] bg-surface p-5 sm:p-8">
           <p className="label-caps text-success">{m.label}</p>
           <div className="mt-5 flex h-4 gap-1 overflow-hidden rounded-full">
             {m.domains.map((d) => (
@@ -39,7 +39,7 @@ export function ExamMap() {
             ))}
           </div>
 
-          <ul className="mt-6 flex flex-col gap-px md:flex-row">
+          <ul className="mt-6 flex flex-col overflow-hidden rounded-2xl border border-border-strong bg-background md:flex-row">
             {m.domains.map((d) => (
               <li
                 key={d.id}
@@ -48,8 +48,8 @@ export function ExamMap() {
                 onFocus={() => setActive(d.id)}
                 tabIndex={0}
                 className={cn(
-                  "min-w-0 cursor-default rounded-2xl p-4 transition-colors duration-500 lg:min-w-[9rem]",
-                  active === d.id && "bg-surface",
+                  "min-w-0 cursor-default border-b border-border p-4 transition-colors duration-500 last:border-b-0 md:min-w-[9rem] md:border-b-0 md:border-r md:last:border-r-0",
+                  active === d.id && "bg-accent/50",
                 )}
               >
                 <span className="font-mono text-[0.75rem] text-faint">{d.id}</span>
@@ -66,7 +66,7 @@ export function ExamMap() {
             ))}
           </ul>
 
-          <p className="mt-10 flex items-center gap-3 text-[1.05rem]">
+          <p className="mt-6 flex items-center gap-3 border-t border-border pt-6 text-[1.05rem]">
             <span className="h-px w-10 bg-primary" />
             {m.focus}
           </p>

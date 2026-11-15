@@ -23,6 +23,17 @@ export function Emphasize({ text, words = 2 }: { text: string; words?: number })
   );
 }
 
+/** Section marker: a boxed running index on a ruled line, like a document tab. */
+export function Kicker({ index, label }: { index: string; label?: ReactNode }) {
+  return (
+    <p className="label-caps flex items-center gap-3 text-muted-foreground">
+      <span className="rounded-md border border-primary/60 bg-primary/10 px-2 py-1 text-primary">{index}</span>
+      {label ? <span>{label}</span> : null}
+      <span aria-hidden className="h-px min-w-8 flex-1 bg-border-strong" />
+    </p>
+  );
+}
+
 /** Editorial section heading: running index, kicker and a large title. */
 export function SectionHead({
   index,
@@ -42,11 +53,7 @@ export function SectionHead({
   return (
     <div className={cn("grid gap-6 lg:grid-cols-12 lg:items-end", className)}>
       <Reveal className="lg:col-span-8">
-        <p className="label-caps flex items-center gap-3 text-muted-foreground">
-          <span className="text-primary">{index}</span>
-          <span className="h-px w-8 bg-border-strong" />
-          {kicker}
-        </p>
+        <Kicker index={index} label={kicker} />
         <h2 className="font-display headline mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[0.95]">
           {typeof title === "string" ? <Emphasize text={title} /> : title}
         </h2>

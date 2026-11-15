@@ -20,7 +20,7 @@ export function Packages() {
         <SectionHead index="05" kicker={p.kicker} title={p.title} sub={p.sub} />
 
         {/* Mobile: pick a plan */}
-        <div role="tablist" className="mt-12 flex w-full rounded-full bg-background/60 p-1 md:hidden">
+        <div role="tablist" className="frame mt-10 inline-flex rounded-full bg-background p-1 md:hidden">
           {p.plans.map((pl, i) => (
             <button
               key={pl.name}
@@ -38,7 +38,7 @@ export function Packages() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-[1.75rem] bg-background p-6 md:hidden">
+        <div className="frame mt-6 rounded-[1.75rem] bg-background p-6 md:hidden">
           <p className="font-display text-[1.6rem] font-semibold text-primary">{p.plans[plan]?.name}</p>
           <p className="mt-1 text-[0.92rem] text-muted-foreground">{p.plans[plan]?.desc}</p>
           <ul className="mt-5">
@@ -65,7 +65,8 @@ export function Packages() {
           </ul>
         </div>
 
-        <Reveal className="mt-10 hidden overflow-hidden rounded-[2rem] bg-background md:block">
+        <div className="corner-marks mt-10 hidden md:block">
+        <Reveal className="frame overflow-hidden rounded-[2rem] bg-background">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr>
@@ -78,7 +79,7 @@ export function Packages() {
                     scope="col"
                     onMouseEnter={() => setPlan(i)}
                     className={cn(
-                      "p-8 align-top font-normal transition-colors duration-500",
+                      "border-l border-border p-8 align-top font-normal transition-colors duration-500",
                       plan === i ? "bg-accent/60" : "",
                     )}
                   >
@@ -107,7 +108,7 @@ export function Packages() {
                       <td
                         key={pl.name}
                         className={cn(
-                          "p-6 pl-8 transition-colors duration-500",
+                          "border-l border-border p-6 pl-8 transition-colors duration-500",
                           plan === i && "bg-accent/60",
                         )}
                       >
@@ -129,12 +130,13 @@ export function Packages() {
             </tbody>
           </table>
         </Reveal>
+        </div>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
           {p.compare.map((c, i) => (
-            <Reveal key={c.title} delay={i * 100}>
+            <Reveal key={c.title} delay={i * 100} className="frame rounded-[1.75rem] bg-background p-7">
               <h3 className="font-serif-italic text-[2rem] leading-none text-success">{c.title}</h3>
-              <dl className="mt-5 space-y-4">
+              <dl className="mt-5 space-y-4 border-t border-border pt-5">
                 <div>
                   <dt className="text-[0.8rem] text-faint">{p.oldWay}</dt>
                   <dd className="mt-1 text-muted-foreground line-through decoration-faint">{c.old}</dd>

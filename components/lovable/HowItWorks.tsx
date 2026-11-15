@@ -15,8 +15,8 @@ const TABS: Tab[] = ["summaries", "exams", "pbqs"];
 function Window({ title, children }: { title: string; children: React.ReactNode }) {
   const { lang, toggleLang } = useSite();
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-border-strong bg-background shadow-[0_40px_80px_-40px_oklch(0_0_0/0.7)]">
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5">
+    <div className="frame overflow-hidden rounded-[1.75rem] bg-background">
+      <div className="flex items-center justify-between gap-4 border-b border-border-strong bg-surface/50 px-5 py-3.5">
         <div className="flex items-center gap-3">
           <span className="flex gap-1.5" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-surface-2" />
@@ -102,7 +102,7 @@ function Exams() {
       <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed">{q.question}</p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {q.options.map((o, i) => (
-          <li key={o} className="flex items-center gap-3 rounded-2xl border border-border px-4 py-3 text-[0.92rem]">
+          <li key={o} className="flex items-center gap-3 rounded-2xl border border-border-strong bg-background/50 px-4 py-3 text-[0.92rem]">
             <span className="font-mono text-[0.75rem] text-faint">{String.fromCharCode(65 + i)}</span>
             {o}
           </li>
@@ -117,7 +117,7 @@ function Pbqs() {
   const h = t.how;
   return (
     <div className="grid gap-3">
-      <div className="rounded-2xl bg-background p-4 font-mono text-[0.75rem] leading-[1.9]">
+      <div className="rounded-2xl border border-border bg-background p-4 font-mono text-[0.75rem] leading-[1.9]">
         <div className="mb-2 flex justify-between text-faint">
           <span className="label-caps">{h.terminal}</span>
           <span className="label-caps">/var/log</span>
@@ -136,7 +136,7 @@ function Pbqs() {
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <figure className="rounded-2xl bg-background p-4">
+        <figure className="rounded-2xl border border-border bg-background p-4">
           <svg viewBox="0 0 160 80" className="h-20 w-full" aria-hidden>
             <g stroke="var(--color-border-strong)" strokeWidth="1.2" fill="none">
               <path d="M40 40 L80 18 L120 40 L80 62 Z" />
@@ -148,7 +148,7 @@ function Pbqs() {
           </svg>
           <figcaption className="label-caps mt-3 text-faint">{h.topology}</figcaption>
         </figure>
-        <figure className="rounded-2xl bg-background p-4">
+        <figure className="rounded-2xl border border-border bg-background p-4">
           <div className="flex flex-wrap gap-1.5 font-mono text-[0.68rem]">
             {["phishing", "DDoS", "ransomware"].map((x) => (
               <span key={x} className="rounded-md bg-primary px-2 py-1 text-primary-foreground">
@@ -163,7 +163,7 @@ function Pbqs() {
           </div>
           <figcaption className="label-caps mt-3 text-faint">{h.dragDrop}</figcaption>
         </figure>
-        <figure className="rounded-2xl bg-background p-4">
+        <figure className="rounded-2xl border border-border bg-background p-4">
           <dl className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 font-mono text-[0.7rem]">
             {[
               ["Ação", "Deny"],
@@ -195,7 +195,7 @@ export function HowItWorks() {
         <SectionHead index="03" kicker={t.nav.how} title={h.title} />
 
         <Reveal className="mt-12">
-          <div role="tablist" className="inline-flex max-w-full rounded-full bg-surface p-1">
+          <div role="tablist" className="frame inline-flex rounded-full bg-surface p-1">
             {TABS.map((key) => (
               <button
                 key={key}
@@ -215,7 +215,8 @@ export function HowItWorks() {
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-4">
+          <div className="frame rounded-[1.75rem] bg-surface p-7 sm:p-8 lg:col-span-4">
+            <p className="label-caps mb-5 border-b border-border pb-4 text-primary">{current.label}</p>
             <p
               key={tab}
               className="font-display animate-in fade-in slide-in-from-bottom-2 text-[clamp(1.6rem,2.4vw,2.1rem)] font-medium leading-[1.15] duration-700"
@@ -224,7 +225,7 @@ export function HowItWorks() {
             </p>
           </div>
           <div className="lg:col-span-8">
-            <div key={tab} className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <div key={tab} className="corner-marks animate-in fade-in slide-in-from-bottom-4 duration-700">
               <Window title={current.header}>
                 {tab === "summaries" ? <Summaries /> : tab === "exams" ? <Exams /> : <Pbqs />}
               </Window>

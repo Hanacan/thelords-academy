@@ -30,15 +30,15 @@ function QuizCard() {
 
   return (
     <div className="relative">
-      <div className="relative rounded-[1.75rem] border border-border-strong bg-surface p-2 shadow-[0_40px_80px_-40px_oklch(0_0_0/0.7)]">
-        <div className="flex items-center justify-between px-5 pb-3 pt-4">
+      <div className="frame corner-marks rounded-[1.75rem] bg-surface">
+        <div className="flex items-center justify-between gap-4 border-b border-border-strong px-6 py-4">
           <span className="label-caps text-muted-foreground">{q.header}</span>
           <span className="label-caps text-muted-foreground">
             {q.time} <span className="ml-1 text-[0.85rem] font-semibold tabular-nums text-primary">{time}</span>
           </span>
         </div>
 
-        <div className="rounded-[1.35rem] bg-background/60 p-5 sm:p-6">
+        <div className="px-6 pb-6 pt-5">
           <div className="flex items-center justify-between gap-3">
             <span className="label-caps text-faint">{q.progress}</span>
             <span className="label-caps text-success">{q.domain}</span>
@@ -49,22 +49,23 @@ function QuizCard() {
 
           <p className="mt-5 text-[1.05rem] leading-relaxed">{q.question}</p>
 
-          <ul className="mt-5 grid gap-2">
+          <ul className="mt-5 border-y border-border">
             {q.options.map((opt, i) => {
               const chosen = picked === i;
               const right = chosen && i === q.correct;
               const wrong = chosen && i !== q.correct;
               return (
-                <li key={opt}>
+                <li key={opt} className="border-b border-border last:border-b-0">
                   <button
                     type="button"
                     onClick={() => setPicked(i)}
                     aria-pressed={chosen}
                     className={cn(
-                      "group flex w-full items-center gap-4 rounded-2xl border px-4 py-3 text-left transition-all duration-300",
-                      "border-border hover:border-border-strong hover:bg-surface-2/60",
-                      right && "border-success/60 bg-success/10 hover:border-success/60 hover:bg-success/10",
-                      wrong && "border-destructive/60 bg-destructive/10 hover:border-destructive/60 hover:bg-destructive/10",
+                      "group relative flex w-full items-center gap-4 px-3 py-3.5 text-left transition-colors duration-300",
+                      "before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-transparent before:transition-colors",
+                      "hover:bg-surface-2/50",
+                      right && "bg-success/10 before:bg-success hover:bg-success/10",
+                      wrong && "bg-destructive/10 before:bg-destructive hover:bg-destructive/10",
                     )}
                   >
                     <span
@@ -103,7 +104,7 @@ function QuizCard() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-strong bg-background/40 px-6 py-4">
           <span className="label-caps text-faint">{q.mode}</span>
           <a href="#como-funciona" className="inline-flex items-center gap-1.5 text-[0.88rem] text-success hover:underline">
             {q.link} <ArrowDown className="h-3.5 w-3.5" />
@@ -140,8 +141,9 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="container-fluid relative grid gap-12 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-16">
-        <div className="lg:col-span-7 lg:pr-6">
+      <div className="container-fluid">
+      <div className="grid gap-12 pb-14 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-14">
+        <div className="lg:col-span-7 lg:self-center lg:pr-6">
           <Reveal>
             <p className="flex items-center gap-3 text-[0.95rem] font-medium text-foreground">
               <span className="h-px w-10 bg-primary" />
@@ -150,7 +152,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="font-display headline mt-7 text-[clamp(3.1rem,8vw,7rem)] font-bold leading-[0.9]">
+            <h1 className="font-display headline mt-7 text-[clamp(3rem,7.6vw,6.75rem)] font-bold leading-[0.9]">
               {h.titleLead}{" "}
               <span className="relative inline">
                 <span className="font-serif-italic text-[1.06em] tracking-[-0.02em] text-primary">{h.titleEmphasis}</span>
@@ -200,20 +202,10 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={200} className="lg:col-span-5 lg:pt-6">
+        <Reveal delay={200} className="lg:col-span-5 lg:pt-4">
           <QuizCard />
         </Reveal>
       </div>
-
-      <div className="container-fluid relative pb-12">
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-border pt-8 md:grid-cols-4">
-          {t.stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 80} className="flex items-start gap-4">
-              <dt className="font-serif-italic text-[clamp(3rem,5vw,4.5rem)] leading-[0.8] text-foreground">{s.n}</dt>
-              <dd className="max-w-[12rem] pt-1 text-[0.92rem] leading-snug text-muted-foreground">{s.label}</dd>
-            </Reveal>
-          ))}
-        </dl>
       </div>
     </section>
   );

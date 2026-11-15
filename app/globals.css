@@ -1,4 +1,4 @@
-/* Estilo portado da cópia do Lovable (versão 2.0). O estilo anterior está no histórico do git. */
+/* Estilo portado da cópia do Lovable (JSON v2, commit 57a9c27). Versões anteriores no histórico do git. */
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
@@ -68,26 +68,26 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* The brand is dark: soft graphite (not deep navy ink), near-white text, signal cyan. */
+/* The brand is dark: light-ish slate graphite (not deep navy ink), near-white text, signal cyan. */
 :root,
 .dark {
   --radius: 0.875rem;
-  --background: oklch(0.27 0.012 252);
+  --background: oklch(0.335 0.012 252);
   --foreground: oklch(0.985 0.004 85);
-  --surface: oklch(0.305 0.013 252);
-  --surface-2: oklch(0.345 0.014 252);
-  --card: oklch(0.305 0.013 252);
+  --surface: oklch(0.37 0.013 252);
+  --surface-2: oklch(0.42 0.014 252);
+  --card: oklch(0.37 0.013 252);
   --card-foreground: oklch(0.985 0.004 85);
-  --popover: oklch(0.325 0.014 252);
+  --popover: oklch(0.395 0.014 252);
   --popover-foreground: oklch(0.985 0.004 85);
   --primary: oklch(0.85 0.13 212);
   --primary-foreground: oklch(0.2 0.02 250);
-  --secondary: oklch(0.33 0.014 252);
+  --secondary: oklch(0.395 0.014 252);
   --secondary-foreground: oklch(0.985 0.004 85);
-  --muted: oklch(0.33 0.014 252);
-  --muted-foreground: oklch(0.88 0.008 245);
-  --faint: oklch(0.74 0.012 245);
-  --accent: oklch(0.34 0.03 225);
+  --muted: oklch(0.395 0.014 252);
+  --muted-foreground: oklch(0.91 0.008 245);
+  --faint: oklch(0.8 0.012 245);
+  --accent: oklch(0.43 0.04 225);
   --accent-foreground: oklch(0.985 0.004 85);
   --success: oklch(0.82 0.15 158);
   --warning: oklch(0.84 0.14 72);
@@ -95,22 +95,22 @@
   --promo-foreground: oklch(0.99 0.004 85);
   --destructive: oklch(0.7 0.19 22);
   --destructive-foreground: oklch(0.99 0.004 85);
-  --border: oklch(0.985 0.004 85 / 12%);
-  --border-strong: oklch(0.985 0.004 85 / 24%);
-  --input: oklch(0.985 0.004 85 / 18%);
+  --border: oklch(0.985 0.004 85 / 14%);
+  --border-strong: oklch(0.985 0.004 85 / 30%);
+  --input: oklch(0.985 0.004 85 / 22%);
   --ring: oklch(0.85 0.13 212 / 60%);
   --chart-1: oklch(0.85 0.13 212);
   --chart-2: oklch(0.82 0.15 158);
   --chart-3: oklch(0.84 0.14 72);
   --chart-4: oklch(0.66 0.2 18);
   --chart-5: oklch(0.88 0.008 245);
-  --sidebar: oklch(0.305 0.013 252);
+  --sidebar: oklch(0.37 0.013 252);
   --sidebar-foreground: oklch(0.985 0.004 85);
   --sidebar-primary: oklch(0.85 0.13 212);
   --sidebar-primary-foreground: oklch(0.2 0.02 250);
-  --sidebar-accent: oklch(0.33 0.014 252);
+  --sidebar-accent: oklch(0.395 0.014 252);
   --sidebar-accent-foreground: oklch(0.985 0.004 85);
-  --sidebar-border: oklch(0.985 0.004 85 / 12%);
+  --sidebar-border: oklch(0.985 0.004 85 / 14%);
   --sidebar-ring: oklch(0.85 0.13 212 / 60%);
 
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
@@ -197,6 +197,38 @@
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
+/* Framed panel: a visible edge plus a faint top highlight, so content sits on a surface instead of floating. */
+@utility frame {
+  border: 1px solid var(--color-border-strong);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.07),
+    0 28px 56px -36px oklch(0 0 0 / 0.55);
+}
+
+/* Printer's crop marks just outside the four corners of a panel. Do not use on overflow-hidden elements. */
+@utility corner-marks {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    pointer-events: none;
+    --cm: color-mix(in oklab, var(--color-primary) 80%, transparent);
+    --cl: 16px;
+    --cw: 1.5px;
+    background:
+      linear-gradient(var(--cm) 0 0) left top / var(--cl) var(--cw),
+      linear-gradient(var(--cm) 0 0) left top / var(--cw) var(--cl),
+      linear-gradient(var(--cm) 0 0) right top / var(--cl) var(--cw),
+      linear-gradient(var(--cm) 0 0) right top / var(--cw) var(--cl),
+      linear-gradient(var(--cm) 0 0) left bottom / var(--cl) var(--cw),
+      linear-gradient(var(--cm) 0 0) left bottom / var(--cw) var(--cl),
+      linear-gradient(var(--cm) 0 0) right bottom / var(--cl) var(--cw),
+      linear-gradient(var(--cm) 0 0) right bottom / var(--cw) var(--cl);
+    background-repeat: no-repeat;
+  }
+}
+
 @utility label-caps {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -224,11 +256,11 @@
   }
 }
 .marquee-track {
-  animation: marquee 60s linear infinite;
+  animation: marquee 90s linear infinite;
 }
 .marquee-track[data-reverse="true"] {
   animation-direction: reverse;
-  animation-duration: 75s;
+  animation-duration: 110s;
 }
 
 /* Hand-drawn underline under the hero emphasis */
