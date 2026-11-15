@@ -89,9 +89,10 @@ const pt = {
   bf: { label: "Black Friday", date: "27.11", sr: "Black Friday em 27 de novembro." },
   hero: {
     eyebrow: "Certificações internacionais de segurança e TI",
-    titleLead: "Passe em",
-    titleEmphasis: "qualquer certificação.",
-    sub: "Com as melhores questões, simulados, PBQs e o melhor resumo do mercado.",
+    // Título pedido pelo usuário (15/11/2026): nomeia o que a pessoa procura para a prova.
+    titleLead: "Questões comentadas, PBQs, simulados",
+    titleEmphasis: "e resumo completo.",
+    sub: "Treine com explicação em cada alternativa e faça simulados cronometrados, em português e inglês.",
     ctaPrimary: "Ver certificações",
     ctaSecondary: "Ver como funciona",
   },
@@ -307,9 +308,9 @@ const en: SiteCopy = {
   bf: { label: "Black Friday", date: "27.11", sr: "Black Friday on November 27." },
   hero: {
     eyebrow: "International security and IT certifications",
-    titleLead: "Pass",
-    titleEmphasis: "any certification.",
-    sub: "With the best questions, practice exams, PBQs and the best summary on the market.",
+    titleLead: "Explained questions, PBQs, practice exams",
+    titleEmphasis: "and a complete summary.",
+    sub: "Practice with an explanation for every option and take timed practice exams, in Portuguese and English.",
     ctaPrimary: "See certifications",
     ctaSecondary: "See how it works",
   },
