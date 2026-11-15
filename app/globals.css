@@ -488,3 +488,11 @@ html[data-motion="paused"] .eyebrow-cursor::after {
     transform: none;
   }
 }
+
+/* Mapa da prova: barras crescem uma vez ao entrar na tela (so depois que o JS arma; sem JS ficam cheias) */
+.bp-bar {
+  transition: scale 700ms var(--ease-out) var(--bp-d, 0ms);
+}
+[data-blueprint][data-armed]:not([data-inview]) .bp-bar {
+  scale: 0 1;
+}

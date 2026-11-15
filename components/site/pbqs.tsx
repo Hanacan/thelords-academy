@@ -2,7 +2,7 @@
 
 import { Section, SectionHead } from "@/components/site/section"
 import { useLang } from "@/lib/i18n"
-import { pbqs } from "@/lib/content"
+import { modules, pbqs } from "@/lib/content"
 
 type Kind = (typeof pbqs.cards)[number]["kind"]
 
@@ -76,14 +76,60 @@ function Vis({ kind }: { kind: Kind }) {
   )
 }
 
+/** Saída ilustrativa do terminal (IPs de documentação, RFC 5737). Soma 47, igual à contagem acima. */
+const LEAD_OUT = [
+  ["21", "203.0.113.44"],
+  ["17", "198.51.100.9"],
+  ["9", "192.0.2.77"],
+] as const
+
+/** Terminal do formato em destaque: uma investigação curta, como a PBQ aparece na prova. */
+function LeadTerminal() {
+  const term = modules.terminal
+  return (
+    <div className="overflow-hidden border bg-background font-mono text-[0.76rem] leading-[1.75]" aria-hidden="true">
+      <div className="flex items-center justify-between gap-4 border-b px-4 py-2 text-[0.66rem] tracking-[0.08em] text-muted-foreground uppercase">
+        <span>terminal</span>
+        <span>/var/log</span>
+      </div>
+      <div className="px-4 py-3">
+        <div>
+          <span className="text-success">{term.prompt}</span> grep -c &quot;Failed password&quot; auth.log
+        </div>
+        <div className="text-muted-foreground">47</div>
+        <div>
+          <span className="text-success">{term.prompt}</span> grep &quot;Failed&quot; auth.log | awk &apos;{"{print $NF}"}&apos; | sort | uniq -c
+        </div>
+        {LEAD_OUT.map(([n, ip]) => (
+          <div key={ip} className="tabular whitespace-pre text-muted-foreground">
+            {n.padStart(7, " ")} <span className="text-foreground">{ip}</span>
+          </div>
+        ))}
+        <div>
+          <span className="text-success">{term.prompt}</span> <span className="cursor-blink bg-primary" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Pbqs() {
   const { t } = useLang()
+  const [lead, ...rest] = pbqs.cards
   return (
     <Section id="pbqs">
       <div className="container-site">
         <SectionHead eyebrow={pbqs.eyebrow} title={pbqs.h2} lede={pbqs.lede} />
-        <div className="mt-gap-block grid grid-cols-4 gap-card-gap max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
-          {pbqs.cards.map((c) => (
+        {/* Hierarquia: o terminal é o formato mais característico de segurança e lidera; os outros três seguem menores */}
+        <article className="hover-bar cut-14 mt-gap-block grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-[clamp(1.5rem,4vw,3.5rem)] border bg-card p-[clamp(1.4rem,3vw,2.25rem)] transition-[translate,border-color] duration-200 hover:-translate-y-[3px] hover:border-primary max-[860px]:grid-cols-1">
+          <LeadTerminal />
+          <div>
+            <h3 className="text-[clamp(1.5rem,2.4vw,2rem)]">{t(lead.h3)}</h3>
+            <p className="mt-3 max-w-[44ch] text-muted-foreground">{t(lead.p)}</p>
+          </div>
+        </article>
+        <div className="mt-card-gap grid grid-cols-3 gap-card-gap max-[760px]:grid-cols-1">
+          {rest.map((c) => (
             <article
               key={c.kind}
               className="hover-bar cut-14 flex flex-col gap-[1.1rem] border bg-card p-[1.6rem] transition-[translate,border-color] duration-200 hover:-translate-y-[3px] hover:border-primary"

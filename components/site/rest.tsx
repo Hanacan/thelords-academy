@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Eyebrow, Section, SectionHead } from "@/components/site/section"
 import { useLang } from "@/lib/i18n"
 import { useMotionPaused } from "@/lib/motion"
-import { compare, cta, faq, footer, nav, testimonials } from "@/lib/content"
+import { CERTS, catalog, compare, cta, faq, footer, nav, testimonials } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 export function Compare() {
@@ -163,9 +163,13 @@ export function Faq() {
   const { t } = useLang()
   return (
     <Section id="faq">
-      <div className="container-site">
-        <h2 className="mt-gap-in text-[2.2rem]">{t(faq.h2)}</h2>
-        <Accordion className="mt-gap-block border-t">
+      {/* Duas colunas: o título fica parado enquanto as perguntas rolam (quebra o ritmo título em cima, conteúdo embaixo) */}
+      <div className="container-site grid grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)] items-start gap-[clamp(2rem,6vw,6rem)] max-[860px]:grid-cols-1">
+        <div className="min-[861px]:sticky min-[861px]:top-28">
+          <h2 className="mt-gap-in max-w-[12ch] text-[2.2rem] max-[860px]:max-w-none">{t(faq.h2)}</h2>
+          <p className="mt-4 max-w-[34ch] text-muted-foreground">{t(faq.topics)}</p>
+        </div>
+        <Accordion className="border-t">
           {faq.items.map((it, i) => (
             <AccordionItem key={i} value={`q${i}`} className="border-b">
               <AccordionTrigger className="rounded-none py-[1.1rem] text-[1.02rem] font-normal hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden">
@@ -184,15 +188,51 @@ export function Faq() {
   )
 }
 
+/**
+ * Fecho: o catálogo inteiro em tipografia, como um quadro de embarque.
+ * Disponível = ciano cheio e com link; em breve = contorno. A cor repete a legenda do catálogo.
+ */
 export function CtaBanner() {
   const { t } = useLang()
   return (
-    <Section className="bg-card text-center" tag={false}>
+    <Section className="overflow-hidden bg-card" tag={false}>
       <div className="container-site">
-        <h2 className="mx-auto max-w-[30ch] text-[2.2rem]">{t(cta.h2)}</h2>
-        <Button variant="brand" size="brand" nativeButton={false} render={<a href="#certificacoes" />} className="mt-7">
-          {t(cta.btn)}
-        </Button>
+        <ul aria-label={t(cta.listLabel)} className="flex flex-wrap items-baseline gap-x-[clamp(1.1rem,2.6vw,2.4rem)] gap-y-3">
+          {CERTS.map((c) => {
+            const available = c.status === "available" && c.href
+            const code = "font-display text-[clamp(2.1rem,5.4vw,4.9rem)] leading-[1] font-extrabold tracking-[-0.015em] whitespace-nowrap"
+            return (
+              <li key={c.code}>
+                {available ? (
+                  <a
+                    href={c.href}
+                    className={cn(code, "text-primary no-underline decoration-[0.06em] underline-offset-[0.12em] transition-colors hover:text-foreground hover:underline")}
+                  >
+                    {c.code}
+                    <span className="sr-only">
+                      {" "}
+                      {c.name}, {t(catalog.tagAvailable)}
+                    </span>
+                  </a>
+                ) : (
+                  <span className={cn(code, "text-outline-muted")}>
+                    {c.code}
+                    <span className="sr-only">
+                      {" "}
+                      {c.name}, {t(catalog.tagSoon)}
+                    </span>
+                  </span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        <div className="mt-[clamp(2.5rem,5vw,4rem)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t pt-8">
+          <h2 className="max-w-[26ch] text-[clamp(1.6rem,2.6vw,2.2rem)]">{t(cta.h2)}</h2>
+          <Button variant="brand" size="brand" nativeButton={false} render={<a href="#certificacoes" />}>
+            {t(cta.btn)}
+          </Button>
+        </div>
       </div>
     </Section>
   )

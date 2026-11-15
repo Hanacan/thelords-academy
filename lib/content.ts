@@ -199,7 +199,7 @@ export const campaign = {
 
 export const catalog = {
   eyebrow: { pt: "Catálogo de certificações", en: "Certification catalog" },
-  h2: { pt: "Cada certificação, seu próprio pacote", en: "Each certification, its own package" },
+  h2: { pt: "Certificações disponíveis e no roadmap", en: "Certifications available now and on the roadmap" },
   lede: {
     pt: "Resumos, simulados cronometrados e PBQs organizados pelo blueprint oficial de cada prova. Ative uma certificação por vez, com o pacote que fizer sentido pra você.",
     en: "Summaries, timed exams and PBQs organized by each exam's official blueprint. Activate one certification at a time, with the package that makes sense for you.",
@@ -226,7 +226,26 @@ export const catalog = {
 }
 
 export const modules = {
-  h2: { pt: "Três módulos, um único mapa de estudo", en: "Three modules, one study map" },
+  h2: { pt: "Resumos, simulados e PBQs guiados pelo blueprint oficial", en: "Summaries, exams and PBQs guided by the official blueprint" },
+  /** Pesos oficiais dos objetivos de exame CompTIA Security+ SY0-701 (públicos). Somam 100. */
+  blueprint: {
+    label: { pt: "Mapa da prova · Security+ SY0-701", en: "Exam map · Security+ SY0-701" },
+    source: {
+      pt: "Peso de cada domínio segundo os objetivos de exame publicados pela CompTIA.",
+      en: "Weight of each domain according to the exam objectives published by CompTIA.",
+    },
+    focus: {
+      pt: "Onde focar primeiro: Operações de segurança vale 28% da prova.",
+      en: "Where to focus first: Security Operations is 28% of the exam.",
+    },
+    domains: [
+      { n: "1.0", w: 12, name: { pt: "Conceitos gerais de segurança", en: "General security concepts" } },
+      { n: "2.0", w: 22, name: { pt: "Ameaças, vulnerabilidades e mitigações", en: "Threats, vulnerabilities and mitigations" } },
+      { n: "3.0", w: 18, name: { pt: "Arquitetura de segurança", en: "Security architecture" } },
+      { n: "4.0", w: 28, name: { pt: "Operações de segurança", en: "Security operations" } },
+      { n: "5.0", w: 20, name: { pt: "Gestão e supervisão do programa de segurança", en: "Security program management and oversight" } },
+    ],
+  },
   tabs: [
     {
       id: "resumos",
@@ -504,7 +523,7 @@ export const packages = {
 }
 
 export const compare = {
-  h2: { pt: "O que muda na prática", en: "What changes in practice" },
+  h2: { pt: "Do jeito antigo x com The Lords Academy", en: "The old way vs. The Lords Academy" },
   lede: {
     pt: "Decorar a alternativa certa sem entender as outras, travar na primeira PBQ, estudar tudo com o mesmo peso sem saber onde focar. É isso que muda.",
     en: "Memorizing the right option without understanding the others, freezing at the first PBQ, studying everything with the same weight without knowing where to focus. That is what changes.",
@@ -542,7 +561,7 @@ export const compare = {
 
 export const testimonials = {
   eyebrow: { pt: "Depoimentos ilustrativos", en: "Illustrative testimonials" },
-  h2: { pt: "O que muda pra quem estuda assim", en: "What changes for those who study this way" },
+  h2: { pt: "O que muda para quem estuda assim", en: "What changes for those who study this way" },
   note: {
     pt: "Ainda não temos alunos matriculados na plataforma. Os cards abaixo ilustram o tipo de resultado que o método busca entregar e serão substituídos por relatos reais assim que a The Lords Academy for lançada.",
     en: "We do not have enrolled students yet. The cards below illustrate the kind of result the method aims for and will be replaced by real accounts as soon as The Lords Academy launches.",
@@ -584,6 +603,10 @@ export const testimonials = {
 
 export const faq = {
   h2: { pt: "Perguntas frequentes", en: "Frequently asked questions" },
+  topics: {
+    pt: "PBQs, simulados, idiomas, compra por certificação e vínculo com as certificadoras.",
+    en: "PBQs, exams, languages, buying per certification and ties to the certifiers.",
+  },
   items: [
     {
       q: { pt: "Os PBQs simulam um ambiente real, com terminal ou máquina virtual de verdade?", en: "Do PBQs simulate a real environment, with a real terminal or virtual machine?" },
@@ -634,7 +657,8 @@ export const faq = {
 }
 
 export const cta = {
-  h2: { pt: "Pronto para parar de decorar e começar a dominar?", en: "Ready to stop memorizing and start mastering?" },
+  h2: { pt: "Escolha sua certificação e veja o que cada pacote inclui", en: "Choose your certification and see what each package includes" },
+  listLabel: { pt: "Certificações do catálogo", en: "Catalog certifications" },
   btn: { pt: "Ver certificações", en: "See certifications" },
 }
 

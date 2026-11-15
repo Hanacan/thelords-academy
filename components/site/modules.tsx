@@ -2,6 +2,7 @@
 
 import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Section, SectionHead } from "@/components/site/section"
+import { Blueprint } from "@/components/site/blueprint"
 import { useLang } from "@/lib/i18n"
 import { modules } from "@/lib/content"
 import { cn } from "@/lib/utils"
@@ -65,7 +66,8 @@ export function Modules() {
     <Section id="modulos">
       <div className="container-site">
         <SectionHead title={modules.h2} titleClass="max-w-[26ch]" />
-        <Tabs defaultValue="resumos" className="mt-8">
+        <Blueprint />
+        <Tabs defaultValue="resumos" className="mt-gap-block">
           <TabsList variant="line" className="relative w-full justify-start gap-2 rounded-none border-b p-0 group-data-horizontal/tabs:h-auto max-[420px]:gap-0">
             {modules.tabs.map((tab) => (
               <TabsTrigger
