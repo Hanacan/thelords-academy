@@ -23,7 +23,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = window.localStorage.getItem("tla-lang");
     if (saved === "en" || saved === "pt") setLang(saved);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+    // Animações sempre ligadas ao abrir, mesmo com "reduzir movimento" no sistema (pedido do usuário, 15/11/2026).
+    // Quem quiser parar usa o botão "Pausar animações" (WCAG 2.2.2).
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 

@@ -303,20 +303,8 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .draw-line {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}
+/* Sem bloco de prefers-reduced-motion: o usuário pediu as animações sempre ligadas ao abrir (15/11/2026).
+   O botão "Pausar animações" segue parando faixa, cursor, flutuação e o fundo de código. */
 
 /* ===== TESTE DE BORDAS (temporario, 15/11/2026): html[data-borda] troca a moldura de todos os paineis grandes.
    Escolhida a opcao, esta secao vira a regra fixa e o seletor sai da pagina. ===== */
