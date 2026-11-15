@@ -317,3 +317,53 @@
     scroll-behavior: auto;
   }
 }
+
+/* ===== TESTE DE BORDAS (temporario, 15/11/2026): html[data-borda] troca a moldura de todos os paineis grandes.
+   Escolhida a opcao, esta secao vira a regra fixa e o seletor sai da pagina. ===== */
+:where(html[data-borda]) .frame:is([class*="rounded-[1.75rem]"], [class*="rounded-[2rem]"]) {
+  transition: border-radius 300ms var(--ease-fluid);
+}
+
+/* B. Colchetes HUD: canto quase reto, borda leve, colchetes ciano grossos com brilho */
+html[data-borda="colchetes"] .frame:is([class*="rounded-[1.75rem]"], [class*="rounded-[2rem]"]) {
+  border-radius: 6px;
+  border-color: oklch(0.985 0.004 85 / 9%);
+}
+html[data-borda="colchetes"] .corner-marks::before {
+  inset: -1px;
+  --cl: 30px;
+  --cw: 2px;
+  --cm: var(--color-primary);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--color-primary) 55%, transparent));
+}
+
+/* C. Chanfro HUD: dois cantos cortados; contorno desenhado por border-image com os chanfros em ciano */
+html[data-borda="chanfro"] .frame:is([class*="rounded-[1.75rem]"], [class*="rounded-[2rem]"]) {
+  border-radius: 0;
+  border: 1px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M19 1H59V41L41 59H1V19Z' fill='none' stroke='rgba(250,248,240,0.24)' stroke-width='1.5'/%3E%3Cpath d='M1 19L19 1M59 41L41 59' fill='none' stroke='%2350d8f5' stroke-width='2.5'/%3E%3C/svg%3E") 20 / 20px / 0 stretch;
+  clip-path: polygon(19px 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 0 100%, 0 19px);
+  box-shadow: none;
+}
+html[data-borda="chanfro"] .corner-marks::before {
+  display: none;
+}
+
+/* D. Circuito: borda leve, trilha de circuito no canto superior esquerdo e espelhada no inferior direito */
+html[data-borda="circuito"] .frame:is([class*="rounded-[1.75rem]"], [class*="rounded-[2rem]"]) {
+  border-radius: 10px;
+  border-color: oklch(0.985 0.004 85 / 10%);
+}
+html[data-borda="circuito"] .corner-marks::before {
+  inset: -1px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44'%3E%3Cpath d='M1 43V12L12 1H120L132 13H200' fill='none' stroke='%2350d8f5' stroke-width='1.6'/%3E%3Ccircle cx='204' cy='13' r='3.2' fill='%2350d8f5'/%3E%3Ccircle cx='120' cy='1' r='0' /%3E%3C/svg%3E") left top / 240px 44px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44'%3E%3Cpath d='M239 1V32L228 43H120L108 31H40' fill='none' stroke='%2350d8f5' stroke-width='1.6'/%3E%3Ccircle cx='36' cy='31' r='3.2' fill='%2350d8f5'/%3E%3C/svg%3E") right bottom / 240px 44px no-repeat;
+  filter: drop-shadow(0 0 4px color-mix(in oklab, var(--color-primary) 45%, transparent));
+}
+html[data-borda="circuito"] .frame:is([class*="rounded-[1.75rem]"], [class*="rounded-[2rem]"]):not(.corner-marks) {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M1 29V10L10 1H90' fill='none' stroke='%2350d8f5' stroke-opacity='0.7' stroke-width='1.4'/%3E%3Ccircle cx='93' cy='1.5' r='2.4' fill='%2350d8f5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left top;
+}

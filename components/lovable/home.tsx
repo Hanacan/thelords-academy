@@ -10,6 +10,7 @@ import { Marquee } from "@/components/lovable/Marquee";
 import { Packages } from "@/components/lovable/Packages";
 import { Quality } from "@/components/lovable/Quality";
 import { SiteProvider, useSite } from "@/lib/site-context";
+import { BorderTester } from "@/components/lovable/border-tester";
 
 /* Home portada da cópia feita no Lovable (lords-academy-site.json, versão 2.0, 15/11/2026). */
 function Page() {
@@ -34,6 +35,7 @@ function Page() {
         <Faq />
       </main>
       <Footer />
+      <BorderTester />
     </>
   );
 }
