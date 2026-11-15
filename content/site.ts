@@ -21,7 +21,7 @@ export const CERTS: Cert[] = [
     certifier: "CompTIA",
     status: "available",
     group: "security",
-    href: "https://claude.ai/code/artifact/387ab88f-6bf7-4830-a4ce-39b0bbe9acae",
+    href: "#pacotes", // página própria da certificação ainda não existe: leva aos pacotes da Home
   },
   { code: "CS0-004", name: "CompTIA CySA+ (CS0-004)", certifier: "CompTIA", status: "soon", group: "security" },
   { code: "PT0-003", name: "CompTIA PenTest+ (PT0-003)", certifier: "CompTIA", status: "soon", group: "security" },
@@ -32,7 +32,7 @@ export const CERTS: Cert[] = [
     certifier: "Cisco",
     status: "available",
     group: "network",
-    href: "https://claude.ai/code/artifact/75274761-0337-485a-82ef-7fd770e16004",
+    href: "#pacotes", // página própria da certificação ainda não existe: leva aos pacotes da Home
   },
   { code: "AZ-900", name: "Microsoft Azure Fundamentals (AZ-900)", certifier: "Microsoft", status: "soon", group: "cloud" },
   { code: "VMCE", name: "Veeam Certified Engineer (VMCE)", certifier: "Veeam", status: "soon", group: "cloud" },
