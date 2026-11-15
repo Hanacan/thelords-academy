@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { ArrowRight, ChevronDown, Menu, UserRound, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, Menu, UserRound, X } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
 
-import { CERTS } from "@/content/site";
-import { useSite } from "@/lib/site-context";
-import { cn } from "@/lib/cn-merge";
+import { CERTS } from "@/content/site"
+import { useSite } from "@/lib/site-context"
+import { cn } from "@/lib/cn-merge"
 
 /*
  * Cabeçalho (revisto em 15/11/2026, pedido: "melhorar sem ficar sobrecarregado").
@@ -13,43 +13,58 @@ import { cn } from "@/lib/cn-merge";
  * idioma como seletor PT | EN que mostra o idioma atual, Área do Cliente discreta e um único botão cheio.
  * Fundo em degradê no topo para o código que cai não passar por trás do menu; ponto na seção atual.
  */
-const EASE_OUT = "ease-[cubic-bezier(0.23,1,0.32,1)]";
-const SECTIONS = ["certificacoes", "como-funciona", "pacotes", "faq"] as const;
+const EASE_OUT = "ease-[cubic-bezier(0.23,1,0.32,1)]"
+const SECTIONS = ["certificacoes", "como-funciona", "pacotes", "faq"] as const
 
 /** Nome curto para o menu: sem o código entre parênteses ou no fim (o código aparece ao lado). */
-const shortName = (name: string, code: string) => name.replace(/\s*\(.*\)$/, "").replace(` ${code}`, "");
+const shortName = (name: string, code: string) =>
+  name.replace(/\s*\(.*\)$/, "").replace(` ${code}`, "")
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <a href="#top" className={cn("group inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap leading-none", className)}>
-      <span className="font-serif-italic text-[1.35rem] text-muted-foreground max-[380px]:text-[1.15rem] transition-colors group-hover:text-primary">
+    <a
+      href="#top"
+      className={cn(
+        "group inline-flex shrink-0 items-baseline gap-1.5 leading-none whitespace-nowrap",
+        className
+      )}
+    >
+      <span className="font-serif-italic text-[1.35rem] text-muted-foreground transition-colors group-hover:text-primary max-[380px]:text-[1.15rem]">
         The
       </span>
-      <span className="font-display text-[1.15rem] font-bold tracking-[-0.02em] max-[380px]:text-[1rem]">Lords Academy</span>
+      <span className="font-display text-[1.15rem] font-bold tracking-[-0.02em] max-[380px]:text-[1rem]">
+        Lords Academy
+      </span>
     </a>
-  );
+  )
 }
 
 export function PromoBar() {
-  const { t } = useSite();
+  const { t } = useSite()
   return (
     <div className="relative z-50 bg-promo text-promo-foreground">
       <div className="container-fluid flex h-9 items-center justify-center gap-3 text-[0.8rem]">
         <span className="sr-only">{t.bf.sr}</span>
         <span aria-hidden className="flex items-center gap-3">
-          <span className="font-display font-bold uppercase tracking-[0.04em]">{t.bf.label}</span>
+          <span className="font-display font-bold tracking-[0.04em] uppercase">
+            {t.bf.label}
+          </span>
           <span className="h-1 w-1 rounded-full bg-promo-foreground/70" />
           <span className="font-mono font-medium">{t.bf.date}</span>
         </span>
       </div>
     </div>
-  );
+  )
 }
 
 function LangSwitch() {
-  const { t, lang, toggleLang } = useSite();
+  const { t, lang, toggleLang } = useSite()
   return (
-    <div role="group" aria-label={t.nav.lang} className="flex rounded-full border border-border p-0.5 font-mono text-[0.7rem]">
+    <div
+      role="group"
+      aria-label={t.nav.lang}
+      className="flex rounded-full border border-border p-0.5 font-mono text-[0.7rem]"
+    >
       {(["pt", "en"] as const).map((l) => (
         <button
           key={l}
@@ -57,196 +72,288 @@ function LangSwitch() {
           aria-pressed={lang === l}
           onClick={() => lang !== l && toggleLang()}
           className={cn(
-            "rounded-full px-2 py-1 transition-[background-color,color] sm:px-2.5 duration-150",
-            lang === l ? "bg-surface-2 text-foreground" : "text-muted-foreground hover:text-foreground",
+            "rounded-full px-2 py-1 transition-[background-color,color] duration-150 sm:px-2.5",
+            lang === l
+              ? "bg-surface-2 text-foreground"
+              : "text-muted-foreground hover:text-foreground"
           )}
         >
           {l.toUpperCase()}
         </button>
       ))}
     </div>
-  );
+  )
 }
 
 export function Header() {
-  const { t } = useSite();
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
-  const [certsOpen, setCertsOpen] = useState(false);
-  const certsRef = useRef<HTMLDivElement>(null);
+  const { t } = useSite()
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
+  const [certsOpen, setCertsOpen] = useState(false)
+  const certsRef = useRef<HTMLDivElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
+
+  // Realce que desliza entre os itens do menu sob o mouse. Mexe direto no estilo (sem re-render).
+  // Na primeira aparição só acende no lugar; depois desliza de um item para o outro.
+  const movePill = (target: HTMLElement) => {
+    const pill = pillRef.current
+    if (!pill) return
+    pill.style.transitionProperty =
+      pill.dataset.on === "1" ? "opacity, translate, width" : "opacity"
+    pill.style.width = `${target.offsetWidth}px`
+    pill.style.translate = `${target.offsetLeft}px 0`
+    pill.dataset.on = "1"
+    pill.style.opacity = "1"
+  }
+  const hidePill = () => {
+    const pill = pillRef.current
+    if (!pill) return
+    pill.dataset.on = "0"
+    pill.style.opacity = "0"
+  }
 
   // Fundo do cabeçalho e seção atual, lidos na rolagem.
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const line = window.innerHeight * 0.35;
-      let current: string | null = null;
+      setScrolled(window.scrollY > 24)
+      // Linha de progresso da leitura na base da cápsula, como a barra de progresso do simulado.
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (progressRef.current)
+        progressRef.current.style.scale = `${max > 0 ? Math.min(window.scrollY / max, 1) : 0} 1`
+      const line = window.innerHeight * 0.35
+      let current: string | null = null
       for (const id of SECTIONS) {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        if (r && r.top <= line && r.bottom > line) current = id;
+        const r = document.getElementById(id)?.getBoundingClientRect()
+        if (r && r.top <= line && r.bottom > line) current = id
       }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   // Esc fecha os menus; clicar fora fecha a lista de certificações.
   useEffect(() => {
-    if (!certsOpen && !open) return;
+    if (!certsOpen && !open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setCertsOpen(false);
-        setOpen(false);
+        setCertsOpen(false)
+        setOpen(false)
       }
-    };
+    }
     const onDown = (e: PointerEvent) => {
-      if (certsRef.current && !certsRef.current.contains(e.target as Node)) setCertsOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onDown);
+      if (certsRef.current && !certsRef.current.contains(e.target as Node))
+        setCertsOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    window.addEventListener("pointerdown", onDown)
     return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onDown);
-    };
-  }, [certsOpen, open]);
+      window.removeEventListener("keydown", onKey)
+      window.removeEventListener("pointerdown", onDown)
+    }
+  }, [certsOpen, open])
 
-  const available = CERTS.filter((c) => c.status === "available");
-  const soonCount = CERTS.length - available.length;
+  const available = CERTS.filter((c) => c.status === "available")
+  const soonCount = CERTS.length - available.length
   const links = [
     { id: "como-funciona", label: t.nav.how },
     { id: "pacotes", label: t.nav.packages },
     { id: "faq", label: t.nav.faq },
-  ];
+  ]
 
   const navItem = (isActive: boolean) =>
     cn(
       "relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.92rem] transition-colors duration-150",
-      isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-    );
+      isActive
+        ? "text-foreground"
+        : "text-muted-foreground hover:text-foreground"
+    )
   const activeDot = (isActive: boolean) => (
     <span
       aria-hidden
       className={cn(
         "absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary transition-[opacity,scale] duration-200",
         EASE_OUT,
-        isActive ? "scale-100 opacity-100" : "scale-50 opacity-0",
+        isActive ? "scale-100 opacity-100" : "scale-50 opacity-0"
       )}
     />
-  );
+  )
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300",
-        scrolled || open
-          ? "border-border bg-background/80 backdrop-blur-xl"
-          : "border-transparent bg-linear-to-b from-background via-background/80 to-transparent",
+        "sticky top-0 z-40 transition-[background-color] duration-300",
+        open && "bg-background/95 backdrop-blur-xl"
       )}
     >
-      <div className="container-fluid flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
-        <Wordmark />
-
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
-          <div
-            ref={certsRef}
-            className="relative"
-            onMouseEnter={() => setCertsOpen(true)}
-            onMouseLeave={() => setCertsOpen(false)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setCertsOpen(false);
-            }}
-          >
-            <button
-              type="button"
-              aria-expanded={certsOpen}
-              aria-controls="menu-certificacoes"
-              onClick={() => setCertsOpen((v) => !v)}
-              className={navItem(active === "certificacoes")}
-            >
-              {t.nav.certs}
-              <ChevronDown className={cn("h-3.5 w-3.5 transition-[rotate] duration-200", certsOpen && "rotate-180")} />
-              {activeDot(active === "certificacoes")}
-            </button>
-            <div
-              id="menu-certificacoes"
-              className={cn(
-                "absolute left-0 top-full w-[22rem] origin-top-left pt-2 transition-[opacity,scale,translate]",
-                EASE_OUT,
-                certsOpen
-                  ? "visible translate-y-0 scale-100 opacity-100 duration-200"
-                  : "pointer-events-none invisible -translate-y-1 scale-[0.97] opacity-0 duration-0",
-              )}
-            >
-              <div className="overflow-hidden rounded-2xl border border-border-strong bg-popover p-1.5 shadow-2xl">
-                {available.map((c) => (
-                  <a
-                    key={c.code}
-                    href={c.href}
-                    onClick={() => setCertsOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-surface-2"
-                  >
-                    <span className="w-[4.5rem] shrink-0 font-mono text-[0.78rem] text-primary">{c.code}</span>
-                    <span className="flex-1 text-[0.9rem] leading-snug">{shortName(c.name, c.code)}</span>
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" aria-hidden />
-                    <span className="sr-only">{t.availableTag}</span>
-                  </a>
-                ))}
-                <a
-                  href="#certificacoes"
-                  onClick={() => setCertsOpen(false)}
-                  className="mt-1 flex items-center justify-between gap-3 border-t border-border px-3.5 pb-2.5 pt-3 text-[0.86rem] text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <span className="flex items-center gap-1.5">
-                    {t.nav.allCerts}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                  </span>
-                  <span className="text-faint">
-                    +{soonCount} {t.nav.soon}
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-          {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className={navItem(active === l.id)} aria-current={active === l.id ? "true" : undefined}>
-              {l.label}
-              {activeDot(active === l.id)}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <LangSwitch />
-          <span aria-hidden className="mx-1 hidden h-5 w-px bg-border md:block" />
-          <a
-            href="#"
-            className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-[0.88rem] text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
-          >
-            <UserRound className="h-4 w-4" aria-hidden />
-            {t.clientArea}
-          </a>
-          <a
-            href="#certificacoes"
+      {/* No topo: degradê que esconde o código que cai atrás do menu. Ao rolar ele some e entra a cápsula. */}
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 h-[140%] bg-linear-to-b from-background via-background/75 to-transparent transition-opacity duration-300",
+          scrolled || open ? "opacity-0" : "opacity-100"
+        )}
+      />
+      <div className="container-fluid">
+        <div className="relative isolate flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
+          {/* Cápsula flutuante: só fundo, borda e sombra entram (opacidade e escala); o conteúdo não se mexe. */}
+          <span
+            aria-hidden
             className={cn(
-              "hidden rounded-full bg-foreground px-5 py-2.5 text-[0.9rem] font-medium text-background transition-[background-color,scale] duration-150 hover:bg-primary active:scale-[0.97] sm:inline-flex",
+              "pointer-events-none absolute -inset-x-2 inset-y-2 -z-10 sm:-inset-x-4 overflow-hidden rounded-full border border-border-strong/70 bg-background/70 shadow-[0_18px_40px_-22px_oklch(0_0_0/0.75)] backdrop-blur-xl transition-[opacity,scale] duration-300",
               EASE_OUT,
+              scrolled && !open
+                ? "scale-100 opacity-100"
+                : "scale-[0.98] opacity-0"
             )}
           >
-            {t.cta}
-          </a>
-          <button
-            type="button"
-            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            aria-expanded={open}
-            aria-controls="menu-celular"
-            onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-border-strong transition-[scale] duration-150 active:scale-[0.95] lg:hidden"
+            <span
+              ref={progressRef}
+              className="absolute inset-x-8 bottom-0 h-px origin-left bg-primary/85"
+              style={{ scale: "0 1" }}
+            />
+          </span>
+          <Wordmark />
+
+          <nav
+            className="relative hidden items-center gap-1 lg:flex"
+            aria-label="Principal"
+            onMouseLeave={hidePill}
           >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            <span
+              ref={pillRef}
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-foreground/[0.07] opacity-0 duration-200 ease-[cubic-bezier(0.77,0,0.175,1)]"
+            />
+            <div
+              ref={certsRef}
+              className="relative"
+              onMouseEnter={(e) => {
+                setCertsOpen(true)
+                movePill(e.currentTarget)
+              }}
+              onFocus={(e) => movePill(e.currentTarget)}
+              onMouseLeave={() => setCertsOpen(false)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node))
+                  setCertsOpen(false)
+              }}
+            >
+              <button
+                type="button"
+                aria-expanded={certsOpen}
+                aria-controls="menu-certificacoes"
+                onClick={() => setCertsOpen((v) => !v)}
+                className={navItem(active === "certificacoes")}
+              >
+                {t.nav.certs}
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-[rotate] duration-200",
+                    certsOpen && "rotate-180"
+                  )}
+                />
+                {activeDot(active === "certificacoes")}
+              </button>
+              <div
+                id="menu-certificacoes"
+                className={cn(
+                  "absolute top-full left-0 w-[22rem] origin-top-left pt-2 transition-[opacity,scale,translate]",
+                  EASE_OUT,
+                  certsOpen
+                    ? "visible translate-y-0 scale-100 opacity-100 duration-200"
+                    : "pointer-events-none invisible -translate-y-1 scale-[0.97] opacity-0 duration-0"
+                )}
+              >
+                <div className="overflow-hidden rounded-2xl border border-border-strong bg-popover p-1.5 shadow-2xl">
+                  {available.map((c) => (
+                    <a
+                      key={c.code}
+                      href={c.href}
+                      onClick={() => setCertsOpen(false)}
+                      className="flex items-center gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-surface-2"
+                    >
+                      <span className="w-[4.5rem] shrink-0 font-mono text-[0.78rem] text-primary">
+                        {c.code}
+                      </span>
+                      <span className="flex-1 text-[0.9rem] leading-snug">
+                        {shortName(c.name, c.code)}
+                      </span>
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-success"
+                        aria-hidden
+                      />
+                      <span className="sr-only">{t.availableTag}</span>
+                    </a>
+                  ))}
+                  <a
+                    href="#certificacoes"
+                    onClick={() => setCertsOpen(false)}
+                    className="mt-1 flex items-center justify-between gap-3 border-t border-border px-3.5 pt-3 pb-2.5 text-[0.86rem] text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      {t.nav.allCerts}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </span>
+                    <span className="text-faint">
+                      +{soonCount} {t.nav.soon}
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            {links.map((l) => (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                className={navItem(active === l.id)}
+                aria-current={active === l.id ? "true" : undefined}
+                onMouseEnter={(e) => movePill(e.currentTarget)}
+                onFocus={(e) => movePill(e.currentTarget)}
+                onBlur={hidePill}
+              >
+                {l.label}
+                {activeDot(active === l.id)}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LangSwitch />
+            <span
+              aria-hidden
+              className="mx-1 hidden h-5 w-px bg-border md:block"
+            />
+            <a
+              href="#"
+              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-[0.88rem] text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
+            >
+              <UserRound className="h-4 w-4" aria-hidden />
+              {t.clientArea}
+            </a>
+            <a
+              href="#certificacoes"
+              className={cn(
+                "hidden rounded-full bg-foreground px-5 py-2.5 text-[0.9rem] font-medium text-background transition-[background-color,scale] duration-150 hover:bg-primary active:scale-[0.97] sm:inline-flex",
+                EASE_OUT
+              )}
+            >
+              {t.cta}
+            </a>
+            <button
+              type="button"
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+              aria-expanded={open}
+              aria-controls="menu-celular"
+              onClick={() => setOpen((v) => !v)}
+              className="grid h-10 w-10 place-items-center rounded-full border border-border-strong transition-[scale] duration-150 active:scale-[0.95] lg:hidden"
+            >
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -255,32 +362,52 @@ export function Header() {
         className={cn(
           "grid overflow-hidden transition-[grid-template-rows] duration-300 lg:hidden",
           EASE_OUT,
-          open ? "grid-rows-[1fr] border-t border-border" : "grid-rows-[0fr]",
+          open ? "grid-rows-[1fr] border-t border-border" : "grid-rows-[0fr]"
         )}
       >
         <div className="min-h-0" inert={!open}>
-          <nav className="container-fluid flex flex-col gap-1 py-6" aria-label="Menu">
-            {[{ id: "certificacoes", label: t.nav.certs }, ...links].map((l) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                onClick={() => setOpen(false)}
-                className={cn("font-display py-2 text-2xl font-semibold", active === l.id && "text-primary")}
-              >
-                {l.label}
-              </a>
-            ))}
+          <nav
+            className="container-fluid flex flex-col gap-1 py-6"
+            aria-label="Menu"
+          >
+            {[{ id: "certificacoes", label: t.nav.certs }, ...links].map(
+              (l) => (
+                <a
+                  key={l.id}
+                  href={`#${l.id}`}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "py-2 font-display text-2xl font-semibold",
+                    active === l.id && "text-primary"
+                  )}
+                >
+                  {l.label}
+                </a>
+              )
+            )}
             <div className="mt-2 flex flex-col gap-1 border-t border-border pt-4">
               {available.map((c) => (
-                <a key={c.code} href={c.href} onClick={() => setOpen(false)} className="flex items-center gap-3 py-2 text-muted-foreground">
-                  <span className="w-[4.5rem] shrink-0 font-mono text-[0.78rem] text-primary">{c.code}</span>
+                <a
+                  key={c.code}
+                  href={c.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 py-2 text-muted-foreground"
+                >
+                  <span className="w-[4.5rem] shrink-0 font-mono text-[0.78rem] text-primary">
+                    {c.code}
+                  </span>
                   <span className="flex-1">{shortName(c.name, c.code)}</span>
-                  <span className="label-caps text-success">{t.availableTag}</span>
+                  <span className="label-caps text-success">
+                    {t.availableTag}
+                  </span>
                 </a>
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href="#" className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-5 py-2.5 text-sm">
+              <a
+                href="#"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-5 py-2.5 text-sm"
+              >
                 <UserRound className="h-4 w-4" aria-hidden />
                 {t.clientArea}
               </a>
@@ -296,5 +423,5 @@ export function Header() {
         </div>
       </div>
     </header>
-  );
+  )
 }
