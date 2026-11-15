@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Eyebrow, Section, SectionHead } from "@/components/site/section"
 import { useLang } from "@/lib/i18n"
 import { useMotionPaused } from "@/lib/motion"
-import { CERTS, catalog, compare, cta, faq, footer, nav, testimonials } from "@/lib/content"
+import { CERTS, catalog, compare, cta, faq, footer, testimonials } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 export function Compare() {
@@ -244,8 +244,8 @@ export function SiteFooter() {
     <footer className="border-t py-10">
       <div className="container-site">
         <div className="flex flex-wrap items-start justify-between gap-6">
-          <a href="#top" className="inline-flex min-h-11 items-center font-mono text-[0.86rem] font-bold tracking-[0.05em] no-underline">
-            {nav.brand}
+          <a href="#top" className="inline-flex min-h-11 items-baseline gap-1.5 font-display text-[1.2rem] font-semibold tracking-[-0.02em] no-underline" aria-label="The Lords Academy">
+            <span className="font-serif text-[1.15em] font-normal tracking-normal text-muted-foreground italic">The</span> Lords Academy
           </a>
           <nav className="flex flex-wrap gap-x-6 text-[0.85rem] text-muted-foreground" aria-label="Rodapé">
             {footer.links.map((l) => (

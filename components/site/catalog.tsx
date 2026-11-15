@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowRight, Search } from "lucide-react"
+import { ArrowUpRight, Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,41 +13,35 @@ import { cn } from "@/lib/utils"
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
 
+/** Linha do catálogo (como a cópia do Lovable): código grande, nome, status com ponto e ação. */
 function CertCard({ c }: { c: Cert }) {
   const { t } = useLang()
   const available = c.status === "available"
   return (
-    <article
-      className={cn(
-        "enter-swap flex flex-col items-start rounded-xl border p-[1.6rem] transition-[translate,border-color] duration-200 hover:-translate-y-[3px]",
-        available ? "border-primary bg-card" : "border-dashed opacity-90 hover:border-accent-2"
-      )}
-    >
-      <span
-        className={cn(
-          "rounded-full border px-2.5 py-[0.2rem] text-[0.78rem] font-medium",
-          available ? "border-success text-success" : "text-muted-foreground"
-        )}
-      >
-        {t(available ? catalog.tagAvailable : catalog.tagSoon)}
-      </span>
+    <li className="enter-swap grid grid-cols-[minmax(0,11rem)_minmax(0,1fr)_auto] items-center gap-x-8 gap-y-2 border-b py-6 max-[720px]:grid-cols-[minmax(0,1fr)_auto]">
       <span
         aria-hidden="true"
         className={cn(
-          "mt-4 font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.03em]",
-          available ? "text-primary" : "text-outline-muted"
+          "font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none font-bold tracking-[-0.04em] max-[720px]:col-span-2",
+          available ? "text-foreground" : "text-outline-muted"
         )}
       >
         {c.code}
       </span>
-      <h3 className="mt-3 mb-4 text-base">{c.name}</h3>
-      {available && c.href ? (
-        <Button variant="brand" size="brandSm" nativeButton={false} render={<a href={c.href} />} className="group/cta mt-auto">
-          {t(catalog.cardCta)}
-          <ArrowRight data-icon="inline-end" className="transition-transform duration-200 group-hover/cta:translate-x-1" aria-hidden="true" />
-        </Button>
-      ) : null}
-    </article>
+      <h4 className={cn("text-[1.02rem] font-medium tracking-normal", available ? "text-foreground" : "text-muted-foreground")}>{c.name}</h4>
+      <div className="flex items-center justify-end gap-5">
+        <span className={cn("inline-flex items-center gap-2 text-[0.9rem] whitespace-nowrap", available ? "text-success" : "text-muted-foreground")}>
+          <span aria-hidden="true" className={cn("size-2 rounded-full", available ? "bg-success" : "border border-muted-foreground")} />
+          {t(available ? catalog.tagAvailable : catalog.tagSoon)}
+        </span>
+        {available && c.href ? (
+          <Button variant="brand" size="brandSm" nativeButton={false} render={<a href={c.href} />} className="group/cta max-[560px]:hidden">
+            {t(catalog.cardCta)}
+            <ArrowUpRight data-icon="inline-end" className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" aria-hidden="true" />
+          </Button>
+        ) : null}
+      </div>
+    </li>
   )
 }
 
@@ -152,14 +146,12 @@ export function Catalog() {
           if (!items.length) return null
           return (
             <div key={g.id}>
-              <div className="mt-[clamp(3rem,5vw,4rem)] flex items-center gap-4 text-[1rem] font-semibold text-accent-2 after:h-px after:flex-1 after:bg-border">
-                {t(g.label)}
-              </div>
-              <div className="mt-5 grid grid-cols-3 gap-card-gap max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+              <h3 className="mt-[clamp(3rem,5vw,4.5rem)] border-b pb-4 font-serif text-[clamp(1.6rem,2.4vw,2rem)] font-normal tracking-normal italic">{t(g.label)}</h3>
+              <ul>
                 {items.map((c) => (
                   <CertCard key={c.code} c={c} />
                 ))}
-              </div>
+              </ul>
             </div>
           )
         })}

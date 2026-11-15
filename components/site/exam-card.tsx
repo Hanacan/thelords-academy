@@ -81,14 +81,14 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
                 aria-pressed={isPicked}
                 onClick={() => setPicked(i)}
                 className={cn(
-                  "flex min-h-11 items-center gap-3 rounded-xl border px-4 py-[0.65rem] text-left text-[0.95rem]",
+                  "flex min-h-11 items-center gap-3 rounded-2xl border px-3 py-[0.6rem] text-left text-[0.95rem]",
                   "transition-[border-color,background-color,scale] duration-150 hover:border-accent-2 active:scale-[0.99]",
                   showRight && "border-success bg-success/[0.12]",
                   showWrong && "border-destructive bg-destructive/10"
                 )}
               >
-                <span className={cn("w-4 shrink-0 font-mono", showRight ? "text-success" : showWrong ? "text-destructive" : "text-muted-foreground")}>
-                  {showRight ? <Check className="size-4" aria-hidden="true" /> : showWrong ? <X className="size-4" aria-hidden="true" /> : o.letter}
+                <span className={cn("grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[0.72rem]", showRight ? "border-success bg-success text-[#06210F]" : showWrong ? "border-destructive bg-destructive text-[#2a0606]" : "text-muted-foreground")}>
+                  {showRight ? <Check className="size-3.5" strokeWidth={3} aria-hidden="true" /> : showWrong ? <X className="size-3.5" strokeWidth={3} aria-hidden="true" /> : o.letter}
                 </span>
                 <span>{t(o.text)}</span>
               </button>

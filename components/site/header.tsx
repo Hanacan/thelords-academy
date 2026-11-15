@@ -99,8 +99,8 @@ export function SiteHeader() {
     </a>
     <header className="sticky top-0 z-40 border-b bg-background/88 backdrop-blur-[8px]">
       <div className="container-site relative flex items-center justify-between py-4">
-        <a href="#top" className="inline-flex min-h-11 items-center font-mono text-[0.86rem] font-bold tracking-[0.05em] whitespace-nowrap no-underline">
-          {nav.brand}
+        <a href="#top" className="inline-flex min-h-11 items-baseline gap-1.5 font-display text-[1.2rem] font-semibold tracking-[-0.02em] whitespace-nowrap no-underline" aria-label="The Lords Academy">
+          <span className="font-serif text-[1.15em] font-normal tracking-normal text-muted-foreground italic">The</span> Lords Academy
         </a>
 
         <nav className="flex items-center gap-7 text-[0.92rem] max-[860px]:hidden" aria-label="Principal">

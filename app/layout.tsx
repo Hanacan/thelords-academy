@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Bricolage_Grotesque, Inter_Tight, Geist_Mono } from "next/font/google"
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 
 import "./globals.css"
 import { LanguageProvider } from "@/lib/i18n"
@@ -11,9 +11,16 @@ const display = Bricolage_Grotesque({
   variable: "--font-display",
   axes: ["opsz"],
 })
-const sans = Inter_Tight({
+const sans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
+})
+// Itálico com serifa só para acentos (meio do título, "The" da marca, nomes de grupo)
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif",
 })
 const mono = Geist_Mono({
   subsets: ["latin"],
@@ -30,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="pt-BR"
-      className={cn("dark antialiased", display.variable, sans.variable, mono.variable)}
+      className={cn("dark antialiased", display.variable, sans.variable, serif.variable, mono.variable)}
       suppressHydrationWarning
     >
       <body className="font-sans">

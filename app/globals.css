@@ -18,6 +18,7 @@
   --font-sans: var(--font-sans);
   --font-heading: var(--font-display);
   --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 
   --color-background: var(--background);
@@ -90,36 +91,36 @@
 :root,
 .dark {
   color-scheme: dark;
-  --background: #0d0e11;
-  --foreground: #f0ece5;
-  --card: #18191d;
-  --card-foreground: #f0ece5;
-  --popover: #18191d;
-  --popover-foreground: #f0ece5;
+  --background: #070f17;
+  --foreground: #f3f0e9;
+  --card: #101a25;
+  --card-foreground: #f3f0e9;
+  --popover: #101a25;
+  --popover-foreground: #f3f0e9;
   --primary: #2fd4ff;
   --primary-foreground: #1a1200;
-  --secondary: #23252a;
-  --secondary-foreground: #f0ece5;
-  --muted: #23252a;
-  --muted-foreground: #cec8bf;
-  --accent: #23252a;
-  --accent-foreground: #f0ece5;
+  --secondary: #1a2530;
+  --secondary-foreground: #f3f0e9;
+  --muted: #1a2530;
+  --muted-foreground: #bec9d1;
+  --accent: #1a2530;
+  --accent-foreground: #f3f0e9;
   --destructive: #ff7a7a;
   --border: rgba(240, 236, 229, 0.09);
   --input: rgba(240, 236, 229, 0.14);
   --ring: #2fd4ff;
   --chart-1: #2fd4ff;
   --chart-2: #7ee787;
-  --chart-3: #cec8bf;
+  --chart-3: #bec9d1;
   --chart-4: #5ee6a0;
   --chart-5: #ff7a7a;
   --radius: 0.75rem;
-  --sidebar: #18191d;
-  --sidebar-foreground: #f0ece5;
+  --sidebar: #101a25;
+  --sidebar-foreground: #f3f0e9;
   --sidebar-primary: #2fd4ff;
   --sidebar-primary-foreground: #1a1200;
-  --sidebar-accent: #23252a;
-  --sidebar-accent-foreground: #f0ece5;
+  --sidebar-accent: #1a2530;
+  --sidebar-accent-foreground: #f3f0e9;
   --sidebar-border: rgba(240, 236, 229, 0.09);
   --sidebar-ring: #2fd4ff;
 
@@ -165,8 +166,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.035em;
     line-height: 1.1;
     font-optical-sizing: auto;
     text-wrap: balance;
@@ -585,4 +586,23 @@ html[data-reveal-ready] [data-reveal] {
 html[data-reveal-ready] [data-reveal]:not([data-shown]) {
   opacity: 0;
   translate: 0 24px;
+}
+
+/* Fundo ardosia com leve degrade (como a copia do Lovable) */
+body {
+  background-image: radial-gradient(80rem 50rem at 15% -10%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Sublinhado a mao do titulo: desenha uma vez (sem movimento com reduzir movimento, regra global) */
+.hand-line path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: hand-draw 900ms 450ms var(--ease-out) forwards;
+}
+@keyframes hand-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand-line path { stroke-dashoffset: 0; }
 }

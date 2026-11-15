@@ -63,6 +63,12 @@ function CampaignRibbon() {
 }
 
 const CHIP_ICON = { check: Check, timer: Timer, lang: Languages }
+/** Selos coloridos e levemente inclinados, como adesivos (verde = acerto, âmbar = tempo, neutro = idioma) */
+const CHIP_LOOK = {
+  check: "bg-success text-[#06210F] -rotate-3",
+  timer: "bg-progress text-[#1A1200] rotate-2",
+  lang: "border bg-card text-foreground rotate-3",
+}
 /** Lugar de cada selo: fora do cartão (acima ou abaixo), para nunca cobrir letras. Tempos diferentes de deriva. */
 const CHIP_POS = [
   "min-[901px]:absolute min-[901px]:top-0 min-[901px]:-left-6",
@@ -87,11 +93,12 @@ function Chips() {
             key={c.icon}
             style={{ "--float-dur": dur, "--float-d": d } as React.CSSProperties}
             className={cn(
-              "float-chip z-10 inline-flex items-center gap-2 rounded-full border bg-card/85 px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap shadow-[0_14px_34px_-14px_rgba(0,0,0,0.9)] backdrop-blur-md",
-              CHIP_POS[i]
+              "float-chip z-10 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[0.84rem] font-semibold whitespace-nowrap shadow-[0_14px_34px_-12px_rgba(0,0,0,0.8)]",
+              CHIP_POS[i],
+              CHIP_LOOK[c.icon]
             )}
           >
-            <Icon className={cn("size-3.5", c.icon === "check" ? "text-success" : c.icon === "timer" ? "text-progress" : "text-primary")} aria-hidden="true" />
+            <Icon className="size-3.5" aria-hidden="true" />
             {t(c.label)}
           </li>
         )
@@ -161,13 +168,21 @@ export function Hero() {
 
       <div className="container-site grid grid-cols-[1.15fr_0.85fr] items-center gap-14 pt-[clamp(3.5rem,8vw,6.5rem)] pb-[clamp(2.5rem,5vw,4rem)] max-[900px]:grid-cols-1 max-[900px]:pt-[4.5rem]">
         <div>
-          <p data-enter="fade" style={enter(0, 0, 500)} className="eyebrow-cursor inline-flex items-center gap-2.5 font-mono text-[0.82rem] tracking-[0.1em] text-accent-2 uppercase">
+          <p data-enter="fade" style={enter(0, 0, 500)} className="inline-flex items-center gap-3 text-[0.95rem] text-muted-foreground">
+            <span aria-hidden="true" className="h-px w-10 bg-primary" />
             {t(hero.eyebrow)}
           </p>
-          <h1 data-enter style={enter(0, 16, 600)} className="mt-[1.1rem] text-[clamp(2.1rem,4.3vw,3.45rem)] leading-[1.05] tracking-[-0.035em]">
-            {t(hero.h1a)} <span className="hl">{t(hero.h1b)}</span>
+          <h1 data-enter style={enter(0, 16, 600)} className="mt-6 text-[clamp(2.75rem,6.2vw,6rem)] leading-[0.98] tracking-[-0.045em]">
+            {t(hero.h1a)}{" "}
+            <span className="relative inline-block pb-[0.12em] font-serif text-[1.04em] font-normal tracking-[-0.01em] text-primary italic">
+              {t(hero.h1b)}
+              {/* Sublinhado desenhado à mão; traça uma vez na entrada */}
+              <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="hand-line absolute bottom-0 left-0 h-[0.12em] w-[70%] overflow-visible">
+                <path d="M2 8 C 60 2, 120 11, 180 6 S 270 3, 298 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              </svg>
+            </span>
           </h1>
-          <p data-enter style={enter(120, 10, 550)} className="mt-6 max-w-[44ch] text-[1.15rem] text-muted-foreground">{t(hero.lede)}</p>
+          <p data-enter style={enter(120, 10, 550)} className="mt-7 max-w-[44ch] text-[1.2rem] leading-relaxed text-muted-foreground">{t(hero.lede)}</p>
           <div data-enter style={enter(220, 8, 500)} className="mt-9 flex flex-wrap gap-4">
             <Button variant="brand" size="brand" nativeButton={false} render={<a href="#certificacoes" />} className="group/cta">
               {t(hero.ctaPrimary)}
