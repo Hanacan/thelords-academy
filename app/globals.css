@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Nao gerar classes a partir da documentacao das skills nem das saidas dos verificadores */
+@source not "../.claude";
+@source not "../.agents";
+@source not "../.taste-skill";
+
 @custom-variant dark (&:is(.dark *));
 
 /* =====================================================================
@@ -398,6 +403,13 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Pausa global do movimento continuo (botao no hero, WCAG 2.2.2) */
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
 }
 
 @keyframes blink {

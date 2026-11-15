@@ -106,7 +106,7 @@ export function Demo() {
                 type="button"
                 aria-expanded={resumoOpen}
                 onClick={() => setResumoOpen((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-colors hover:border-accent-2 hover:text-accent-2"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-colors hover:border-accent-2 hover:text-accent-2"
               >
                 <ArrowRight className="size-3.5" aria-hidden="true" />
                 {t(demo.resumoBtn)}
@@ -127,7 +127,7 @@ export function Demo() {
                 type="button"
                 aria-expanded={notesOpen}
                 onClick={() => setNotesOpen((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-colors hover:border-accent-2 hover:text-accent-2"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-dashed px-[0.9rem] py-[0.6rem] text-left font-mono text-[0.78rem] tracking-[0.03em] transition-colors hover:border-accent-2 hover:text-accent-2"
               >
                 <PencilLine className="size-3.5" aria-hidden="true" />
                 {t(demo.notesBtn)}

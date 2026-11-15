@@ -5,6 +5,7 @@ import { ChevronDown, Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useLang } from "@/lib/i18n"
+import { MotionRestore } from "@/lib/motion"
 import { CERTS, nav } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
@@ -28,7 +29,7 @@ function CertList({ onPick }: { onPick?: () => void }) {
       {CERTS.map((c) => {
         const available = c.status === "available" && c.href
         const row =
-          "flex items-center justify-between gap-3 rounded-[3px] px-[0.8rem] py-[0.7rem] text-[0.86rem]"
+          "flex min-h-11 items-center justify-between gap-3 rounded-[3px] px-[0.8rem] py-[0.7rem] text-[0.86rem]"
         return (
           <li key={c.code}>
             {available ? (
@@ -76,9 +77,17 @@ export function SiteHeader() {
   const langLabel = lang === "pt" ? "Mudar para inglês" : "Switch to Portuguese"
 
   return (
+    <>
+    <MotionRestore />
+    <a
+      href="#conteudo"
+      className="sr-only z-50 bg-primary px-4 py-3 font-mono text-[0.8rem] font-bold text-primary-foreground uppercase focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-3"
+    >
+      {t(nav.skip)}
+    </a>
     <header className="sticky top-0 z-40 border-b bg-background/88 backdrop-blur-[8px]">
       <div className="container-site relative flex items-center justify-between py-4">
-        <a href="#top" className="font-mono text-[0.86rem] font-bold tracking-[0.05em] no-underline">
+        <a href="#top" className="inline-flex min-h-11 items-center font-mono text-[0.86rem] font-bold tracking-[0.05em] whitespace-nowrap no-underline">
           {nav.brand}
         </a>
 
@@ -134,12 +143,12 @@ export function SiteHeader() {
           >
             {t(nav.clientArea)}
           </Button>
-          <Button variant="brand" size="brandSm" nativeButton={false} render={<a href="#certificacoes" />}>
+          <Button variant="brand" size="brandSm" nativeButton={false} render={<a href="#certificacoes" />} className="max-[480px]:hidden">
             {t(nav.cta)}
           </Button>
           <button
             type="button"
-            className="hidden max-[860px]:inline-flex"
+            className="hidden size-11 items-center justify-end max-[860px]:inline-flex"
             aria-label={t(nav.openMenu)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -155,7 +164,7 @@ export function SiteHeader() {
             className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-6 py-4 min-[861px]:hidden"
           >
             {nav.links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-muted-foreground no-underline hover:text-foreground">
+              <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="flex min-h-11 items-center text-muted-foreground no-underline hover:text-foreground">
                 {t(l.label)}
               </a>
             ))}
@@ -169,13 +178,17 @@ export function SiteHeader() {
               type="button"
               onClick={toggle}
               aria-label={langLabel}
-              className="w-fit rounded-[3px] border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em]"
+              className="min-h-11 w-fit rounded-[3px] border px-[0.7rem] py-[0.45rem] font-mono text-[0.78rem] tracking-[0.05em]"
             >
               {lang === "pt" ? "PT ⇄ EN" : "EN ⇄ PT"}
             </button>
+            <Button variant="brand" size="brandSm" nativeButton={false} render={<a href="#certificacoes" onClick={() => setMobileOpen(false)} />} className="w-full justify-center">
+              {t(nav.cta)}
+            </Button>
           </div>
         ) : null}
       </div>
     </header>
+    </>
   )
 }

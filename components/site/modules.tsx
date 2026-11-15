@@ -66,12 +66,12 @@ export function Modules() {
       <div className="container-site">
         <SectionHead title={modules.h2} titleClass="max-w-[26ch]" />
         <Tabs defaultValue="resumos" className="mt-8">
-          <TabsList variant="line" className="w-full justify-start gap-2 rounded-none border-b p-0 group-data-horizontal/tabs:h-auto">
+          <TabsList variant="line" className="w-full justify-start gap-2 rounded-none border-b p-0 group-data-horizontal/tabs:h-auto max-[420px]:gap-0">
             {modules.tabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="h-auto flex-none rounded-none px-[1.1rem] py-[0.9rem] font-mono text-[0.85rem] tracking-[0.03em] uppercase after:bg-primary group-data-horizontal/tabs:after:bottom-[-1px]"
+                className="h-auto flex-none rounded-none px-[1.1rem] py-[0.9rem] font-mono text-[0.85rem] tracking-[0.03em] uppercase after:bg-primary group-data-horizontal/tabs:after:bottom-[-1px] max-[420px]:px-3 max-[420px]:text-[0.78rem]"
               >
                 {t(tab.label)}
               </TabsTrigger>

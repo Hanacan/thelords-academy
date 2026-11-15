@@ -1,25 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDown, ArrowRight } from "lucide-react"
+import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useLang } from "@/lib/i18n"
+import { setMotionPaused, useMotionPaused, usePrefersReducedMotion } from "@/lib/motion"
 import { CERT_CODES, campaign, hero } from "@/lib/content"
-
-const RM_QUERY = "(prefers-reduced-motion: reduce)"
-function subscribeReducedMotion(cb: () => void) {
-  const mq = window.matchMedia(RM_QUERY)
-  mq.addEventListener("change", cb)
-  return () => mq.removeEventListener("change", cb)
-}
-function usePrefersReducedMotion() {
-  return React.useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(RM_QUERY).matches,
-    () => false
-  )
-}
 
 /** Número que conta de 0 até o alvo ao carregar (desligado com reduzir movimento). */
 function CountUp({ to, reduced }: { to: number; reduced: boolean }) {
@@ -90,6 +77,11 @@ function Tape() {
 export function Hero() {
   const { t } = useLang()
   const reduced = usePrefersReducedMotion()
+  const paused = useMotionPaused()
+  const pausedRef = React.useRef(paused)
+  React.useEffect(() => {
+    pausedRef.current = paused
+  }, [paused])
   const ref = React.useRef<HTMLElement>(null)
 
   // Home: o código gigante passa por todas as provas do catálogo.
@@ -102,7 +94,7 @@ export function Hero() {
     const io = new IntersectionObserver((e) => (visible = e[0].isIntersecting))
     io.observe(el)
     const id = window.setInterval(() => {
-      if (!visible || document.hidden) return
+      if (!visible || document.hidden || pausedRef.current) return
       i = (i + 1) % CERT_CODES.length
       el.style.setProperty("--cert-code", `"${CERT_CODES[i]}"`)
       el.classList.remove("cert-swap")
@@ -171,7 +163,7 @@ export function Hero() {
                 >
                   <span className="font-mono text-base font-bold text-primary">{s.n}</span>
                   <div>
-                    <h4 className="text-[1.05rem]">{t(s.title)}</h4>
+                    <p className="font-display text-[1.05rem] leading-[1.1] font-extrabold tracking-[-0.03em]">{t(s.title)}</p>
                     <p className="mt-[0.3rem] text-[0.86rem] text-muted-foreground">{t(s.desc)}</p>
                   </div>
                 </a>
@@ -203,7 +195,20 @@ export function Hero() {
             </div>
           ))}
         </div>
-        <p className="pb-6 font-mono text-[0.72rem] text-muted-foreground">{t(hero.statsNote)}</p>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-6">
+          <p className="font-mono text-[0.72rem] text-muted-foreground">{t(hero.statsNote)}</p>
+          {!reduced ? (
+            <button
+              type="button"
+              onClick={() => setMotionPaused(!paused)}
+              aria-pressed={paused}
+              className="inline-flex min-h-11 items-center gap-2 font-mono text-[0.72rem] tracking-[0.06em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+            >
+              {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
+              {t(paused ? hero.playMotion : hero.pauseMotion)}
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <Tape />

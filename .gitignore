@@ -47,3 +47,7 @@ next-env.d.ts
 # Claude Code: configuracao pessoal e saidas do Playwright MCP
 /.claude/settings.local.json
 /.playwright-mcp/
+
+# Saidas dos verificadores da design-taste-frontend
+/.taste-skill/
+/shots/

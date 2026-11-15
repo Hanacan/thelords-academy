@@ -26,7 +26,7 @@ const buttonVariants = cva(
       },
       size: {
         brand: "h-auto gap-2 px-[1.4rem] py-[0.85rem]",
-        brandSm: "h-auto gap-2 px-4 py-[0.55rem] text-[0.78rem]",
+        brandSm: "h-auto gap-2 px-4 py-[0.55rem] text-[0.78rem] max-sm:min-h-11",
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",

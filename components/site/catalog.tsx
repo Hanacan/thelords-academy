@@ -40,7 +40,7 @@ function CertCard({ c }: { c: Cert }) {
       >
         {c.code}
       </span>
-      <h4 className="mt-3 text-base">{c.name}</h4>
+      <h3 className="mt-3 text-base">{c.name}</h3>
       <p className="mt-[0.4rem] mb-4 text-[0.85rem] text-muted-foreground">{t(c.desc)}</p>
       {available && c.href ? (
         <Button variant="brand" size="brandSm" nativeButton={false} render={<a href={c.href} />} className="group/cta mt-auto">

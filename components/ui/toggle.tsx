@@ -18,8 +18,8 @@ const toggleVariants = cva(
           "rounded-none border-0 bg-transparent font-mono uppercase tracking-[0.06em] text-muted-foreground hover:bg-card hover:text-foreground aria-pressed:bg-primary aria-pressed:font-bold aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary data-pressed:bg-primary data-pressed:font-bold data-pressed:text-primary-foreground",
       },
       size: {
-        chip: "h-auto min-w-0 px-[0.95rem] py-2 text-[0.76rem]",
-        segment: "h-auto min-w-0 px-6 py-[0.85rem] text-[0.8rem]",
+        chip: "h-auto min-w-0 px-[0.95rem] py-2 text-[0.76rem] max-sm:min-h-11",
+        segment: "h-auto min-w-0 px-6 py-[0.85rem] text-[0.8rem] max-sm:min-h-11",
         default:
           "h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",

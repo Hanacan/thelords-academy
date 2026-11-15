@@ -7,6 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button"
 import { Eyebrow, Section, SectionHead } from "@/components/site/section"
 import { useLang } from "@/lib/i18n"
+import { useMotionPaused } from "@/lib/motion"
 import { compare, cta, faq, footer, nav, testimonials } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
@@ -74,10 +75,15 @@ export function Testimonials() {
   }, [])
 
   const paused = React.useRef(false)
+  const motionPaused = useMotionPaused()
+  const motionPausedRef = React.useRef(motionPaused)
+  React.useEffect(() => {
+    motionPausedRef.current = motionPaused
+  }, [motionPaused])
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = window.setInterval(() => {
-      if (!paused.current) go((current() + 1) % n)
+      if (!paused.current && !motionPausedRef.current) go((current() + 1) % n)
     }, 6000)
     return () => window.clearInterval(id)
   }, [go, current, n])
@@ -108,7 +114,7 @@ export function Testimonials() {
           <div
             ref={track}
             onScroll={() => setIdx(current())}
-            className="no-scrollbar -my-2 -mb-5 flex snap-x snap-mandatory gap-5 overflow-x-auto pt-2 pb-6"
+            className="no-scrollbar -my-2 -mb-5 flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto pt-2 pb-6"
           >
             {testimonials.items.map((it, i) => (
               <article
@@ -134,7 +140,7 @@ export function Testimonials() {
             <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <div className="mt-5 flex justify-center gap-2">
+        <div className="mt-2 flex justify-center">
           {testimonials.items.map((_, i) => (
             <button
               key={i}
@@ -142,8 +148,10 @@ export function Testimonials() {
               aria-label={`${t(testimonials.goTo)} ${i + 1}`}
               aria-current={i === idx}
               onClick={() => go(i)}
-              className={cn("size-2 rounded-full p-0", i === idx ? "bg-primary" : "bg-border")}
-            />
+              className="group/dot grid size-11 place-items-center"
+            >
+              <span aria-hidden="true" className={cn("size-2 rounded-full transition-colors", i === idx ? "bg-primary" : "bg-border group-hover/dot:bg-muted-foreground")} />
+            </button>
           ))}
         </div>
       </div>
@@ -196,12 +204,12 @@ export function SiteFooter() {
     <footer className="border-t py-10">
       <div className="container-site">
         <div className="flex flex-wrap items-start justify-between gap-6">
-          <a href="#top" className="font-mono text-[0.86rem] font-bold tracking-[0.05em] no-underline">
+          <a href="#top" className="inline-flex min-h-11 items-center font-mono text-[0.86rem] font-bold tracking-[0.05em] no-underline">
             {nav.brand}
           </a>
-          <nav className="flex flex-wrap gap-6 text-[0.85rem] text-muted-foreground" aria-label="Rodapé">
+          <nav className="flex flex-wrap gap-x-6 text-[0.85rem] text-muted-foreground" aria-label="Rodapé">
             {footer.links.map((l) => (
-              <a key={l.href} href={l.href} className="no-underline hover:text-foreground">
+              <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center no-underline hover:text-foreground">
                 {t(l.label)}
               </a>
             ))}

@@ -127,6 +127,7 @@ export const nav = {
   clientAreaTitle: { pt: "Em breve", en: "Coming soon" },
   cta: { pt: "Ver certificações", en: "See certifications" },
   openMenu: { pt: "Abrir menu", en: "Open menu" },
+  skip: { pt: "Pular para o conteúdo", en: "Skip to content" },
 }
 
 export const hero = {
@@ -182,6 +183,8 @@ export const hero = {
     { n: 3, label: { pt: "pacotes por certificação, do simulado à mentoria", en: "packages per certification, from exam to mentoring" } },
   ],
   statsNote: { pt: "Catálogo atual: 2 disponíveis agora e 5 no roadmap.", en: "Current catalog: 2 available now and 5 on the roadmap." },
+  pauseMotion: { pt: "Pausar animações", en: "Pause animations" },
+  playMotion: { pt: "Retomar animações", en: "Resume animations" },
   tapeA: CERT_CODES.map((c) => c + " ◆ ").join(""),
   tapeB: { pt: "PT-BR ◆ EN-US ◆ PBQ ◆ BLUEPRINT ◆ TREINO ◆ SIMULADO ◆ ", en: "PT-BR ◆ EN-US ◆ PBQ ◆ BLUEPRINT ◆ PRACTICE ◆ EXAM ◆ " },
 }
