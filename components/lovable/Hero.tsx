@@ -58,7 +58,7 @@ function QuizCard() {
                 <li key={opt} className="border-b border-border last:border-b-0">
                   <button
                     type="button"
-                    onClick={() => setPicked(i)}
+                    onClick={() => setPicked((p) => (p === i ? null : i))} // clicar de novo na mesma alternativa desmarca
                     aria-pressed={chosen}
                     className={cn(
                       "group relative flex w-full items-center gap-4 px-3 py-3.5 text-left transition-colors duration-300",
