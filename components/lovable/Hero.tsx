@@ -134,12 +134,6 @@ function QuizCard() {
       >
         {q.badges[2]}
       </span>
-      <span
-        style={{ ["--r" as string]: "-1.5deg", animationDelay: "-4s" }}
-        className="float-slow absolute -bottom-4 left-10 hidden rounded-full bg-warning px-3.5 py-1.5 text-[0.78rem] font-medium text-primary-foreground shadow-lg sm:inline-flex"
-      >
-        {q.badges[1]}
-      </span>
     </div>
   );
 }
