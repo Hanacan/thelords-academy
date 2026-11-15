@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn-merge";
 import { Reveal } from "./Reveal";
 
 /**
- * Sets the closing words of a title in the serif italic accent.
+ * Sets the closing words of a title in the accent (same straight sans, lighter weight, cyan).
  * Purely visual: the text itself is rendered unchanged.
  */
 export function Emphasize({ text, words = 2 }: { text: string; words?: number }) {
@@ -18,7 +18,7 @@ export function Emphasize({ text, words = 2 }: { text: string; words?: number })
   return (
     <>
       {lead}{" "}
-      <span className="font-serif-italic text-[1.06em] tracking-[-0.02em] text-primary">{tail}</span>
+      <span className="title-accent">{tail}</span>
     </>
   );
 }

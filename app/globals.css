@@ -13,10 +13,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-noto), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-noto-display), var(--font-noto), ui-sans-serif, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-noto-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -171,16 +171,19 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 96;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 /* Big headlines: slightly condensed and tightly tracked so they read as a poster, not a template. */
 @utility headline {
-  font-variation-settings:
-    "opsz" 96,
-    "wdth" 92;
-  letter-spacing: -0.03em;
+  font-stretch: 92%;
+  letter-spacing: -0.025em;
+}
+
+/* Destaque no fim dos títulos: mesma fonte reta, mais leve e em ciano (sem itálico, pedido do usuário). */
+@utility title-accent {
+  font-weight: 500;
+  color: var(--color-primary);
 }
 
 @utility font-serif-italic {

@@ -1,13 +1,15 @@
 import type { Metadata } from "next"
-import { Archivo, Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif, Nunito, Open_Sans, Poppins, Quicksand, Source_Sans_3 } from "next/font/google"
+import { Archivo, Instrument_Serif, Noto_Sans, Noto_Sans_Display, Noto_Sans_Mono, Nunito, Open_Sans, Poppins, Quicksand, Source_Sans_3 } from "next/font/google"
 
 import "./globals.css"
 import { cn } from "@/lib/utils"
 
-// Fontes auto-hospedadas pelo next/font (nada vai ao Google em producao), as mesmas da cópia.
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", axes: ["opsz", "wdth"] })
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist" })
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+// Fontes auto-hospedadas pelo next/font (nada vai ao Google em produção).
+// Tipografia reta e sem serifa, uma família só (pedido do usuário, 15/11/2026): Noto Sans no texto,
+// Noto Sans Display nos títulos, Noto Sans Mono na interface do produto. Hierarquia por tamanho e peso.
+const display = Noto_Sans_Display({ subsets: ["latin"], variable: "--font-noto-display", axes: ["wdth"] })
+const sans = Noto_Sans({ subsets: ["latin"], variable: "--font-noto" })
+const mono = Noto_Sans_Mono({ subsets: ["latin"], variable: "--font-noto-mono" })
 // Faixa de fabricantes: fontes livres no mesmo estilo de cada marca (lembram, sem recriar o logotipo).
 // Um peso cada e sem preload, para não atrasar o carregamento.
 const vComptia = Quicksand({ subsets: ["latin"], weight: "600", variable: "--font-v-comptia", preload: false })
@@ -17,6 +19,7 @@ const vMicrosoft = Open_Sans({ subsets: ["latin"], weight: "600", variable: "--f
 const vAmazon = Archivo({ subsets: ["latin"], weight: "700", variable: "--font-v-amazon", preload: false })
 const vVeeam = Nunito({ subsets: ["latin"], weight: "800", variable: "--font-v-veeam", preload: false })
 const vendorFonts = [vComptia, vIsc, vCisco, vMicrosoft, vAmazon, vVeeam].map((f) => f.variable)
+// Exceção: só o "The" da marca (cabeçalho e rodapé) continua neste itálico, por decisão do usuário.
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument" })
 
 export const metadata: Metadata = {

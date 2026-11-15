@@ -32,7 +32,7 @@ export function CodeRain() {
     if (!canvas || !ctx) return;
 
     // O canvas não lê variáveis CSS: pega o nome real da fonte mono carregada pelo next/font.
-    const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-geist-mono").trim() || "monospace";
+    const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-noto-mono").trim() || "monospace";
     let w = 0;
     let h = 0;
     let heads: number[] = [];

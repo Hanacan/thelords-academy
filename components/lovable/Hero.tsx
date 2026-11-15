@@ -158,7 +158,7 @@ export function Hero() {
             <h1 className="font-display headline mt-7 text-[clamp(2.4rem,1.4rem+3.8vw,4.6rem)] font-bold leading-[0.95] text-balance">
               {h.titleLead}{" "}
               <span className="relative inline">
-                <span className="font-serif-italic text-[1.06em] tracking-[-0.02em] text-primary">{h.titleEmphasis}</span>
+                <span className="title-accent">{h.titleEmphasis}</span>
               </span>
             </h1>
             <svg

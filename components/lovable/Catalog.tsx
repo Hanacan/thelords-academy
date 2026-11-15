@@ -120,7 +120,7 @@ export function Catalog() {
               return (
                 <div key={g} className="frame overflow-hidden rounded-[1.75rem] bg-background">
                   <div className="flex items-center justify-between gap-4 border-b border-border-strong bg-surface/50 px-6 py-3.5">
-                    <h3 className="font-serif-italic text-[1.6rem] leading-none">{c.groups[g]}</h3>
+                    <h3 className="font-display text-[1.6rem] font-semibold leading-none">{c.groups[g]}</h3>
                     <span className="label-caps text-faint">{String(rows.length).padStart(2, "0")}</span>
                   </div>
                   <ul>
