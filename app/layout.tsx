@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Archivo, Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif, Nunito, Open_Sans, Poppins, Quicksand, Source_Sans_3 } from "next/font/google"
 
 import "./globals.css"
 import { cn } from "@/lib/utils"
@@ -8,6 +8,15 @@ import { cn } from "@/lib/utils"
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", axes: ["opsz", "wdth"] })
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+// Faixa de fabricantes: fontes livres no mesmo estilo de cada marca (lembram, sem recriar o logotipo).
+// Um peso cada e sem preload, para não atrasar o carregamento.
+const vComptia = Quicksand({ subsets: ["latin"], weight: "600", variable: "--font-v-comptia", preload: false })
+const vIsc = Poppins({ subsets: ["latin"], weight: "700", variable: "--font-v-isc", preload: false })
+const vCisco = Source_Sans_3({ subsets: ["latin"], weight: "600", variable: "--font-v-cisco", preload: false })
+const vMicrosoft = Open_Sans({ subsets: ["latin"], weight: "600", variable: "--font-v-microsoft", preload: false })
+const vAmazon = Archivo({ subsets: ["latin"], weight: "700", variable: "--font-v-amazon", preload: false })
+const vVeeam = Nunito({ subsets: ["latin"], weight: "800", variable: "--font-v-veeam", preload: false })
+const vendorFonts = [vComptia, vIsc, vCisco, vMicrosoft, vAmazon, vVeeam].map((f) => f.variable)
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument" })
 
 export const metadata: Metadata = {
@@ -20,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="pt-BR"
-      className={cn("dark", display.variable, sans.variable, serif.variable, mono.variable)}
+      className={cn("dark", display.variable, sans.variable, serif.variable, mono.variable, ...vendorFonts)}
       suppressHydrationWarning
     >
       <body>{children}</body>

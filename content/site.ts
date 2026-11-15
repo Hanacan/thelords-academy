@@ -43,6 +43,16 @@ export const EXAM_CODES = CERTS.map((c) => c.code);
 /** Fabricantes na faixa rolante (pedido do usuário, 15/11/2026). Só nomes em texto, sem logotipo. */
 export const VENDORS = ["CompTIA", "ISC²", "Cisco", "Microsoft", "Amazon", "Veeam"];
 
+/** Fonte de cada fabricante na faixa: mesmo estilo da marca, sem recriar o logotipo (decisão do usuário, 15/11/2026). */
+export const VENDOR_FONTS: Record<string, { family: string; weight: number; tracking: string }> = {
+  CompTIA: { family: "var(--font-v-comptia)", weight: 600, tracking: "-0.01em" },
+  "ISC²": { family: "var(--font-v-isc)", weight: 700, tracking: "-0.02em" },
+  Cisco: { family: "var(--font-v-cisco)", weight: 600, tracking: "-0.01em" },
+  Microsoft: { family: "var(--font-v-microsoft)", weight: 600, tracking: "-0.02em" },
+  Amazon: { family: "var(--font-v-amazon)", weight: 700, tracking: "-0.02em" },
+  Veeam: { family: "var(--font-v-veeam)", weight: 800, tracking: "-0.01em" },
+};
+
 /**
  * Cor de marca de cada fabricante na faixa, em versão suavizada (mesmo tom, ~55% da saturação)
  * para não destoar do fundo grafite. Originais: CompTIA #E4222E, ISC2 #00A86B, Cisco #00BCEB,
