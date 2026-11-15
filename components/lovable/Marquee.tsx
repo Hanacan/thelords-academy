@@ -2,7 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 
-import { VENDORS } from "@/content/site";
+import { VENDOR_COLORS, VENDORS } from "@/content/site";
 import { useSite } from "@/lib/site-context";
 
 function Track({ items, reverse, render }: { items: string[]; reverse?: boolean; render: (s: string, i: number) => React.ReactNode }) {
@@ -37,11 +37,13 @@ export function Marquee() {
           items={VENDORS}
           render={(code, i) => (
             <span key={i} className="flex items-center">
+              {/* Nome na cor da marca do fabricante; a Microsoft usa as quatro cores do logotipo */}
               <span
-                className={
-                  i % 2 === 0
-                    ? "font-display px-6 text-[clamp(2.5rem,6vw,5rem)] font-bold text-foreground"
-                    : "font-display px-6 text-[clamp(2.5rem,6vw,5rem)] font-bold text-transparent [-webkit-text-stroke:1.5px_var(--color-border-strong)]"
+                className="font-display mx-6 text-[clamp(2.5rem,6vw,5rem)] font-bold"
+                style={
+                  VENDOR_COLORS[code]?.startsWith("linear-gradient")
+                    ? { backgroundImage: VENDOR_COLORS[code], WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }
+                    : { color: VENDOR_COLORS[code] }
                 }
               >
                 {code}

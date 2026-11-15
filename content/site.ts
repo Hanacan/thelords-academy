@@ -43,6 +43,16 @@ export const EXAM_CODES = CERTS.map((c) => c.code);
 /** Fabricantes na faixa rolante (pedido do usuário, 15/11/2026). Só nomes em texto, sem logotipo. */
 export const VENDORS = ["CompTIA", "ISC²", "Cisco", "Microsoft", "Amazon", "Veeam"];
 
+/** Cor de marca de cada fabricante na faixa (aproximações das cores públicas; conferir com o kit de marca de cada um). */
+export const VENDOR_COLORS: Record<string, string> = {
+  CompTIA: "#E4222E", // vermelho CompTIA
+  "ISC²": "#00A86B", // verde ISC2
+  Cisco: "#00BCEB", // azul Cisco
+  Microsoft: "linear-gradient(90deg, #F25022 0 25%, #7FBA00 25% 50%, #00A4EF 50% 75%, #FFB900 75%)", // os quatro quadrados
+  Amazon: "#FF9900", // laranja Amazon/AWS
+  Veeam: "#00B336", // verde Veeam
+};
+
 const pt = {
   skip: "Pular para o conteúdo",
   nav: {
