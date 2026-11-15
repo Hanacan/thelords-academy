@@ -6,7 +6,7 @@ import { Check } from "lucide-react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Section, SectionHead } from "@/components/site/section"
 import { useLang } from "@/lib/i18n"
-import { packages, type TierId } from "@/lib/content"
+import { compare, packages, type TierId } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 export function Packages() {
@@ -84,6 +84,23 @@ export function Packages() {
             })}
           </ul>
         </div>
+
+        {/* Comparativo enxuto: tres diferenças, antigo apagado e o nosso em destaque */}
+        <dl className="mt-card-gap grid grid-cols-3 gap-card-gap max-[860px]:grid-cols-1">
+          {compare.rows.slice(0, 3).map((r) => (
+            <div key={r.k.pt} className="border-t pt-4">
+              <dt className="font-mono text-[0.7rem] tracking-[0.08em] text-accent-2 uppercase">{t(r.k)}</dt>
+              <dd className="mt-2 text-[0.9rem] text-muted-foreground line-through decoration-muted-foreground/50">
+                <span className="sr-only">{t(compare.thOld)}: </span>
+                {t(r.old)}
+              </dd>
+              <dd className="mt-1 text-[0.98rem]">
+                <span className="sr-only">{t(compare.thNew)}: </span>
+                {t(r.neu)}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Section>
   )

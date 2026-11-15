@@ -6,7 +6,7 @@ import { modules, pbqs } from "@/lib/content"
 
 type Kind = (typeof pbqs.cards)[number]["kind"]
 
-function Vis({ kind }: { kind: Kind }) {
+export function Vis({ kind }: { kind: Kind }) {
   const box =
     "flex h-[124px] flex-col justify-center gap-[0.35rem] overflow-hidden border bg-background px-[0.7rem] py-[0.6rem] font-mono text-[0.68rem]"
   if (kind === "terminal")
@@ -84,7 +84,7 @@ const LEAD_OUT = [
 ] as const
 
 /** Terminal do formato em destaque: uma investigação curta, como a PBQ aparece na prova. */
-function LeadTerminal() {
+export function LeadTerminal() {
   const term = modules.terminal
   return (
     <div className="overflow-hidden border bg-background font-mono text-[0.76rem] leading-[1.75]" aria-hidden="true">

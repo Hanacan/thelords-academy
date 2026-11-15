@@ -40,8 +40,7 @@ function CertCard({ c }: { c: Cert }) {
       >
         {c.code}
       </span>
-      <h3 className="mt-3 text-base">{c.name}</h3>
-      <p className="mt-[0.4rem] mb-4 text-[0.85rem] text-muted-foreground">{t(c.desc)}</p>
+      <h3 className="mt-3 mb-4 text-base">{c.name}</h3>
       {available && c.href ? (
         <Button variant="brand" size="brandSm" nativeButton={false} render={<a href={c.href} />} className="group/cta mt-auto">
           {t(catalog.cardCta)}
@@ -77,7 +76,7 @@ export function Catalog() {
   return (
     <Section id="certificacoes" className="bg-card">
       <div className="container-site">
-        <SectionHead eyebrow={catalog.eyebrow} title={catalog.h2} lede={catalog.lede} titleClass="max-w-none" />
+        <SectionHead eyebrow={catalog.eyebrow} title={catalog.h2} titleClass="max-w-none" />
 
         <div className="mt-gap-block grid gap-6">
           <div className="flex flex-wrap items-end gap-x-10 gap-y-6">

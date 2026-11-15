@@ -64,7 +64,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
           aria-valuemax={exam.total}
           aria-valuenow={exam.current}
         >
-          <div className="h-full bg-primary" style={{ width: `${(exam.current / exam.total) * 100}%` }} />
+          <div className="h-full bg-progress" style={{ width: `${(exam.current / exam.total) * 100}%` }} />
         </div>
 
         <p className="mt-5 text-[1.05rem] leading-snug">{t(exam.stem)}</p>
@@ -109,7 +109,7 @@ export function ExamCard({ className, style }: { className?: string; style?: Rea
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-dashed pt-3 font-mono text-[0.7rem] tracking-[0.06em] uppercase">
           <span className="text-muted-foreground">{t(exam.mode)}</span>
-          <a href="#demo" className="group/more inline-flex min-h-11 items-center gap-1.5 text-accent-2 no-underline hover:text-foreground">
+          <a href="#como-funciona" className="group/more inline-flex min-h-11 items-center gap-1.5 text-accent-2 no-underline hover:text-foreground">
             {t(exam.more)}
             <ArrowDown className="size-3.5 transition-[translate] duration-200 group-hover/more:translate-y-0.5" aria-hidden="true" />
           </a>

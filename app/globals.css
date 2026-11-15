@@ -55,6 +55,7 @@
   /* Extras da marca */
   --color-accent-2: var(--accent-2);
   --color-success: var(--success);
+  --color-progress: var(--progress);
   --color-campaign: var(--campaign);
   --color-campaign-ink: var(--campaign-ink);
   --color-surface-2: var(--muted);
@@ -126,6 +127,8 @@
   --accent-2: #7ee787;
   --success: #5ee6a0;
   --campaign: #ff2d4f;
+  /* Acento quente: so progresso e conquista (contraste 11.2 no fundo, 10.4 no cartao) */
+  --progress: #ffb547;
   --campaign-ink: #0a0a0a;
   --shadow: rgba(0, 0, 0, 0.5);
   --cert-code: "SY0-701";
@@ -495,4 +498,32 @@ html[data-motion="paused"] .eyebrow-cursor::after {
 }
 [data-blueprint][data-armed]:not([data-inview]) .bp-bar {
   scale: 0 1;
+}
+
+/* Tela do produto: luz suave que segue o mouse (so mouse fino; toque nao tem hover) */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--primary) 9%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Selos flutuantes do hero: deriva lenta e continua (entra na pausa global e some com reduzir movimento) */
+.float-chip {
+  animation: float-y var(--float-dur, 6s) var(--ease-in-out) var(--float-d, 0s) infinite alternate;
+}
+html[data-motion="paused"] .float-chip {
+  animation-play-state: paused;
+}
+@keyframes float-y {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(5px); }
 }

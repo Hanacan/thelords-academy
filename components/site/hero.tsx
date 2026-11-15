@@ -1,13 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react"
+import { ArrowDown, ArrowRight, Check, Languages, Pause, Play, Timer } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { ExamCard } from "@/components/site/exam-card"
 import { useLang } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 import { setMotionPaused, useMotionPaused, usePrefersReducedMotion } from "@/lib/motion"
-import { CERT_CODES, campaign, hero } from "@/lib/content"
+import { CERT_CODES, campaign, hero, heroChips } from "@/lib/content"
 
 /**
  * Entrada do hero (choreograph): o título é o protagonista; o resto sobe menos e chega depois,
@@ -58,6 +59,44 @@ function CampaignRibbon() {
       </div>
       <p className="sr-only">{t(campaign.srText)}</p>
     </>
+  )
+}
+
+const CHIP_ICON = { check: Check, timer: Timer, lang: Languages }
+/** Lugar de cada selo: fora do cartão (acima ou abaixo), para nunca cobrir letras. Tempos diferentes de deriva. */
+const CHIP_POS = [
+  "min-[901px]:absolute min-[901px]:top-0 min-[901px]:-left-6",
+  "min-[901px]:absolute min-[901px]:bottom-0 min-[901px]:left-10",
+  "min-[901px]:absolute min-[901px]:bottom-0 min-[901px]:right-0 min-[1200px]:right-auto min-[1200px]:bottom-auto min-[1200px]:top-[64%] min-[1200px]:-left-[8.5rem]",
+]
+const CHIP_TIME = [
+  { dur: "6s", d: "0s" },
+  { dur: "7s", d: "-2s" },
+  { dur: "5.5s", d: "-4s" },
+]
+
+function Chips() {
+  const { t } = useLang()
+  return (
+    <ul className="mt-4 flex flex-wrap gap-2 min-[901px]:contents">
+      {heroChips.map((c, i) => {
+        const Icon = CHIP_ICON[c.icon]
+        const { dur, d } = CHIP_TIME[i]
+        return (
+          <li
+            key={c.icon}
+            style={{ "--float-dur": dur, "--float-d": d } as React.CSSProperties}
+            className={cn(
+              "float-chip z-10 inline-flex items-center gap-2 border bg-background/90 px-3 py-2 font-mono text-[0.7rem] tracking-[0.05em] whitespace-nowrap uppercase shadow-[0_12px_30px_-12px_var(--shadow)] backdrop-blur-sm",
+              CHIP_POS[i]
+            )}
+          >
+            <Icon className={cn("size-3.5", c.icon === "check" ? "text-success" : c.icon === "timer" ? "text-progress" : "text-primary")} aria-hidden="true" />
+            {t(c.label)}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -134,17 +173,17 @@ export function Hero() {
               {t(hero.ctaPrimary)}
               <ArrowRight data-icon="inline-end" className="transition-transform duration-200 group-hover/cta:translate-x-1" aria-hidden="true" />
             </Button>
-            <Button variant="brandGhost" size="brand" nativeButton={false} render={<a href="#modulos" />} className="group/cta">
+            <Button variant="brandGhost" size="brand" nativeButton={false} render={<a href="#como-funciona" />} className="group/cta">
               {t(hero.ctaGhost)}
               <ArrowDown data-icon="inline-end" className="transition-transform duration-200 group-hover/cta:translate-y-0.5" aria-hidden="true" />
             </Button>
           </div>
-          <p data-enter="fade" style={enter(300, 0, 450)} className="mt-7 max-w-[52ch] font-mono text-[0.78rem] text-muted-foreground">{t(hero.trust)}</p>
         </div>
 
         {/* Cartão de admissão = tela de simulado de verdade (support, entra aos 160ms) */}
-        <div data-enter style={enter(160, 14, 650)}>
+        <div data-enter style={enter(160, 14, 650)} className="relative min-[901px]:py-12">
           <ExamCard />
+          <Chips />
         </div>
       </div>
 
@@ -164,8 +203,7 @@ export function Hero() {
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-6">
-          <p className="font-mono text-[0.72rem] text-muted-foreground">{t(hero.statsNote)}</p>
+        <div className="flex flex-wrap items-center justify-end gap-x-6 gap-y-2 pb-6">
           {!reduced ? (
             <button
               type="button"

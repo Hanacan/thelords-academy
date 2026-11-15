@@ -116,8 +116,8 @@ export const nav = {
   brand: "THE LORDS ACADEMY",
   links: [
     { href: "#top", label: { pt: "Home", en: "Home" } },
-    { href: "#modulos", label: { pt: "Como funciona", en: "How it works" } },
-    { href: "#pbqs", label: { pt: "PBQs", en: "PBQs" } },
+    { href: "#como-funciona", label: { pt: "Como funciona", en: "How it works" } },
+    { href: "#pacotes", label: { pt: "Pacotes", en: "Packages" } },
     { href: "#faq", label: { pt: "Perguntas", en: "Questions" } },
   ],
   certsMenu: { pt: "Certificações", en: "Certifications" },
@@ -135,22 +135,17 @@ export const hero = {
   h1a: { pt: "Domine sua certificação", en: "Master your certification" },
   h1b: { pt: "antes que a prova te domine.", en: "before the exam masters you." },
   lede: {
-    pt: "Resumos, simulados cronometrados e PBQs interativas para as principais certificações do mercado. Tudo em PT-BR e EN-US, organizado pelos objetivos oficiais de cada prova.",
-    en: "Summaries, timed exams and interactive PBQs for the market's leading certifications. All in PT-BR and EN-US, organized by each exam's official objectives.",
+    pt: "Resumos, simulados e PBQs para as principais provas de segurança e TI, em PT-BR e EN-US.",
+    en: "Summaries, exams and PBQs for the leading security and IT exams, in PT-BR and EN-US.",
   },
   ctaPrimary: { pt: "Ver certificações", en: "See certifications" },
-  ctaGhost: { pt: "Ver como funciona o método", en: "See how the method works" },
-  trust: {
-    pt: "Conteúdo alinhado aos objetivos de exame publicados oficialmente por cada certificadora.",
-    en: "Content aligned with the exam objectives officially published by each certifier.",
-  },
+  ctaGhost: { pt: "Ver como funciona", en: "See how it works" },
   stats: [
     { n: 7, label: { pt: "certificações no catálogo", en: "certifications in the catalog" } },
-    { n: 3, label: { pt: "módulos em cada uma: resumos, simulados e PBQs", en: "modules in each: summaries, exams and PBQs" } },
-    { n: 2, label: { pt: "idiomas em todo o conteúdo: PT-BR e EN-US", en: "languages across all content: PT-BR and EN-US" } },
-    { n: 3, label: { pt: "pacotes por certificação, do simulado à mentoria", en: "packages per certification, from exam to mentoring" } },
+    { n: 3, label: { pt: "módulos: resumos, simulados e PBQs", en: "modules: summaries, exams and PBQs" } },
+    { n: 2, label: { pt: "idiomas: PT-BR e EN-US", en: "languages: PT-BR and EN-US" } },
+    { n: 3, label: { pt: "pacotes por certificação", en: "packages per certification" } },
   ],
-  statsNote: { pt: "Catálogo atual: 2 disponíveis agora e 5 no roadmap.", en: "Current catalog: 2 available now and 5 on the roadmap." },
   pauseMotion: { pt: "Pausar animações", en: "Pause animations" },
   playMotion: { pt: "Retomar animações", en: "Resume animations" },
   tapeA: CERT_CODES.map((c) => c + " ◆ ").join(""),
@@ -186,7 +181,7 @@ export const exam = {
     en: "Phishing is the email that poses as someone trusted to steal data. By text message it would be smishing; by phone call, vishing.",
   },
   mode: { pt: "Modo treino: troque a resposta quando quiser", en: "Practice mode: change your answer anytime" },
-  more: { pt: "Ver uma questão completa", en: "See a full question" },
+  more: { pt: "Ver como funciona", en: "See how it works" },
 }
 
 /** Campanha. Só nome e data: nenhuma oferta inventada. Remover ou trocar a data depois da campanha. */
@@ -239,11 +234,11 @@ export const modules = {
       en: "Where to focus first: Security Operations is 28% of the exam.",
     },
     domains: [
-      { n: "1.0", w: 12, name: { pt: "Conceitos gerais de segurança", en: "General security concepts" } },
-      { n: "2.0", w: 22, name: { pt: "Ameaças, vulnerabilidades e mitigações", en: "Threats, vulnerabilities and mitigations" } },
-      { n: "3.0", w: 18, name: { pt: "Arquitetura de segurança", en: "Security architecture" } },
-      { n: "4.0", w: 28, name: { pt: "Operações de segurança", en: "Security operations" } },
-      { n: "5.0", w: 20, name: { pt: "Gestão e supervisão do programa de segurança", en: "Security program management and oversight" } },
+      { n: "1.0", w: 12, short: { pt: "Conceitos", en: "Concepts" }, name: { pt: "Conceitos gerais de segurança", en: "General security concepts" } },
+      { n: "2.0", w: 22, short: { pt: "Ameaças", en: "Threats" }, name: { pt: "Ameaças, vulnerabilidades e mitigações", en: "Threats, vulnerabilities and mitigations" } },
+      { n: "3.0", w: 18, short: { pt: "Arquitetura", en: "Architecture" }, name: { pt: "Arquitetura de segurança", en: "Security architecture" } },
+      { n: "4.0", w: 28, short: { pt: "Operações", en: "Operations" }, name: { pt: "Operações de segurança", en: "Security operations" } },
+      { n: "5.0", w: 20, short: { pt: "Gestão", en: "Management" }, name: { pt: "Gestão e supervisão do programa de segurança", en: "Security program management and oversight" } },
     ],
   },
   tabs: [
@@ -299,6 +294,68 @@ export const modules = {
       "Jul 16 10:22:05 sshd[203]: Failed password for root from 192.0.2.77",
     ],
   },
+}
+
+/** Vitrine "Como funciona": junta módulos, PBQs e idiomas. Uma frase por aba; o produto fala. */
+export const showcase = {
+  h2: { pt: "Veja como você vai estudar", en: "See how you will study" },
+  tabs: [
+    {
+      id: "resumos",
+      label: { pt: "Resumos", en: "Summaries" },
+      line: {
+        pt: "Um capítulo por domínio oficial. Marque o progresso e troque de idioma sem perder a página.",
+        en: "One chapter per official domain. Track your progress and switch languages without losing your page.",
+      },
+    },
+    {
+      id: "simulados",
+      label: { pt: "Simulados", en: "Exams" },
+      line: {
+        pt: "Mesmo tempo e mesma composição da prova. No fim, seu desempenho por domínio.",
+        en: "Same time and same mix as the real exam. At the end, your score by domain.",
+      },
+    },
+    {
+      id: "pbqs",
+      label: { pt: "PBQs", en: "PBQs" },
+      line: {
+        pt: "A questão prática da prova: você age sobre uma cena, direto no navegador.",
+        en: "The exam's hands-on question: you act on a scene, right in the browser.",
+      },
+    },
+  ],
+  langLabel: { pt: "Idioma da tela", en: "Screen language" },
+  progressLabel: { pt: "Seu progresso", en: "Your progress" },
+  question: { pt: "Questão 51 de 78", en: "Question 51 of 78" },
+  timeLeft: { pt: "Tempo", en: "Time" },
+}
+
+/** Selos que flutuam em volta da questão do hero. Só fatos do produto. */
+export const heroChips = [
+  { icon: "check" as const, label: { pt: "Explicação em cada alternativa", en: "Explanation on every option" } },
+  { icon: "timer" as const, label: { pt: "Tempo da prova real", en: "Real exam timing" } },
+  { icon: "lang" as const, label: { pt: "PT-BR e EN-US", en: "PT-BR and EN-US" } },
+]
+
+/** Grade de qualidade logo após o hero: quadrados com uma ideia cada, quase sem texto. */
+export const quality = {
+  h2: { pt: "O que você leva em cada certificação", en: "What you get in every certification" },
+  tiles: {
+    explain: {
+      title: { pt: "Por que cada alternativa erra", en: "Why each option is wrong" },
+      why: { pt: "Se a senha vazar hoje, ela ainda vale até a troca.", en: "If the password leaks today, it still works until the change." },
+    },
+    real: { big: "90 min", title: { pt: "Security+ no tempo e na composição da prova oficial", en: "Security+ in official exam time and mix" } },
+    lang: { big: "PT ⇄ EN", title: { pt: "Estude em português, faça a prova em inglês", en: "Study in Portuguese, take the exam in English" } },
+    pbq: { title: { pt: "PBQs no navegador, sem máquina virtual", en: "PBQs in the browser, no virtual machine" } },
+    report: { title: { pt: "Desempenho por domínio", en: "Score by domain" } },
+  },
+}
+
+/** Bloco do mapa da prova como seção própria. */
+export const examMap = {
+  h2: { pt: "Estude pelo peso de cada domínio", en: "Study by the weight of each domain" },
 }
 
 export const pbqs = {
@@ -485,8 +542,8 @@ export const packages = {
   eyebrow: { pt: "Pacotes", en: "Packages" },
   h2: { pt: "Três pacotes por certificação", en: "Three packages per certification" },
   lede: {
-    pt: "Você compra por certificação, não a plataforma inteira. Escolha um pacote para ver o que ele inclui. Os valores ficam na página de cada certificação.",
-    en: "You buy per certification, not the whole platform. Pick a package to see what it includes. Prices are on each certification's page.",
+    pt: "Você compra por certificação. Os valores ficam na página de cada uma.",
+    en: "You buy per certification. Prices are on each one's page.",
   },
   ariaTabs: { pt: "Pacotes", en: "Packages" },
   tiers: [
@@ -665,9 +722,8 @@ export const cta = {
 export const footer = {
   links: [
     { href: "#certificacoes", label: { pt: "Certificações", en: "Certifications" } },
-    { href: "#modulos", label: { pt: "Módulos", en: "Modules" } },
-    { href: "#pbqs", label: { pt: "PBQs", en: "PBQs" } },
-    { href: "#idiomas", label: { pt: "Idiomas", en: "Languages" } },
+    { href: "#como-funciona", label: { pt: "Como funciona", en: "How it works" } },
+    { href: "#mapa", label: { pt: "Mapa da prova", en: "Exam map" } },
     { href: "#pacotes", label: { pt: "Pacotes", en: "Packages" } },
     { href: "#faq", label: { pt: "Perguntas", en: "Questions" } },
   ],
