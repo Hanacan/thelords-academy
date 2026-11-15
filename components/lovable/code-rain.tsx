@@ -6,14 +6,15 @@ import { useSite } from "@/lib/site-context";
 
 /*
  * Fundo de código em movimento (pedido do usuário, 15/11/2026): colunas de caracteres caindo devagar,
- * quase transparentes, atrás de todo o conteúdo. Decoração pura: aria-hidden, sem clique.
+ * em vermelho quase transparente (até 15%), atrás de todo o conteúdo. Decoração pura: aria-hidden, sem clique.
  * Para com o botão "Pausar animações" (WCAG 2.2.2) e fica estático com "reduzir movimento".
  */
 const GLYPHS = "0123456789ABCDEF{}[]<>/$#=;:".split("");
 const FONT = 14; // px
 const COL = 22; // distância entre colunas
 const TRAIL = 16; // caracteres no rastro de cada coluna
-const HEAD_ALPHA = 0.11; // brilho máximo da cabeça (bem suave)
+const HEAD_ALPHA = 0.15; // brilho máximo da cabeça: 15%, pedido do usuário
+const RGB = "244, 79, 98"; // vermelho da barra da Black Friday (--promo), pedido do usuário
 const FPS = 24;
 
 export function CodeRain() {
@@ -69,7 +70,7 @@ export function CodeRain() {
           const row = head - k;
           if (row < 0 || row > rows) continue;
           const a = HEAD_ALPHA * (1 - k / TRAIL) * (k === 0 ? 1 : 0.75);
-          ctx.fillStyle = `rgba(80, 216, 245, ${a.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${RGB}, ${a.toFixed(3)})`;
           ctx.fillText(glyph(c, row, seeds[c]), c * COL + 4, row * FONT);
         }
       }
