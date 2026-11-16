@@ -31,7 +31,8 @@ export function Wordmark({ className }: { className?: string }) {
     >
       {/* Marca: "The Lords" reto em vermelho, "Academy" em itálico (pedido do usuário, 15/11/2026) */}
       <span className="font-display text-[1.2rem] font-bold tracking-[-0.02em] text-promo max-[380px]:text-[1.05rem]">
-        The Lords
+        {/* "T" e "L" 6,5% maiores para alcançar a altura do "h" e do "d" (mesmo ajuste do rodapé) */}
+        <span className="text-[1.065em]">T</span>he <span className="text-[1.065em]">L</span>ords
       </span>
       <span className="font-serif-italic text-[1.4rem] text-muted-foreground transition-colors duration-200 group-hover:text-foreground max-[380px]:text-[1.2rem]">
         Academy
