@@ -23,11 +23,14 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <a href="#top" aria-label="The Lords Academy" className="group mt-14 flex items-baseline gap-[0.15em] leading-[0.8] select-none">
-          {/* Mesma posição e tamanho de antes; só "The Lords" em vermelho e "Academy" em itálico (pedido do usuário) */}
-          <span className="font-display text-[clamp(3rem,11vw,10rem)] font-bold text-promo">The Lords</span>
-          <span className="font-serif-italic text-[clamp(3rem,11vw,10rem)] text-faint transition-colors duration-200 group-hover:text-foreground">Academy</span>
-        </a>
+        {/* Marca grande numa linha só: o tamanho acompanha a largura do rodapé (cqi), então "The Lords" nunca quebra
+            e "Academy" fica sempre ao lado, na mesma linha de base. */}
+        <div className="@container mt-14">
+          <a href="#top" aria-label="The Lords Academy" className="group flex items-baseline gap-[min(3rem,3.6cqi)] leading-[0.8] whitespace-nowrap select-none">
+            <span className="font-display text-[min(10rem,11.6cqi)] font-bold text-promo">The Lords</span>
+            <span className="font-serif-italic text-[min(10rem,11.6cqi)] text-faint transition-colors duration-200 group-hover:text-foreground">Academy</span>
+          </a>
+        </div>
       </div>
     </footer>
   );
