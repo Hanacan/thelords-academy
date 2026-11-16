@@ -155,7 +155,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="font-display headline mt-7 text-[clamp(2.4rem,1.4rem+3.8vw,4.6rem)] font-bold leading-[0.95] text-balance">
+            <h1 className="font-display headline mt-7 text-[clamp(2.4rem,1.4rem+3.8vw,4.6rem)] font-bold leading-[1.08] text-balance">
               {h.titleLead}{" "}
               <span className="relative inline">
                 <span className="title-accent">{h.titleEmphasis}</span>

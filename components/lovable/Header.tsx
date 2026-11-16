@@ -29,11 +29,12 @@ export function Wordmark({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="font-serif-italic text-[1.35rem] text-muted-foreground transition-colors group-hover:text-promo max-[380px]:text-[1.15rem]">
-        The
+      {/* Marca: "The Lords" reto em vermelho, "Academy" em itálico (pedido do usuário, 15/11/2026) */}
+      <span className="font-display text-[1.2rem] font-bold tracking-[-0.02em] text-promo max-[380px]:text-[1.05rem]">
+        The Lords
       </span>
-      <span className="font-display text-[1.15rem] font-bold tracking-[-0.02em] max-[380px]:text-[1rem]">
-        Lords Academy
+      <span className="font-serif-italic text-[1.4rem] text-muted-foreground transition-colors duration-200 group-hover:text-foreground max-[380px]:text-[1.2rem]">
+        Academy
       </span>
     </a>
   )

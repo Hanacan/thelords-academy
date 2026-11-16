@@ -19,7 +19,7 @@ export function Faq() {
       <div className="container-fluid grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <Kicker index="05" label={t.nav.faq} />
-          <h2 className="font-display headline mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[0.95]">
+          <h2 className="font-display headline mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[1.08] text-balance">
             <Emphasize text={f.title} />
           </h2>
           <p className="mt-5 max-w-sm text-[1.08rem] leading-relaxed text-muted-foreground">{f.sub}</p>

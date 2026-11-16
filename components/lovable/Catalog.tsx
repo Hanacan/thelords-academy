@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search, Clock } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { CERTS, filterCerts, type CertGroup, type CertStatus, type Certifier } from "@/content/site";
@@ -120,7 +120,7 @@ export function Catalog() {
               return (
                 <div key={g} className="frame overflow-hidden rounded-[1.75rem] bg-background">
                   <div className="flex items-center justify-between gap-4 border-b border-border-strong bg-surface/50 px-6 py-3.5">
-                    <h3 className="font-display text-[1.6rem] font-semibold leading-none">{c.groups[g]}</h3>
+                    <h3 className="font-display text-[1.6rem] font-semibold leading-tight">{c.groups[g]}</h3>
                     <span className="label-caps text-faint">{String(rows.length).padStart(2, "0")}</span>
                   </div>
                   <ul>
@@ -141,7 +141,7 @@ export function Catalog() {
                                 "font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold leading-none",
                                 available
                                   ? "text-foreground group-hover:text-primary"
-                                  : "text-transparent [-webkit-text-stroke:1px_var(--color-faint)]",
+                                  : "text-faint", // em breve: letra cheia e mais clara, sem contorno vazado
                               )}
                             >
                               {cert.code}
@@ -165,8 +165,8 @@ export function Catalog() {
                                 </span>
                               </span>
                             ) : (
-                              <span className="flex items-center gap-2 text-[0.82rem] text-faint">
-                                <span className="h-2 w-2 rounded-full border border-faint" /> {c.statusSoon}
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border-strong px-3 py-1.5 text-[0.82rem] whitespace-nowrap text-muted-foreground">
+                                <Clock className="h-3.5 w-3.5" aria-hidden /> {c.statusSoon}
                               </span>
                             )}
                           </Row>
