@@ -53,7 +53,7 @@ export function Quality() {
                 })}
               </ul>
               <p className="mt-5 border-l-2 border-destructive pl-4 text-[0.92rem] text-muted-foreground">{q.note}</p>
-              <h3 className="font-display headline mt-10 text-[clamp(2.2rem,4vw,3.6rem)] font-bold leading-[1.08] text-balance">
+              <h3 className="font-display headline mt-10 text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] font-semibold leading-[1.12] text-balance">
                 {q.cardTitle}
               </h3>
             </article>

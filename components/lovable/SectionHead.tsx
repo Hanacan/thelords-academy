@@ -54,7 +54,7 @@ export function SectionHead({
     <div className={cn("grid gap-6 lg:grid-cols-12 lg:items-end", className)}>
       <Reveal className="lg:col-span-8">
         <Kicker index={index} label={kicker} />
-        <h2 className="font-display headline mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[1.08] text-balance">
+        <h2 className="font-display headline mt-5 text-[clamp(2rem,1.35rem+2.2vw,3.25rem)] font-semibold leading-[1.1] text-balance">
           {typeof title === "string" ? <Emphasize text={title} /> : title}
         </h2>
         {sub ? <p className="mt-5 max-w-xl text-[1.12rem] leading-relaxed text-muted-foreground">{sub}</p> : null}

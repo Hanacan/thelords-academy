@@ -175,9 +175,11 @@
 }
 
 /* Big headlines: slightly condensed and tightly tracked so they read as a poster, not a template. */
+/* Títulos: largura normal e espaçamento só um pouco apertado. Com 92% de largura, peso 700 e -0.025em o
+   desenho ficava denso e "grosseiro" (usuário, 17/11/2026); agora peso 600 e tamanhos menores nos componentes. */
 @utility headline {
-  font-stretch: 92%;
-  letter-spacing: -0.025em;
+  font-stretch: 100%;
+  letter-spacing: -0.018em;
 }
 
 /* Destaque no fim dos títulos: mesma fonte reta, mais leve e em ciano (sem itálico, pedido do usuário). */
