@@ -19,7 +19,17 @@ function Track({ items, reverse, render }: { items: string[]; reverse?: boolean;
 export function Marquee() {
   const { t, paused, togglePaused } = useSite();
   return (
-    <section aria-label={VENDORS.join(", ")} className="relative border-y border-border py-6">
+    <section aria-label={VENDORS.join(", ")} className="relative py-6">
+      {/* Linhas de cima e de baixo no mesmo desenho da faixa: na largura do conteúdo e sumindo nas pontas
+          (antes iam de ponta a ponta da tela e destoavam da faixa centralizada; pedido do usuário, 17/11/2026). */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="container-fluid h-full">
+          <div className="relative h-full">
+            <span className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-border-strong to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-border-strong to-transparent" />
+          </div>
+        </div>
+      </div>
       <div className="container-fluid mb-4 flex justify-end">
         <button
           type="button"
