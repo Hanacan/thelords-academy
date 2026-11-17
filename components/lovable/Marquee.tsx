@@ -8,7 +8,7 @@ import { useSite } from "@/lib/site-context";
 function Track({ items, reverse, render }: { items: string[]; reverse?: boolean; render: (s: string, i: number) => React.ReactNode }) {
   const loop = [...items, ...items, ...items, ...items];
   return (
-    <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+    <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_22%,black_78%,transparent)]">
       <div className="marquee-track flex shrink-0 items-center" data-reverse={reverse ? "true" : "false"}>
         {[...loop, ...loop].map((s, i) => render(s, i))}
       </div>
@@ -19,7 +19,7 @@ function Track({ items, reverse, render }: { items: string[]; reverse?: boolean;
 export function Marquee() {
   const { t, paused, togglePaused } = useSite();
   return (
-    <section aria-label={VENDORS.join(", ")} className="relative border-y border-border py-8">
+    <section aria-label={VENDORS.join(", ")} className="relative border-y border-border py-6">
       <div className="container-fluid mb-4 flex justify-end">
         <button
           type="button"
@@ -31,7 +31,9 @@ export function Marquee() {
           {paused ? t.resume : t.pause}
         </button>
       </div>
-      <div aria-hidden className="space-y-5">
+      {/* Faixa centralizada na largura do conteúdo (não de ponta a ponta) e sumindo aos poucos nas pontas,
+          como a faixa de marcas da offsec.com (pedido do usuário, 17/11/2026). */}
+      <div aria-hidden className="container-fluid space-y-4">
         <Track
           reverse
           items={VENDORS}
@@ -39,7 +41,7 @@ export function Marquee() {
             <span key={i} className="flex items-center">
               {/* Nome na cor da marca do fabricante; a Microsoft usa as quatro cores do logotipo */}
               <span
-                className="mx-6 text-[clamp(2.5rem,6vw,5rem)] leading-none"
+                className="mx-5 text-[clamp(1.6rem,3.2vw,2.6rem)] leading-none"
                 style={{
                   fontFamily: VENDOR_FONTS[code]?.family,
                   fontWeight: VENDOR_FONTS[code]?.weight,
