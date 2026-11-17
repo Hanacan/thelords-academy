@@ -8,6 +8,8 @@ Este repositório substitui os HTMLs gerados por script da pasta antiga (`OneDri
 
 ## Roteamento de skills (obrigatório)
 
+**Portão de skills:** toda tarefa que toca o site passa primeiro pelo catálogo `.claude/skills/lords-brand/catalogo-skills.md` (avaliação de todas as skills e qual seguir em cada tipo de tarefa). O gancho `.claude/hooks/skill-gate.py` bloqueia gravar arquivo do site sem a `lords-brand` e sem a skill responsável invocadas. Abrir a resposta com `Skills: nome (motivo)`.
+
 Antes de cada tarefa de design, invoque a skill responsável com a ferramenta Skill. Não basta "lembrar" dela. Diga ao usuário qual skill usou.
 
 | Tarefa | Responsável | Apoio |
@@ -37,7 +39,7 @@ Antes de cada tarefa de design, invoque a skill responsável com a ferramenta Sk
 
 `design-taste-frontend` e `frontend-design-ultimate` são opinativas (fotos reais, shaders, fontes "proibidas" que nós usamos). Quando contradizerem a `lords-brand`, a marca vence. shadcn/ui só entra com o tema da marca: nunca usar o visual padrão.
 
-Um gancho em `.claude/settings.json` reforça o roteamento ao editar `.tsx`, `.css` e arquivos de `app/`, `components/` e `lib/`. Se o lembrete aparecer, cumpra.
+O gancho do portão em `.claude/settings.json` bloqueia gravar `.tsx`, `.css` e arquivos de `app/`, `components/`, `content/` e `lib/` sem as skills. Se o bloqueio aparecer, invoque e repita.
 
 ## Verificação visual (ao fechar uma seção)
 
