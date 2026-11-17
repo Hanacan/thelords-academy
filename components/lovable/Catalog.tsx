@@ -29,6 +29,10 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
+/** Nome do produto sem o código (o código aparece ao lado, em peso menor). */
+const productName = (cert: { name: string; code: string }) =>
+  cert.name.replace(/\s*\(.*\)$/, "").replace(` ${cert.code}`, "")
+
 export function Catalog() {
   const { t } = useSite();
   const c = t.catalog;
@@ -132,30 +136,25 @@ export function Catalog() {
                           <Row
                             {...(available ? { href: cert.href } : {})}
                             className={cn(
-                              "group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 px-6 py-5 transition-[padding,background-color] duration-500 md:grid-cols-[14rem_1fr_auto]",
+                              "group grid grid-cols-1 items-center gap-x-6 gap-y-3 px-6 py-5 transition-[padding,background-color] duration-500 sm:grid-cols-[minmax(0,1fr)_auto]",
                               available && "hover:bg-surface/60 hover:pl-9",
                             )}
                           >
+                            {/* Nome completo em destaque (pedido do usuário, 17/11/2026): "CompTIA Security+ SY0-701"
+                                chama mais atenção que o código sozinho. O código fecha a linha em peso menor. */}
                             <span
                               className={cn(
-                                "font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-bold leading-none",
-                                available
-                                  ? "text-foreground group-hover:text-primary"
-                                  : "text-faint", // em breve: letra cheia e mais clara, sem contorno vazado
+                                "font-display min-w-0 text-[clamp(1.45rem,1.1rem+1.5vw,2.25rem)] leading-tight font-bold text-pretty",
+                                available ? "text-foreground group-hover:text-primary" : "text-faint",
                               )}
                             >
-                              {cert.code}
-                            </span>
-                            <span
-                              className={cn(
-                                "order-3 col-span-2 text-[1rem] md:order-none md:col-span-1",
-                                available ? "text-foreground" : "text-muted-foreground",
-                              )}
-                            >
-                              {cert.name}
+                              {productName(cert)}{" "}
+                              <span className={cn("font-medium whitespace-nowrap", available ? "text-primary" : "text-faint")}>
+                                {cert.code}
+                              </span>
                             </span>
                             {available ? (
-                              <span className="flex items-center gap-4">
+                              <span className="flex items-center gap-4 justify-self-start sm:justify-self-auto">
                                 <span className="hidden items-center gap-2 text-[0.82rem] text-success sm:flex">
                                   <span className="h-2 w-2 rounded-full bg-success" /> {c.statusAvailable}
                                 </span>
@@ -165,7 +164,7 @@ export function Catalog() {
                                 </span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border-strong px-3 py-1.5 text-[0.82rem] whitespace-nowrap text-muted-foreground">
+                              <span className="inline-flex items-center gap-1.5 justify-self-start sm:justify-self-auto rounded-full border border-dashed border-border-strong px-3 py-1.5 text-[0.82rem] whitespace-nowrap text-muted-foreground">
                                 <Clock className="h-3.5 w-3.5" aria-hidden /> {c.statusSoon}
                               </span>
                             )}
