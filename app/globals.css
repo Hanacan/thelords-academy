@@ -31,6 +31,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-chrome: var(--chrome);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -76,6 +77,8 @@
   --foreground: oklch(0.985 0.004 85);
   --surface: oklch(0.37 0.013 252);
   --surface-2: oklch(0.42 0.014 252);
+  /* Fundo do cabeçalho: grafite mais fundo que a página (18/11/2026). Texto 14,7, secundário 11,8, ciano 10,1. */
+  --chrome: oklch(0.255 0.012 252);
   --card: oklch(0.37 0.013 252);
   --card-foreground: oklch(0.985 0.004 85);
   --popover: oklch(0.395 0.014 252);

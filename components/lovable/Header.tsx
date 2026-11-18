@@ -65,7 +65,7 @@ function LangSwitch() {
     <div
       role="group"
       aria-label={t.nav.lang}
-      className="flex rounded-full border border-border p-0.5 font-mono text-[0.7rem]"
+      className="flex rounded-[6px] border border-border p-0.5 font-mono text-[0.7rem]"
     >
       {(["pt", "en"] as const).map((l) => (
         <button
@@ -74,7 +74,7 @@ function LangSwitch() {
           aria-pressed={lang === l}
           onClick={() => lang !== l && toggleLang()}
           className={cn(
-            "rounded-full px-2 py-1 transition-[background-color,color] duration-150 sm:px-2.5",
+            "rounded-[4px] px-2 py-1 transition-[background-color,color] duration-150 sm:px-2.5",
             lang === l
               ? "bg-surface-2 text-foreground"
               : "text-muted-foreground hover:text-foreground"
@@ -240,7 +240,7 @@ export function Header() {
 
   const navItem = (isActive: boolean) =>
     cn(
-      "relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.92rem] transition-colors duration-150",
+      "relative flex items-center gap-1 rounded-[4px] px-3.5 py-2 text-[0.92rem] transition-colors duration-150",
       isActive
         ? "text-foreground"
         : "text-muted-foreground hover:text-foreground"
@@ -276,7 +276,7 @@ export function Header() {
         "sticky top-0 z-40 py-1.5 transition-[translate,background-color] duration-300",
         EASE_OUT,
         hidden && "-translate-y-[130%]",
-        open && "bg-background/95 backdrop-blur-xl"
+        open && "bg-chrome/95 backdrop-blur-xl"
       )}
     >
       {/* No topo: degradê que esconde o código que cai atrás do menu. Ao rolar ele some e entra a cápsula. */}
@@ -289,17 +289,19 @@ export function Header() {
       />
       <div className="container-fluid">
         <div className="relative isolate flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
-          {/* Cápsula sempre visível (pedido do usuário: cabeçalho separado das seções, com margem e moldura). Some só com o menu do celular aberto. */}
+          {/* Painel sempre visível (pedido do usuário: cabeçalho separado das seções, com margem e moldura). Fundo grafite mais escuro que a página e canto 6px com colchetes (18/11/2026). Some só com o menu do celular aberto. */}
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none absolute -inset-x-2 inset-y-2 -z-10 sm:-inset-x-4 overflow-hidden rounded-full border border-border-strong/70 bg-background/70 shadow-[0_18px_40px_-22px_oklch(0_0_0/0.75)] backdrop-blur-xl transition-[opacity,scale] duration-300",
+              "pointer-events-none absolute -inset-x-2 inset-y-2 -z-10 sm:-inset-x-4 rounded-[6px] border border-foreground/10 bg-chrome/92 shadow-[0_18px_40px_-22px_oklch(0_0_0/0.75)] backdrop-blur-xl transition-[opacity,scale] duration-300",
               EASE_OUT,
               !open
                 ? "scale-100 opacity-100"
                 : "scale-[0.98] opacity-0"
             )}
           >
+            {/* Moldura Colchetes (escolha do usuário, 18/11/2026): mesmos cantos ciano dos painéis grandes. */}
+            <span className="corner-marks block h-full w-full" />
             <span
               ref={progressRef}
               className="absolute inset-x-8 bottom-0 h-px origin-left bg-primary/85"
@@ -316,7 +318,7 @@ export function Header() {
             <span
               ref={pillRef}
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-foreground/[0.07] opacity-0 duration-200 ease-[cubic-bezier(0.77,0,0.175,1)]"
+              className="pointer-events-none absolute inset-y-0 left-0 rounded-[4px] bg-foreground/[0.07] opacity-0 duration-200 ease-[cubic-bezier(0.77,0,0.175,1)]"
             />
             <div
               ref={certsRef}
@@ -419,7 +421,7 @@ export function Header() {
             />
             <a
               href="#"
-              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-[0.88rem] text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-[6px] px-3 py-2 text-[0.88rem] text-muted-foreground transition-colors hover:text-foreground md:inline-flex"
             >
               <UserRound className="h-4 w-4" aria-hidden />
               {t.clientArea}
@@ -427,7 +429,7 @@ export function Header() {
             <a
               href="#certificacoes"
               className={cn(
-                "hidden rounded-full bg-foreground px-5 py-2.5 text-[0.9rem] font-medium text-background transition-[background-color,scale] duration-150 hover:bg-primary active:scale-[0.97] sm:inline-flex",
+                "hidden rounded-[6px] bg-foreground px-5 py-2.5 text-[0.9rem] font-medium text-background transition-[background-color,scale] duration-150 hover:bg-primary active:scale-[0.97] sm:inline-flex",
                 EASE_OUT
               )}
             >
@@ -439,7 +441,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="menu-celular"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-border-strong transition-[scale] duration-150 active:scale-[0.95] lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-[6px] border border-border-strong transition-[scale] duration-150 active:scale-[0.95] lg:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -496,7 +498,7 @@ export function Header() {
             <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="#"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-5 py-2.5 text-sm"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-strong px-5 py-2.5 text-sm"
               >
                 <UserRound className="h-4 w-4" aria-hidden />
                 {t.clientArea}
@@ -504,7 +506,7 @@ export function Header() {
               <a
                 href="#certificacoes"
                 onClick={() => setOpen(false)}
-                className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
+                className="rounded-[6px] bg-foreground px-5 py-2.5 text-sm font-medium text-background"
               >
                 {t.cta}
               </a>
