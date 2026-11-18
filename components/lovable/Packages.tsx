@@ -235,23 +235,6 @@ export function Packages() {
 
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {p.compare.map((c, i) => (
-            <Reveal key={c.title} delay={i * 100} className="frame rounded-[1.75rem] bg-background p-7">
-              <h3 className="font-display text-[2rem] font-semibold leading-tight text-success">{c.title}</h3>
-              <dl className="mt-5 space-y-4 border-t border-border pt-5">
-                <div>
-                  <dt className="text-[0.8rem] text-faint">{p.oldWay}</dt>
-                  <dd className="mt-1 text-muted-foreground line-through decoration-faint">{c.old}</dd>
-                </div>
-                <div>
-                  <dt className="text-[0.8rem] text-faint">{p.ourWay}</dt>
-                  <dd className="mt-1 text-[1.1rem] leading-snug">{c.ours}</dd>
-                </div>
-              </dl>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

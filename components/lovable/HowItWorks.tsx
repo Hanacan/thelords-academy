@@ -232,6 +232,28 @@ export function HowItWorks() {
             </div>
           </div>
         </div>
+
+        {/* Comparativo: veio de Pacotes (pedido do usuário, 17/11/2026) e ganhou o Resumo Completo, nosso diferencial.
+            Quatro quadros: dois por linha no tablet, quatro no desktop largo, sem quadro sobrando sozinho. */}
+        <ul className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {h.compare.map((c, i) => (
+            <Reveal as="li" key={c.title} delay={i * 90} className="frame flex flex-col rounded-[1.75rem] bg-surface p-7">
+              <h3 className="font-display text-[clamp(1.6rem,1.3rem+0.8vw,2rem)] leading-tight font-semibold text-balance text-success xl:min-h-[2lh]">
+                {c.title}
+              </h3>
+              <dl className="mt-5 space-y-4 border-t border-border pt-5">
+                <div>
+                  <dt className="text-[0.8rem] text-faint">{h.oldWay}</dt>
+                  <dd className="mt-1 text-muted-foreground line-through decoration-faint">{c.old}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.8rem] text-faint">{h.ourWay}</dt>
+                  <dd className="mt-1 text-[1.05rem] leading-snug text-pretty">{c.ours}</dd>
+                </div>
+              </dl>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

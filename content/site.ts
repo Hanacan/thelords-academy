@@ -216,6 +216,27 @@ const pt = {
     topology: "Topologia",
     dragDrop: "Arrastar e soltar",
     config: "Configuração",
+    oldWay: "Do jeito antigo:",
+    ourWay: "Com The Lords Academy:",
+    // Comparativo movido de Pacotes para Como funciona (pedido do usuário, 17/11/2026).
+    compare: [
+      {
+        title: "Resumo Completo",
+        old: "Teoria solta, sem exemplo nem comando",
+        ours: "Do zero ao nível da prova: cada tópico com caso de uso real, as ferramentas usadas e comandos reais comentados, parâmetro por parâmetro",
+      },
+      {
+        title: "Explicação de erro",
+        old: "Só o gabarito, sem contexto",
+        ours: "Por que cada alternativa erra e quando ela seria a certa",
+      },
+      { title: "PBQ", old: "Vídeo gravado, sem prática", ours: "Simulação interativa de terminal e topologia" },
+      {
+        title: "Simulado",
+        old: "Tempo e formato genéricos",
+        ours: "Composição e tempo oficiais de cada certificação, igual à prova real",
+      },
+    ],
   },
   map: {
     tag: "mapa",
@@ -258,21 +279,6 @@ const pt = {
       "Progresso por domínio ao longo do tempo",
       "Comunidade no Discord ou Telegram",
       "Chat individual com o criador, até 10 perguntas por mês",
-    ],
-    oldWay: "Do jeito antigo:",
-    ourWay: "Com The Lords Academy:",
-    compare: [
-      {
-        title: "Explicação de erro",
-        old: "Só o gabarito, sem contexto",
-        ours: "Por que cada alternativa erra e quando ela seria a certa",
-      },
-      { title: "PBQ", old: "Vídeo gravado, sem prática", ours: "Simulação interativa de terminal e topologia" },
-      {
-        title: "Simulado",
-        old: "Tempo e formato genéricos",
-        ours: "Composição e tempo oficiais de cada certificação, igual à prova real",
-      },
     ],
   },
   faq: {
@@ -462,6 +468,27 @@ const en: SiteCopy = {
     topology: "Topology",
     dragDrop: "Drag and drop",
     config: "Configuration",
+    oldWay: "The old way:",
+    ourWay: "With The Lords Academy:",
+    // Comparativo movido de Pacotes para Como funciona (pedido do usuário, 17/11/2026).
+    compare: [
+      {
+        title: "Complete Summary",
+        old: "Loose theory, no examples or commands",
+        ours: "From zero to exam level: every topic with a real use case, the tools used, and real commented commands, parameter by parameter",
+      },
+      {
+        title: "Error explanation",
+        old: "Just the answer key, no context",
+        ours: "Why each option is wrong and when it would be right",
+      },
+      { title: "PBQ", old: "Recorded video, no practice", ours: "Interactive terminal and topology simulation" },
+      {
+        title: "Exam",
+        old: "Generic time and format",
+        ours: "Each certification's official composition and time, like the real exam",
+      },
+    ],
   },
   map: {
     tag: "mapa",
@@ -503,21 +530,6 @@ const en: SiteCopy = {
       "Progress by domain over time",
       "Discord or Telegram community",
       "One-on-one chat with the creator, up to 10 questions per month",
-    ],
-    oldWay: "The old way:",
-    ourWay: "With The Lords Academy:",
-    compare: [
-      {
-        title: "Error explanation",
-        old: "Just the answer key, no context",
-        ours: "Why each option is wrong and when it would be right",
-      },
-      { title: "PBQ", old: "Recorded video, no practice", ours: "Interactive terminal and topology simulation" },
-      {
-        title: "Exam",
-        old: "Generic time and format",
-        ours: "Each certification's official composition and time, like the real exam",
-      },
     ],
   },
   faq: {
