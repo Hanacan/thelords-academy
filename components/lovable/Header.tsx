@@ -96,6 +96,28 @@ export function Header() {
   const certsRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+
+  // Cabeçalho que some ao rolar (pedido do usuário, 17/11/2026, ideia de um amigo dele):
+  // fixo no começo da página; rolando para baixo, sobe e some; rolando para cima, aparece e some de novo
+  // depois de um tempo parado; mouse no topo da tela traz de volta (e ao sair some); Tab no menu também.
+  const [hidden, setHidden] = useState(false)
+  const hideTimer = useRef<number | undefined>(undefined)
+  const hoverRef = useRef(false)
+  const focusRef = useRef(false)
+  const menusRef = useRef(false)
+  const TOP = 80 // até aqui é o "começo da página": o cabeçalho não some
+  const canHide = () => window.scrollY > TOP && !hoverRef.current && !focusRef.current && !menusRef.current
+  const scheduleHide = (ms: number) => {
+    window.clearTimeout(hideTimer.current)
+    hideTimer.current = window.setTimeout(() => {
+      if (canHide()) setHidden(true)
+    }, ms)
+  }
+  const show = () => {
+    window.clearTimeout(hideTimer.current)
+    setHidden(false)
+  }
 
   // Realce que desliza entre os itens do menu sob o mouse. Mexe direto no estilo (sem re-render).
   // Na primeira aparição só acende no lugar; depois desliza de um item para o outro.
@@ -136,6 +158,56 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
+
+  // Rolagem, mouse no topo e menus abertos decidem quando o cabeçalho aparece.
+  useEffect(() => {
+    const IDLE = 1800 // depois de rolar para cima, quanto tempo ele fica antes de sumir de novo
+    const ZONE = 72 // faixa do topo da tela que chama o cabeçalho com o mouse
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      const d = y - lastY
+      lastY = y
+      if (y <= TOP) return show()
+      if (d > 2) {
+        if (canHide()) {
+          window.clearTimeout(hideTimer.current)
+          setHidden(true)
+        }
+      } else if (d < -2) {
+        setHidden(false)
+        scheduleHide(IDLE)
+      }
+    }
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return
+      const over = e.clientY <= ZONE || !!headerRef.current?.contains(e.target as Node)
+      if (over && !hoverRef.current) {
+        hoverRef.current = true
+        show()
+      } else if (!over && hoverRef.current) {
+        hoverRef.current = false
+        scheduleHide(300)
+      }
+    }
+    if (window.scrollY > TOP) scheduleHide(IDLE)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("pointermove", onMove, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("pointermove", onMove)
+      window.clearTimeout(hideTimer.current)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Com um menu aberto, o cabeçalho fica (ele já está visível, porque o menu foi aberto nele).
+  useEffect(() => {
+    menusRef.current = open || certsOpen
+    if (open || certsOpen) window.clearTimeout(hideTimer.current)
+    else if (window.scrollY > TOP) scheduleHide(1800)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, certsOpen])
 
   // Esc fecha os menus; clicar fora fecha a lista de certificações.
   useEffect(() => {
@@ -186,8 +258,24 @@ export function Header() {
 
   return (
     <header
+      ref={headerRef}
+      onFocus={(e) => {
+        // Só o foco do teclado segura o cabeçalho; clique de mouse num link não.
+        if ((e.target as Element).matches(":focus-visible")) {
+          focusRef.current = true
+          show()
+        }
+      }}
+      onBlur={(e) => {
+        if (!headerRef.current?.contains(e.relatedTarget as Node)) {
+          focusRef.current = false
+          scheduleHide(1800)
+        }
+      }}
       className={cn(
-        "sticky top-0 z-40 py-1.5 transition-[background-color] duration-300",
+        "sticky top-0 z-40 py-1.5 transition-[translate,background-color] duration-300",
+        EASE_OUT,
+        hidden && "-translate-y-[130%]",
         open && "bg-background/95 backdrop-blur-xl"
       )}
     >
