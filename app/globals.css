@@ -123,7 +123,9 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    /* O título da seção chega logo abaixo do cabeçalho (84 px) em qualquer largura: 5,75rem menos o
+       espaço de cima da própria seção. Antes eram 6rem fixos somados a esse espaço (17/11/2026). */
+    scroll-padding-top: max(0px, calc(5.75rem - clamp(3.5rem, 6.5vw, 6rem)));
     color-scheme: dark;
   }
 
