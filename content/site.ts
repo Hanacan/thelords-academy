@@ -140,8 +140,6 @@ const pt = {
     { n: "2", label: "idiomas: PT-BR e EN-US" },
     { n: "3", label: "pacotes por certificação" },
   ],
-  pause: "Pausar animações",
-  resume: "Retomar animações",
   tags: ["PT-BR", "EN-US", "PBQ", "BLUEPRINT", "TREINO", "SIMULADO"],
   quality: {
     tag: "qualidade",
@@ -167,7 +165,7 @@ const pt = {
   catalog: {
     tag: "certificacoes",
     kicker: "Catálogo de certificações",
-    title: "Certificações disponíveis e no roadmap",
+    title: "Certificações",
     searchLabel: "Buscar certificação",
     searchPlaceholder: "SY0-701, CCNA, AZ-900...",
     certifierLabel: "Certificadora",
@@ -269,8 +267,6 @@ const pt = {
     featuredLabel: "Recomendado",
     priceNote: "Valor na página de cada certificação",
     cta: "Escolher certificação",
-    compareShow: "Ver a comparação completa",
-    compareHide: "Ocultar a comparação",
     features: [
       "Simulados cronometrados com a composição e o tempo da prova oficial",
       "Gabarito comentado e desempenho por domínio de cada simulado",
@@ -392,8 +388,6 @@ const en: SiteCopy = {
     { n: "2", label: "languages: PT-BR and EN-US" },
     { n: "3", label: "packages per certification" },
   ],
-  pause: "Pause animations",
-  resume: "Resume animations",
   tags: ["PT-BR", "EN-US", "PBQ", "BLUEPRINT", "PRACTICE", "EXAM"],
   quality: {
     tag: "qualidade",
@@ -419,7 +413,7 @@ const en: SiteCopy = {
   catalog: {
     tag: "certificacoes",
     kicker: "Certification catalog",
-    title: "Certifications available now and on the roadmap",
+    title: "Certifications",
     searchLabel: "Search certification",
     searchPlaceholder: "SY0-701, CCNA, AZ-900...",
     certifierLabel: "Certifier",
@@ -520,8 +514,6 @@ const en: SiteCopy = {
     featuredLabel: "Recommended",
     priceNote: "Price on each certification's page",
     cta: "Choose a certification",
-    compareShow: "See the full comparison",
-    compareHide: "Hide the comparison",
     features: [
       "Timed exams with the official exam's composition and time",
       "Commented answer key and per-domain performance for each exam",

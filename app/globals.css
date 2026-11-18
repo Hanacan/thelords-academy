@@ -302,14 +302,8 @@
   animation: float-slow 7s ease-in-out infinite;
 }
 
-[data-paused="true"] .marquee-track,
-[data-paused="true"] .caret,
-[data-paused="true"] .float-slow {
-  animation-play-state: paused;
-}
-
-/* Sem bloco de prefers-reduced-motion: o usuário pediu as animações sempre ligadas ao abrir (15/11/2026).
-   O botão "Pausar animações" segue parando faixa, cursor, flutuação e o fundo de código. */
+/* Sem bloco de prefers-reduced-motion e sem botão de pausa: o usuário pediu as animações sempre ligadas
+   (15/11/2026 e 17/11/2026). */
 
 /* Moldura "Colchetes" dos painéis grandes, escolhida pelo usuário no teste de bordas (17/11/2026; as opções
    Chanfro e Circuito saíram junto com o seletor): canto quase reto, borda leve e colchetes ciano com brilho. */

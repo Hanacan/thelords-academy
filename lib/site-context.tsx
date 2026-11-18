@@ -8,23 +8,20 @@ interface SiteState {
   lang: Lang;
   t: SiteCopy;
   toggleLang: () => void;
-  paused: boolean;
-  togglePaused: () => void;
 }
 
 const SiteContext = createContext<SiteState | null>(null);
 
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("pt");
-  const [paused, setPaused] = useState(false);
 
   // Lê preferências do navegador só depois de montar, para o HTML do servidor e do cliente baterem.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const saved = window.localStorage.getItem("tla-lang");
     if (saved === "en" || saved === "pt") setLang(saved);
-    // Animações sempre ligadas ao abrir, mesmo com "reduzir movimento" no sistema (pedido do usuário, 15/11/2026).
-    // Quem quiser parar usa o botão "Pausar animações" (WCAG 2.2.2).
+    // Animações sempre ligadas, sem botão de pausa e mesmo com "reduzir movimento" no sistema
+    // (pedidos do usuário, 15/11/2026 e 17/11/2026).
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -39,13 +36,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         lang,
         t: COPY[lang],
         toggleLang: () => setLang((l) => (l === "pt" ? "en" : "pt")),
-        paused,
-        togglePaused: () => setPaused((p) => !p),
       }}
     >
-      <div data-paused={paused ? "true" : "false"} className="contents">
-        {children}
-      </div>
+      {children}
     </SiteContext.Provider>
   );
 }

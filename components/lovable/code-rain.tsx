@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-import { useSite } from "@/lib/site-context";
 
 /*
  * Fundo de código em movimento (pedido do usuário, 15/11/2026): colunas de caracteres caindo devagar,
@@ -19,13 +18,6 @@ const RGB = "244, 79, 98"; // vermelho da barra da Black Friday (--promo), pedid
 
 export function CodeRain() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const { paused } = useSite();
-  const pausedRef = useRef(paused);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
@@ -84,7 +76,6 @@ export function CodeRain() {
       raf = requestAnimationFrame(step);
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      if (pausedRef.current) return;
       const rows = h / FONT;
       for (let c = 0; c < heads.length; c++) {
         heads[c] += speeds[c] * dt;

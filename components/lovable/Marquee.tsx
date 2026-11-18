@@ -1,7 +1,5 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
-
 import { VENDOR_COLORS, VENDOR_FONTS, VENDORS } from "@/content/site";
 import { useSite } from "@/lib/site-context";
 
@@ -17,7 +15,7 @@ function Track({ items, reverse, render }: { items: string[]; reverse?: boolean;
 }
 
 export function Marquee() {
-  const { t, paused, togglePaused } = useSite();
+  const { t } = useSite();
   return (
     <section aria-label={VENDORS.join(", ")} className="relative py-6">
       {/* Linhas de cima e de baixo no mesmo desenho da faixa: na largura do conteúdo e sumindo nas pontas
@@ -29,17 +27,6 @@ export function Marquee() {
             <span className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-border-strong to-transparent" />
           </div>
         </div>
-      </div>
-      <div className="container-fluid mb-4 flex justify-end">
-        <button
-          type="button"
-          onClick={togglePaused}
-          aria-pressed={paused}
-          className="label-caps inline-flex items-center gap-2 text-faint transition-colors hover:text-foreground"
-        >
-          {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-          {paused ? t.resume : t.pause}
-        </button>
       </div>
       {/* Faixa centralizada na largura do conteúdo (não de ponta a ponta) e sumindo aos poucos nas pontas,
           como a faixa de marcas da offsec.com (pedido do usuário, 17/11/2026). */}

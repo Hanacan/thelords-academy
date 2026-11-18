@@ -9,13 +9,11 @@ import { cn } from "@/lib/cn-merge";
 import { Reveal } from "./Reveal";
 
 function useCountdown(start: number) {
-  const { paused } = useSite();
   const [secs, setSecs] = useState(start);
   useEffect(() => {
-    if (paused) return;
     const id = window.setInterval(() => setSecs((s) => (s > 0 ? s - 1 : start)), 1000);
     return () => window.clearInterval(id);
-  }, [paused, start]);
+  }, [start]);
   const m = String(Math.floor(secs / 60)).padStart(2, "0");
   const s = String(secs % 60).padStart(2, "0");
   return `${m}:${s}`;

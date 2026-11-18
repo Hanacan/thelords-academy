@@ -3,7 +3,7 @@
 import { ArrowUpRight, Clock, Cloud, Network, Search, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { CERTS, filterCerts, VENDOR_COLORS, VENDOR_FONTS, type CertGroup, type CertStatus, type Certifier } from "@/content/site";
+import { CERTS, filterCerts, VENDOR_COLORS, VENDOR_FONTS, type CertGroup, type Certifier } from "@/content/site";
 import { useSite } from "@/lib/site-context";
 import { cn } from "@/lib/cn-merge";
 
@@ -67,14 +67,12 @@ export function Catalog() {
   const c = t.catalog;
   const [query, setQuery] = useState("");
   const [certifier, setCertifier] = useState<Certifier | "all">("all");
-  const [status, setStatus] = useState<CertStatus | "all">("all");
 
-  const results = useMemo(() => filterCerts(CERTS, { query, certifier, status }), [query, certifier, status]);
+  const results = useMemo(() => filterCerts(CERTS, { query, certifier, status: "all" }), [query, certifier]);
 
   const clear = () => {
     setQuery("");
     setCertifier("all");
-    setStatus("all");
   };
 
   return (
@@ -93,7 +91,7 @@ export function Catalog() {
               className="w-full bg-transparent font-mono text-[0.88rem] outline-none placeholder:text-faint"
             />
           </label>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-2">
+          <div className="px-2">
             <div className="flex flex-wrap items-center gap-1" role="group" aria-label={c.certifierLabel}>
               <span className="mr-2 text-[0.8rem] text-faint">{c.certifierLabel}</span>
               <Chip active={certifier === "all"} onClick={() => setCertifier("all")}>
@@ -104,18 +102,6 @@ export function Catalog() {
                   {name}
                 </Chip>
               ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-1" role="group" aria-label={c.statusLabel}>
-              <span className="mr-2 text-[0.8rem] text-faint">{c.statusLabel}</span>
-              <Chip active={status === "all"} onClick={() => setStatus("all")}>
-                {c.all}
-              </Chip>
-              <Chip active={status === "available"} onClick={() => setStatus("available")}>
-                {c.available}
-              </Chip>
-              <Chip active={status === "soon"} onClick={() => setStatus("soon")}>
-                {c.soon}
-              </Chip>
             </div>
           </div>
         </Reveal>
