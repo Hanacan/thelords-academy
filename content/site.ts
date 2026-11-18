@@ -260,7 +260,7 @@ const pt = {
     plans: [
       { name: "Simulado", level: "Nível 1", base: "Inclui:", desc: "Para medir o seu nível com a prova cronometrada.", includes: 2 },
       { name: "Estudo Completo", level: "Nível 2", base: "Tudo do Simulado, mais:", desc: "Para estudar de ponta a ponta, do treino ao simulado.", includes: 5 },
-      { name: "Full + Mentoria", level: "Nível 3", base: "Tudo do Estudo Completo, mais:", desc: "Para quem quer acompanhamento direto do criador.", includes: 7 },
+      { name: "Full + Mentoria", level: "Nível 3", base: "Tudo do Estudo Completo, mais:", desc: "Para quem quer acompanhamento direto do especialista.", includes: 7 },
     ],
     // Cartões em destaque (pedido do usuário, 17/11/2026). "Recomendado" é recomendação nossa, não número de vendas.
     featured: 1,
@@ -274,7 +274,7 @@ const pt = {
       "PBQs interativas fora do simulado",
       "Progresso por domínio ao longo do tempo",
       "Comunidade no Discord ou Telegram",
-      "Chat individual com o criador, até 10 perguntas por mês",
+      "Chat individual com o especialista, até 10 perguntas por mês",
     ],
   },
   faq: {
@@ -508,7 +508,7 @@ const en: SiteCopy = {
     plans: [
       { name: "Exam", level: "Level 1", base: "Includes:", desc: "To measure your level with the timed exam.", includes: 2 },
       { name: "Full Study", level: "Level 2", base: "Everything in Exam, plus:", desc: "To study end to end, from practice to the exam.", includes: 5 },
-      { name: "Full + Mentoring", level: "Level 3", base: "Everything in Full Study, plus:", desc: "For those who want direct guidance from the creator.", includes: 7 },
+      { name: "Full + Mentoring", level: "Level 3", base: "Everything in Full Study, plus:", desc: "For those who want direct guidance from the expert.", includes: 7 },
     ],
     featured: 1,
     featuredLabel: "Recommended",
@@ -521,7 +521,7 @@ const en: SiteCopy = {
       "Interactive PBQs outside the exam",
       "Progress by domain over time",
       "Discord or Telegram community",
-      "One-on-one chat with the creator, up to 10 questions per month",
+      "One-on-one chat with the expert, up to 10 questions per month",
     ],
   },
   faq: {

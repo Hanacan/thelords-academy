@@ -562,7 +562,7 @@ export const packages = {
     {
       id: "f" as TierId,
       name: { pt: "Full + Mentoria", en: "Full + Mentoring" },
-      sub: { pt: "Para quem quer acompanhamento direto do criador.", en: "For those who want direct guidance from the creator." },
+      sub: { pt: "Para quem quer acompanhamento direto do especialista.", en: "For those who want direct guidance from the expert." },
       inc: [true, true, true, true, true, true, true],
     },
   ],
@@ -573,7 +573,7 @@ export const packages = {
     { pt: "PBQs interativas fora do simulado", en: "Interactive PBQs outside the exam" },
     { pt: "Progresso por domínio ao longo do tempo", en: "Progress by domain over time" },
     { pt: "Comunidade no Discord ou Telegram", en: "Discord or Telegram community" },
-    { pt: "Chat individual com o criador, até 10 perguntas por mês", en: "One-on-one chat with the creator, up to 10 questions per month" },
+    { pt: "Chat individual com o especialista, até 10 perguntas por mês", en: "One-on-one chat with the expert, up to 10 questions per month" },
   ],
   included: { pt: "Incluído", en: "Included" },
   notIncluded: { pt: "Não incluído", en: "Not included" },
