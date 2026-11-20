@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { useSite } from "@/lib/site-context";
@@ -10,8 +10,9 @@ import { cn } from "@/lib/cn-merge";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 
-type Tab = "summaries" | "explained" | "exams" | "pbqs";
-const TABS: Tab[] = ["summaries", "explained", "exams", "pbqs"];
+// Resumos e Resumo Explicado viraram uma aba só (pedido do usuário, 20/11/2026): três módulos.
+type Tab = "explained" | "exams" | "pbqs";
+const TABS: Tab[] = ["explained", "exams", "pbqs"];
 
 function Window({ title, children }: { title: string; children: React.ReactNode }) {
   const { lang, toggleLang } = useSite();
@@ -19,21 +20,21 @@ function Window({ title, children }: { title: string; children: React.ReactNode 
     <div className="frame overflow-hidden rounded-[1.75rem] bg-background">
       <div className="flex items-center justify-between gap-4 border-b border-border-strong bg-surface/50 px-5 py-3.5">
         <div className="flex items-center gap-3">
-          <span className="flex gap-1.5" aria-hidden>
+          <span className="hidden gap-1.5 sm:flex" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-surface-2" />
             <span className="h-2.5 w-2.5 rounded-full bg-surface-2" />
             <span className="h-2.5 w-2.5 rounded-full bg-surface-2" />
           </span>
           <span className="label-caps text-muted-foreground">{title}</span>
         </div>
-        <div className="flex rounded-full bg-surface p-0.5 font-mono text-[0.68rem]">
+        <div className="flex shrink-0 rounded-full bg-surface p-0.5 font-mono text-[0.68rem]">
           {(["pt", "en"] as const).map((l) => (
             <button
               key={l}
               type="button"
               onClick={() => lang !== l && toggleLang()}
               className={cn(
-                "rounded-full px-2.5 py-1 transition-colors",
+                "whitespace-nowrap rounded-full px-2.5 py-1 transition-colors",
                 lang === l ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -43,44 +44,6 @@ function Window({ title, children }: { title: string; children: React.ReactNode 
         </div>
       </div>
       <div className="bg-surface/60 p-5 sm:p-7">{children}</div>
-    </div>
-  );
-}
-
-function Summaries() {
-  const { t } = useSite();
-  const h = t.how;
-  return (
-    <div className="grid gap-6 md:grid-cols-[13rem_1fr]">
-      <ul className="space-y-1">
-        {h.chapters.map((ch, i) => (
-          <li
-            key={ch}
-            className={cn(
-              "flex items-center gap-3 rounded-xl px-3 py-2 font-mono text-[0.8rem]",
-              i === 1 ? "bg-surface-2 text-foreground" : "text-muted-foreground",
-            )}
-          >
-            <span
-              className={cn(
-                "grid h-4 w-4 place-items-center rounded-[5px] border",
-                i === 0 ? "border-warning bg-warning text-primary-foreground" : "border-border-strong",
-              )}
-            >
-              {i === 0 ? <Check className="h-3 w-3" /> : null}
-            </span>
-            {ch}
-          </li>
-        ))}
-      </ul>
-      <div>
-        <h4 className="font-display text-[1.4rem] font-semibold">{h.chapterTitle}</h4>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{h.chapterBody}</p>
-        <div className="mt-6 h-1 overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full w-[38%] rounded-full bg-warning" />
-        </div>
-        <p className="label-caps mt-3 text-faint">{h.progress}</p>
-      </div>
     </div>
   );
 }
@@ -263,7 +226,7 @@ function Pbqs() {
 export function HowItWorks() {
   const { t } = useSite();
   const h = t.how;
-  const [tab, setTab] = useState<Tab>("summaries");
+  const [tab, setTab] = useState<Tab>("explained");
   const current = h.tabs[tab];
 
   return (
@@ -272,7 +235,7 @@ export function HowItWorks() {
         <SectionHead index="03" kicker={t.nav.how} title={h.title} />
 
         <Reveal className="mt-12">
-          <div role="tablist" className="frame grid grid-cols-2 gap-1 rounded-[1.4rem] bg-surface p-1 sm:inline-flex sm:gap-0 sm:rounded-full">
+          <div role="tablist" className="frame grid grid-cols-3 gap-1 rounded-[1.4rem] bg-surface p-1 sm:inline-flex sm:gap-0 sm:rounded-full">
             {TABS.map((key) => (
               <button
                 key={key}
@@ -281,7 +244,7 @@ export function HowItWorks() {
                 aria-selected={tab === key}
                 onClick={() => setTab(key)}
                 className={cn(
-                  "rounded-full px-5 py-2.5 text-[0.95rem] transition-colors duration-300 max-[380px]:px-3.5 max-[380px]:text-[0.88rem]",
+                  "rounded-[1.1rem] px-3 py-2.5 text-[0.9rem] leading-tight sm:rounded-full transition-colors duration-300 sm:px-5 sm:text-[0.95rem]",
                   tab === key ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -304,9 +267,7 @@ export function HowItWorks() {
           <div className="lg:col-span-8">
             <div key={tab} className="corner-marks animate-in fade-in slide-in-from-bottom-4 duration-700">
               <Window title={current.header}>
-                {tab === "summaries" ? (
-                  <Summaries />
-                ) : tab === "explained" ? (
+                {tab === "explained" ? (
                   <Explained />
                 ) : tab === "exams" ? (
                   <Exams />

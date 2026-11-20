@@ -136,7 +136,7 @@ const pt = {
   },
   stats: [
     { n: "7", label: "certificações no catálogo" },
-    { n: "3", label: "módulos: resumos, simulados e PBQs" },
+    { n: "3", label: "módulos: resumo explicado, simulados e PBQs" },
     { n: "2", label: "idiomas: PT-BR e EN-US" },
     { n: "3", label: "pacotes por certificação" },
   ],
@@ -195,15 +195,10 @@ const pt = {
     tag: "como-funciona",
     title: "Veja como você vai estudar",
     tabs: {
-      summaries: {
-        label: "Resumos",
-        lead: "Um capítulo por domínio oficial. Marque o progresso e troque de idioma sem perder a página.",
-        header: "Resumos · Security+ SY0-701",
-      },
-      // Aba pedida pelo usuário (20/11/2026), com 3 páginas reais do resumo da CySA+.
+      // Resumos e Resumo Explicado viraram uma aba só (pedido do usuário, 20/11/2026), com 3 páginas reais do resumo da CySA+.
       explained: {
         label: "Resumo Explicado",
-        lead: "Cada tópico com caso de uso real e comandos comentados, parâmetro por parâmetro.",
+        lead: "Do zero ao nível da prova, com caso de uso real e comandos comentados.",
         header: "Resumo Explicado · CySA+ CS0-004",
       },
       exams: {
@@ -217,11 +212,6 @@ const pt = {
         header: "PBQs · Security+ SY0-701",
       },
     },
-    chapters: ["1.0 Conceitos", "2.0 Ameaças", "3.0 Arquitetura", "4.0 Operações", "5.0 Gestão"],
-    chapterTitle: "2.4 Ataques de acesso",
-    chapterBody:
-      "Brute force, password spraying e credential stuffing diferem pelo padrão de tentativas: mesma conta vs. mesma senha em contas diferentes vs. credenciais vazadas reaproveitadas...",
-    progress: "Seu progresso: 38%",
     pages: [
       { src: "/amostras/cysa-indice.png", w: 710, h: 654, label: "Índice", alt: "Índice do resumo da CySA+ CS0-004, com os objetivos dos quatro domínios e a página de cada aula" },
       { src: "/amostras/cysa-bloco-1.png", w: 669, h: 870, label: "Bloco 1", alt: "Bloco 1, Fundamentos de AI para o SOC: termos base e aplicação prática com comandos comentados" },
@@ -406,7 +396,7 @@ const en: SiteCopy = {
   },
   stats: [
     { n: "7", label: "certifications in the catalog" },
-    { n: "3", label: "modules: summaries, exams and PBQs" },
+    { n: "3", label: "modules: explained summary, exams and PBQs" },
     { n: "2", label: "languages: PT-BR and EN-US" },
     { n: "3", label: "packages per certification" },
   ],
@@ -462,14 +452,9 @@ const en: SiteCopy = {
     tag: "como-funciona",
     title: "See how you will study",
     tabs: {
-      summaries: {
-        label: "Summaries",
-        lead: "One chapter per official domain. Track your progress and switch languages without losing your page.",
-        header: "Summaries · Security+ SY0-701",
-      },
       explained: {
         label: "Explained Summary",
-        lead: "Every topic with a real use case and commented commands, parameter by parameter.",
+        lead: "From zero to exam level, with real use cases and commented commands.",
         header: "Explained Summary · CySA+ CS0-004",
       },
       exams: {
@@ -483,11 +468,6 @@ const en: SiteCopy = {
         header: "PBQs · Security+ SY0-701",
       },
     },
-    chapters: ["1.0 Concepts", "2.0 Threats", "3.0 Architecture", "4.0 Operations", "5.0 Management"],
-    chapterTitle: "2.4 Access attacks",
-    chapterBody:
-      "Brute force, password spraying and credential stuffing differ by attempt pattern: same account vs. same password across accounts vs. reused leaked credentials...",
-    progress: "Your progress: 38%",
     pages: [
       { src: "/amostras/cysa-indice.png", w: 710, h: 654, label: "Index", alt: "Index of the CySA+ CS0-004 summary, with the objectives of the four domains and the page of each lesson" },
       { src: "/amostras/cysa-bloco-1.png", w: 669, h: 870, label: "Block 1", alt: "Block 1, AI fundamentals for the SOC: core terms and a practical application with commented commands" },

@@ -142,7 +142,7 @@ export const hero = {
   ctaGhost: { pt: "Ver como funciona", en: "See how it works" },
   stats: [
     { n: 7, label: { pt: "certificações no catálogo", en: "certifications in the catalog" } },
-    { n: 3, label: { pt: "módulos: resumos, simulados e PBQs", en: "modules: summaries, exams and PBQs" } },
+    { n: 3, label: { pt: "módulos: resumo explicado, simulados e PBQs", en: "modules: explained summary, exams and PBQs" } },
     { n: 2, label: { pt: "idiomas: PT-BR e EN-US", en: "languages: PT-BR and EN-US" } },
     { n: 3, label: { pt: "pacotes por certificação", en: "packages per certification" } },
   ],

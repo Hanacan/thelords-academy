@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Timer, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 import { useSite } from "@/lib/site-context";
 import { cn } from "@/lib/cn-merge";
@@ -10,6 +10,30 @@ import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 
 const DOMAIN_SCORES = [82, 64, 71, 58, 77];
+
+/** Cronômetro de prova desenhado à mão em SVG (20/11/2026): substitui o ícone genérico dentro do anel. */
+function Stopwatch() {
+  return (
+    <svg viewBox="0 0 64 64" className="mx-auto block h-[4.4rem] w-[4.4rem]" aria-hidden>
+      {/* coroa e botão lateral */}
+      <rect x="27.5" y="4.5" width="9" height="4" rx="1.2" fill="currentColor" className="text-muted-foreground" />
+      <rect x="30.5" y="8" width="3" height="4.5" fill="currentColor" className="text-muted-foreground" />
+      <rect x="47.9" y="16.1" width="6" height="3" rx="1" fill="currentColor" className="text-muted-foreground" transform="rotate(45 50.9 17.6)" />
+      {/* caixa */}
+      <circle cx="32" cy="36" r="24" fill="var(--color-background)" stroke="currentColor" strokeWidth="2" className="text-muted-foreground" />
+      {/* tempo restante: setor ciano a partir das 12 horas */}
+      <path d="M32 36 L32 19 A17 17 0 1 1 16.59 43.18 Z" fill="var(--color-primary)" fillOpacity="0.22" />
+      <path d="M32 19 A17 17 0 1 1 16.59 43.18" fill="none" stroke="var(--color-primary)" strokeWidth="2.2" />
+      {/* marcações */}
+      <path d="M41.6 19.37L42.6 17.64 M48.63 26.4L50.36 25.4 M48.63 45.6L50.36 46.6 M41.6 52.63L42.6 54.36 M22.4 52.63L21.4 54.36 M15.37 45.6L13.64 46.6 M15.37 26.4L13.64 25.4 M22.4 19.37L21.4 17.64" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="text-faint" />
+      <path d="M32.0 18.4L32.0 14.8 M49.6 36.0L53.2 36.0 M32.0 53.6L32.0 57.2 M14.4 36.0L10.8 36.0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-foreground" />
+      {/* ponteiro */}
+      <path d="M32 36 L18.41 42.34" stroke="var(--color-primary)" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="32" cy="36" r="2.6" fill="var(--color-primary)" />
+      <circle cx="32" cy="36" r="1" fill="var(--color-background)" />
+    </svg>
+  );
+}
 
 export function Quality() {
   const { t } = useSite();
@@ -94,13 +118,8 @@ export function Quality() {
                     </div>
                   ) : item.kind === "time" ? (
                     // Tempo genérico: varia por certificação, então nada de "90 min" fixo (20/11/2026).
-                    <span className="relative grid h-[3.6rem] w-[3.6rem] place-items-center" aria-hidden>
-                      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full -rotate-90">
-                        <circle cx="20" cy="20" r="17" fill="none" stroke="var(--color-surface-2)" strokeWidth="3" />
-                        <circle cx="20" cy="20" r="17" fill="none" stroke="var(--color-primary)" strokeWidth="3" strokeLinecap="round" pathLength={100} strokeDasharray="68 100" />
-                      </svg>
-                      <Timer className="h-5 w-5 text-primary" />
-                    </span>
+                    // Cronômetro desenhado (coroa, botão lateral, 12 marcações, tempo restante em ciano), centralizado na coluna.
+                    <Stopwatch />
                   ) : item.kind === "lang" ? (
                     <span className="font-display text-[2.4rem] font-bold leading-none text-primary">{item.big}</span>
                   ) : item.kind === "terminal" ? (
