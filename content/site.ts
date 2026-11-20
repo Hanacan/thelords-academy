@@ -143,7 +143,7 @@ const pt = {
   tags: ["PT-BR", "EN-US", "PBQ", "BLUEPRINT", "TREINO", "SIMULADO"],
   quality: {
     tag: "qualidade",
-    title: "O que você leva em cada certificação",
+    title: "Tudo o que você precisa para a prova",
     question: "Uma empresa quer negar o acesso mesmo que uma senha vaze. Qual controle adiciona essa proteção?",
     options: [
       "Política de senhas mais longas",
@@ -413,7 +413,7 @@ const en: SiteCopy = {
   tags: ["PT-BR", "EN-US", "PBQ", "BLUEPRINT", "PRACTICE", "EXAM"],
   quality: {
     tag: "qualidade",
-    title: "What you get in every certification",
+    title: "Everything you need for the exam",
     question: "A company wants access denied even if a password leaks. Which control adds that protection?",
     options: [
       "Longer password policy",

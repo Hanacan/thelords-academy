@@ -340,7 +340,7 @@ export const heroChips = [
 
 /** Grade de qualidade logo após o hero: quadrados com uma ideia cada, quase sem texto. */
 export const quality = {
-  h2: { pt: "O que você leva em cada certificação", en: "What you get in every certification" },
+  h2: { pt: "Tudo o que você precisa para a prova", en: "Everything you need for the exam" },
   tiles: {
     explain: {
       title: { pt: "Por que cada alternativa erra", en: "Why each option is wrong" },
