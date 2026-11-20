@@ -1,7 +1,8 @@
 "use client";
 
-import { Check } from "lucide-react";
-import { useState } from "react";
+import Image from "next/image";
+import { Check, X } from "lucide-react";
+import { useRef, useState } from "react";
 
 import { useSite } from "@/lib/site-context";
 import { cn } from "@/lib/cn-merge";
@@ -9,8 +10,8 @@ import { cn } from "@/lib/cn-merge";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 
-type Tab = "summaries" | "exams" | "pbqs";
-const TABS: Tab[] = ["summaries", "exams", "pbqs"];
+type Tab = "summaries" | "explained" | "exams" | "pbqs";
+const TABS: Tab[] = ["summaries", "explained", "exams", "pbqs"];
 
 function Window({ title, children }: { title: string; children: React.ReactNode }) {
   const { lang, toggleLang } = useSite();
@@ -80,6 +81,82 @@ function Summaries() {
         </div>
         <p className="label-caps mt-3 text-faint">{h.progress}</p>
       </div>
+    </div>
+  );
+}
+
+/** Resumo Explicado (pedido do usuário, 20/11/2026): miniaturas de três páginas reais do resumo da CySA+.
+ *  Cada uma abre num <dialog> em tamanho de leitura (Esc ou clique fora fecha, o foco volta à miniatura). */
+const TILT = ["-rotate-2", "rotate-0", "rotate-2"];
+
+function Explained() {
+  const { t } = useSite();
+  const h = t.how;
+  const [open, setOpen] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const page = open === null ? null : h.pages[open];
+
+  return (
+    <div>
+      <ul className="grid grid-cols-3 gap-3 sm:gap-6">
+        {h.pages.map((p, i) => (
+          <li key={p.src}>
+            <button
+              type="button"
+              aria-label={`${h.pageOpen}: ${p.label}`}
+              onClick={() => {
+                setOpen(i);
+                dialogRef.current?.showModal();
+              }}
+              className="group block w-full text-left"
+            >
+              <span
+                className={cn(
+                  "block overflow-hidden rounded-[4px] bg-white shadow-[0_18px_34px_-18px_oklch(0_0_0/0.75)] ring-1 ring-black/10 transition-[translate,rotate,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:rotate-0 group-hover:shadow-[0_26px_40px_-18px_oklch(0_0_0/0.8)]",
+                  TILT[i % TILT.length],
+                )}
+              >
+                <Image
+                  src={p.src}
+                  width={p.w}
+                  height={p.h}
+                  alt={p.alt}
+                  sizes="(min-width: 1024px) 220px, 30vw"
+                  className="block aspect-square h-auto w-full object-cover object-top"
+                />
+              </span>
+              <span className="label-caps mt-3 block text-faint transition-colors group-hover:text-foreground">{p.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-[0.88rem] text-muted-foreground">{h.pagesHint}</p>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={page?.label}
+        onClose={() => setOpen(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+        className="m-auto max-h-[92svh] w-[min(92vw,760px)] max-w-none overflow-auto rounded-[6px] bg-white p-0 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      >
+        {page ? (
+          <div>
+            <div className="sticky top-0 z-10 flex h-0 justify-end">
+              <button
+                type="button"
+                aria-label={h.pageClose}
+                onClick={() => dialogRef.current?.close()}
+                className="mt-3 mr-3 grid h-10 w-10 shrink-0 place-items-center rounded-[6px] bg-background text-foreground shadow-lg transition-[scale] duration-150 active:scale-[0.95]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <Image src={page.src} width={page.w} height={page.h} alt={page.alt} sizes="760px" className="block h-auto w-full" />
+          </div>
+        ) : null}
+      </dialog>
     </div>
   );
 }
@@ -195,7 +272,7 @@ export function HowItWorks() {
         <SectionHead index="03" kicker={t.nav.how} title={h.title} />
 
         <Reveal className="mt-12">
-          <div role="tablist" className="frame inline-flex rounded-full bg-surface p-1">
+          <div role="tablist" className="frame grid grid-cols-2 gap-1 rounded-[1.4rem] bg-surface p-1 sm:inline-flex sm:gap-0 sm:rounded-full">
             {TABS.map((key) => (
               <button
                 key={key}
@@ -227,7 +304,15 @@ export function HowItWorks() {
           <div className="lg:col-span-8">
             <div key={tab} className="corner-marks animate-in fade-in slide-in-from-bottom-4 duration-700">
               <Window title={current.header}>
-                {tab === "summaries" ? <Summaries /> : tab === "exams" ? <Exams /> : <Pbqs />}
+                {tab === "summaries" ? (
+                  <Summaries />
+                ) : tab === "explained" ? (
+                  <Explained />
+                ) : tab === "exams" ? (
+                  <Exams />
+                ) : (
+                  <Pbqs />
+                )}
               </Window>
             </div>
           </div>

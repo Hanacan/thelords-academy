@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, X } from "lucide-react";
+import Image from "next/image";
+import { Check, Timer, X } from "lucide-react";
 
 import { useSite } from "@/lib/site-context";
 import { cn } from "@/lib/cn-merge";
@@ -52,10 +53,21 @@ export function Quality() {
                   );
                 })}
               </ul>
-              <p className="mt-5 border-l-2 border-destructive pl-4 text-[0.92rem] text-muted-foreground">{q.note}</p>
+              {/* As duas lições de cada erro: por que está errada e qual pergunta a tornaria a certa (20/11/2026). */}
+              <div className="mt-5 space-y-3">
+                <div className="border-l-2 border-destructive pl-4">
+                  <p className="text-[0.8rem] text-faint">{q.wrongLabel}</p>
+                  <p className="mt-0.5 text-[0.92rem] text-muted-foreground">{q.note}</p>
+                </div>
+                <div className="border-l-2 border-primary pl-4">
+                  <p className="text-[0.8rem] text-faint">{q.wouldLabel}</p>
+                  <p className="mt-0.5 text-[0.95rem]">{q.wouldQuestion}</p>
+                </div>
+              </div>
               <h3 className="font-display headline mt-10 text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] font-semibold leading-[1.12] text-balance">
                 {q.cardTitle}
               </h3>
+              <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground text-pretty">{q.cardSub}</p>
             </article>
           </Reveal>
 
@@ -67,9 +79,31 @@ export function Quality() {
                 className="group flex flex-1 items-center gap-6 border-b border-border px-6 py-6 last:border-b-0 sm:px-8"
               >
                 <div className="w-[8.5rem] shrink-0 border-r border-border pr-6">
-                  {i === 0 || i === 1 ? (
+                  {item.kind === "summary" ? (
+                    // Miniatura de três páginas reais do resumo (as mesmas da aba Resumo Explicado).
+                    <div className="relative h-[4.6rem]" aria-hidden>
+                      {t.how.pages.map((pg, n) => (
+                        <span
+                          key={pg.src}
+                          className="absolute top-0 block w-[3.4rem] overflow-hidden rounded-[3px] bg-white shadow-[0_6px_14px_-6px_oklch(0_0_0/0.6)] ring-1 ring-black/10"
+                          style={{ left: `${n * 1.45}rem`, rotate: `${(n - 1) * 5}deg`, zIndex: n === 1 ? 2 : 1 }}
+                        >
+                          <Image src={pg.src} width={pg.w} height={pg.h} alt="" sizes="56px" className="block aspect-[3/4] h-auto w-full object-cover object-top" />
+                        </span>
+                      ))}
+                    </div>
+                  ) : item.kind === "time" ? (
+                    // Tempo genérico: varia por certificação, então nada de "90 min" fixo (20/11/2026).
+                    <span className="relative grid h-[3.6rem] w-[3.6rem] place-items-center" aria-hidden>
+                      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full -rotate-90">
+                        <circle cx="20" cy="20" r="17" fill="none" stroke="var(--color-surface-2)" strokeWidth="3" />
+                        <circle cx="20" cy="20" r="17" fill="none" stroke="var(--color-primary)" strokeWidth="3" strokeLinecap="round" pathLength={100} strokeDasharray="68 100" />
+                      </svg>
+                      <Timer className="h-5 w-5 text-primary" />
+                    </span>
+                  ) : item.kind === "lang" ? (
                     <span className="font-display text-[2.4rem] font-bold leading-none text-primary">{item.big}</span>
-                  ) : i === 2 ? (
+                  ) : item.kind === "terminal" ? (
                     <div className="rounded-xl bg-background p-3 font-mono text-[0.68rem] leading-relaxed">
                       <div>
                         <span className="text-success">$</span> nmap -sV 10.0.0.5

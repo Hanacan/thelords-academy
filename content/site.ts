@@ -153,13 +153,21 @@ const pt = {
     ],
     correct: 1,
     wrongPick: 2,
+    // Método completo (pedido do usuário, 20/11/2026): por que a alternativa erra E qual pergunta a tornaria
+    // a certa, para reconhecer a questão quando a prova real trocar as palavras.
+    wrongLabel: "Por que está errada",
     note: "Se a senha vazar hoje, ela ainda vale até a troca.",
-    cardTitle: "Por que cada alternativa erra",
+    wouldLabel: "Seria a correta se a pergunta fosse",
+    wouldQuestion: "Qual prática limita por quanto tempo uma senha vazada continua funcionando?",
+    cardTitle: "Cada erro vira duas lições",
+    cardSub: "Por que a alternativa está errada e qual pergunta a tornaria certa. Se a prova real mudar as palavras, você reconhece a questão.",
+    // "90 min" era só da Security+; o tempo varia por certificação (20/11/2026).
     items: [
-      { big: "90 min", text: "Security+ no tempo e na composição da prova oficial" },
-      { big: "PT ⇄ EN", text: "Estude em português, faça a prova em inglês" },
-      { big: "", text: "PBQs no navegador, sem máquina virtual" },
-      { big: "", text: "Desempenho por domínio" },
+      { kind: "summary", big: "", text: "Resumo completo explicado, do zero ao nível da prova" },
+      { kind: "time", big: "", text: "Simulados no tempo e na composição oficiais de cada prova" },
+      { kind: "lang", big: "PT ⇄ EN", text: "Estude em português, faça a prova em inglês" },
+      { kind: "terminal", big: "", text: "PBQs no navegador, sem máquina virtual" },
+      { kind: "domains", big: "", text: "Desempenho por domínio" },
     ],
   },
   catalog: {
@@ -192,6 +200,12 @@ const pt = {
         lead: "Um capítulo por domínio oficial. Marque o progresso e troque de idioma sem perder a página.",
         header: "Resumos · Security+ SY0-701",
       },
+      // Aba pedida pelo usuário (20/11/2026), com 3 páginas reais do resumo da CySA+.
+      explained: {
+        label: "Resumo Explicado",
+        lead: "Cada tópico com caso de uso real e comandos comentados, parâmetro por parâmetro.",
+        header: "Resumo Explicado · CySA+ CS0-004",
+      },
       exams: {
         label: "Simulados",
         lead: "Mesmo tempo e mesma composição da prova. No fim, seu desempenho por domínio.",
@@ -208,6 +222,14 @@ const pt = {
     chapterBody:
       "Brute force, password spraying e credential stuffing diferem pelo padrão de tentativas: mesma conta vs. mesma senha em contas diferentes vs. credenciais vazadas reaproveitadas...",
     progress: "Seu progresso: 38%",
+    pages: [
+      { src: "/amostras/cysa-indice.png", w: 710, h: 654, label: "Índice", alt: "Índice do resumo da CySA+ CS0-004, com os objetivos dos quatro domínios e a página de cada aula" },
+      { src: "/amostras/cysa-bloco-1.png", w: 669, h: 870, label: "Bloco 1", alt: "Bloco 1, Fundamentos de AI para o SOC: termos base e aplicação prática com comandos comentados" },
+      { src: "/amostras/cysa-bloco-7.png", w: 670, h: 751, label: "Bloco 7", alt: "Bloco 7, SLA, SLO e gestão de mudanças: conceitos, aplicação prática, comando comentado e exemplo" },
+    ],
+    pagesHint: "Abra uma página para ler em tamanho real.",
+    pageOpen: "Abrir página",
+    pageClose: "Fechar página",
     examProgress: "Questão 51 de 78",
     examTime: "Tempo",
     terminal: "Terminal",
@@ -226,7 +248,7 @@ const pt = {
       {
         title: "Explicação de erro",
         old: "Só o gabarito, sem contexto",
-        ours: "Por que cada alternativa erra e quando ela seria a certa",
+        ours: "Por que a alternativa está errada e qual pergunta a tornaria a certa",
       },
       { title: "PBQ", old: "Vídeo gravado, sem prática", ours: "Simulação interativa de terminal e topologia" },
       {
@@ -401,13 +423,18 @@ const en: SiteCopy = {
     ],
     correct: 1,
     wrongPick: 2,
+    wrongLabel: "Why it is wrong",
     note: "If the password leaks today, it still works until the change.",
-    cardTitle: "Why each option is wrong",
+    wouldLabel: "It would be right if the question were",
+    wouldQuestion: "Which practice limits how long a leaked password keeps working?",
+    cardTitle: "Every mistake becomes two lessons",
+    cardSub: "Why the option is wrong and which question would make it right. If the real exam changes the wording, you still recognize the question.",
     items: [
-      { big: "90 min", text: "Security+ in official exam time and mix" },
-      { big: "PT ⇄ EN", text: "Study in Portuguese, take the exam in English" },
-      { big: "", text: "PBQs in the browser, no virtual machine" },
-      { big: "", text: "Score by domain" },
+      { kind: "summary", big: "", text: "Complete explained summary, from zero to exam level" },
+      { kind: "time", big: "", text: "Practice exams in each exam's official time and mix" },
+      { kind: "lang", big: "PT ⇄ EN", text: "Study in Portuguese, take the exam in English" },
+      { kind: "terminal", big: "", text: "PBQs in the browser, no virtual machine" },
+      { kind: "domains", big: "", text: "Score by domain" },
     ],
   },
   catalog: {
@@ -440,6 +467,11 @@ const en: SiteCopy = {
         lead: "One chapter per official domain. Track your progress and switch languages without losing your page.",
         header: "Summaries · Security+ SY0-701",
       },
+      explained: {
+        label: "Explained Summary",
+        lead: "Every topic with a real use case and commented commands, parameter by parameter.",
+        header: "Explained Summary · CySA+ CS0-004",
+      },
       exams: {
         label: "Exams",
         lead: "Same time and same mix as the real exam. At the end, your score by domain.",
@@ -456,6 +488,14 @@ const en: SiteCopy = {
     chapterBody:
       "Brute force, password spraying and credential stuffing differ by attempt pattern: same account vs. same password across accounts vs. reused leaked credentials...",
     progress: "Your progress: 38%",
+    pages: [
+      { src: "/amostras/cysa-indice.png", w: 710, h: 654, label: "Index", alt: "Index of the CySA+ CS0-004 summary, with the objectives of the four domains and the page of each lesson" },
+      { src: "/amostras/cysa-bloco-1.png", w: 669, h: 870, label: "Block 1", alt: "Block 1, AI fundamentals for the SOC: core terms and a practical application with commented commands" },
+      { src: "/amostras/cysa-bloco-7.png", w: 670, h: 751, label: "Block 7", alt: "Block 7, SLA, SLO and change management: concepts, practical application, commented command and example" },
+    ],
+    pagesHint: "Open a page to read it at full size. Sample pages are in Portuguese.",
+    pageOpen: "Open page",
+    pageClose: "Close page",
     examProgress: "Question 51 of 78",
     examTime: "Time",
     terminal: "Terminal",
@@ -474,7 +514,7 @@ const en: SiteCopy = {
       {
         title: "Error explanation",
         old: "Just the answer key, no context",
-        ours: "Why each option is wrong and when it would be right",
+        ours: "Why the option is wrong and which question would make it right",
       },
       { title: "PBQ", old: "Recorded video, no practice", ours: "Interactive terminal and topology simulation" },
       {
