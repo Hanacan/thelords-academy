@@ -51,3 +51,10 @@ next-env.d.ts
 # Saidas dos verificadores da design-taste-frontend
 /.taste-skill/
 /shots/
+
+# env files (segredos nunca vão para o repositório)
+.env*
+!.env.example
+
+# ngrok e logs locais
+*.log
